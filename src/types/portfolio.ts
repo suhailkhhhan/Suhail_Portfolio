@@ -1,5 +1,5 @@
 export type BackgroundMode =
-  | "beams"
+  | "kinetic-beams"
   | "hairline-grid"
   | "radial-horizon"
   | "gradient"
@@ -20,7 +20,6 @@ export interface ThemeSettings {
   accentSecondary: string;
   borderOpacity: number;
   cardRadius: number;
-  glassBlur: number;
   fontDisplay: string;
   fontBody: string;
   fontMono: string;
@@ -30,19 +29,16 @@ export interface ThemeSettings {
   backgroundImageUrl: string;
   backgroundImageOpacity: number;
   backgroundImageBlur: number;
-  grainEnabled: boolean;
   gridCellSize: number;
   animations: {
-    heroBeams: boolean;
-    laserFlow: boolean;
+    kineticBeams: boolean;
     scrollVelocity: boolean;
-    tiltedCards: boolean;
+    glareCards: boolean;
+    scrollReveals: boolean;
     blurText: boolean;
     decryptedText: boolean;
     shinyText: boolean;
-    spotlightCards: boolean;
     magnetButtons: boolean;
-    springSpeed: "snappy" | "balanced" | "calm";
   };
 }
 

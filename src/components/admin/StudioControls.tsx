@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
 
 export function SectionGroup({
   title,
@@ -97,17 +96,18 @@ export function ToggleSwitch({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors"
+      className="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded p-0.5 transition-colors"
       style={{
         backgroundColor: checked ? "var(--accent)" : "var(--bg-elevated)",
         border: "1px solid var(--border-strong)",
       }}
     >
-      <motion.span
-        layout
-        transition={{ type: "spring", stiffness: 520, damping: 34 }}
-        className="h-3.5 w-3.5 rounded-full bg-white shadow-sm"
-        style={{ marginLeft: checked ? "auto" : 0 }}
+      <span
+        className="h-3.5 w-3.5 rounded-sm bg-white transition-transform duration-150"
+        style={{
+          backgroundColor: checked ? "var(--accent-ink)" : "var(--text-secondary)",
+          transform: checked ? "translateX(15px)" : "translateX(0px)",
+        }}
       />
     </button>
   );
@@ -117,16 +117,15 @@ export function SegmentedControl<T extends string>({
   value,
   options,
   onChange,
-  layoutKey,
 }: {
   value: T;
   options: { value: T; label: string }[];
   onChange: (next: T) => void;
-  layoutKey: string;
+  layoutKey?: string;
 }) {
   return (
     <div
-      className="inline-flex rounded-lg border p-0.5"
+      className="inline-flex flex-wrap gap-0.5 rounded-lg border p-0.5"
       style={{
         borderColor: "var(--border-subtle)",
         backgroundColor: "var(--bg-surface)",
@@ -139,23 +138,14 @@ export function SegmentedControl<T extends string>({
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className="relative rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors"
+            className="rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors"
             style={{
+              backgroundColor: active ? "var(--bg-elevated)" : "transparent",
+              borderColor: active ? "var(--accent)" : "transparent",
               color: active ? "var(--text-primary)" : "var(--text-secondary)",
             }}
           >
-            {active && (
-              <motion.span
-                layoutId={`seg-${layoutKey}`}
-                transition={{ type: "spring", stiffness: 440, damping: 34 }}
-                className="absolute inset-0 -z-0 rounded-md border"
-                style={{
-                  backgroundColor: "var(--bg-elevated)",
-                  borderColor: "var(--border-strong)",
-                }}
-              />
-            )}
-            <span className="relative z-10">{opt.label}</span>
+            {opt.label}
           </button>
         );
       })}

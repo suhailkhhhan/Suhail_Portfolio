@@ -34,11 +34,12 @@ export function ContactSection() {
           heading={meta.heading}
           highlight={meta.highlight}
           subtitle={meta.subtitle}
+          editTab="contact"
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Minimal Terminal / Direct Actions Card */}
-          <div className="precision-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+          <div className="cinema-surface flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
             <div className="space-y-6">
               <div>
                 <p className="mono-tag text-[10px]" style={{ color: "var(--accent)" }}>
@@ -153,7 +154,7 @@ export function ContactSection() {
           </div>
 
           {/* Clean Message Form */}
-          <div className="precision-card p-6 sm:p-8 lg:col-span-7">
+          <div className="cinema-surface p-6 sm:p-8 lg:col-span-7">
             <form
               action={contact.formEndpoint}
               method="POST"

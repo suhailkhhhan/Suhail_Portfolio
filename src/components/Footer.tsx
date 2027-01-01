@@ -23,7 +23,7 @@ export function Footer() {
           </span>
           <button
             type="button"
-            onClick={openAdmin}
+            onClick={() => openAdmin()}
             aria-label="Open Admin Studio"
             className="tactile-btn inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] opacity-70 transition-opacity hover:opacity-100"
             style={{

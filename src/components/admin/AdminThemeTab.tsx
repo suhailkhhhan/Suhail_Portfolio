@@ -77,8 +77,8 @@ export function AdminThemeTab() {
   return (
     <div className="space-y-6">
       <SectionGroup
-        title="Cinema Theme Presets"
-        description="Switch studio polarity, shader contrast, and surgical accent."
+        title="Studio Theme Presets"
+        description="Switch polarity, backdrop engine, and accent contrast immediately."
       >
         <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2">
           {THEME_PRESETS.map((preset) => {
@@ -93,7 +93,7 @@ export function AdminThemeTab() {
                     theme: { ...prev.theme, ...preset.values },
                   }))
                 }
-                className="flex items-start justify-between gap-3 rounded-lg border p-3 text-left transition-all"
+                className="flex items-start justify-between gap-3 rounded-lg border p-3 text-left transition-colors"
                 style={{
                   borderColor: active ? "var(--accent)" : "var(--border-subtle)",
                   backgroundColor: active
@@ -111,7 +111,7 @@ export function AdminThemeTab() {
                   </div>
                 </div>
                 <span
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-white/20"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-white/20"
                   style={{ backgroundColor: preset.values.accent }}
                 />
               </button>
@@ -120,10 +120,9 @@ export function AdminThemeTab() {
         </div>
       </SectionGroup>
 
-      <SectionGroup title="Palette & Surgical Accent">
+      <SectionGroup title="Palette & Surface Tokens">
         <SettingRow label="Surface Polarity">
           <SegmentedControl
-            layoutKey="theme-mode"
             value={theme.mode}
             options={[
               { value: "dark", label: "Dark" },
@@ -133,7 +132,10 @@ export function AdminThemeTab() {
           />
         </SettingRow>
 
-        <SettingRow label="Surgical Accent" hint="Drives Beams, LaserFlow, CTAs, and active indicators">
+        <SettingRow
+          label="Primary Accent"
+          hint="Drives kinetic beams, glare sweeps, CTAs, and active indicators"
+        >
           <div className="flex flex-wrap items-center gap-2">
             {SURGICAL_ACCENTS.map((sw) => {
               const selected =
@@ -145,7 +147,7 @@ export function AdminThemeTab() {
                   title={sw.name}
                   aria-label={sw.name}
                   onClick={() => setTheme("accent", sw.value)}
-                  className="h-5 w-5 rounded-full transition-transform hover:scale-110"
+                  className="h-5 w-5 rounded-sm transition-transform hover:scale-110"
                   style={{
                     backgroundColor: sw.value,
                     boxShadow: selected
@@ -174,14 +176,16 @@ export function AdminThemeTab() {
           </div>
         </SettingRow>
 
-        <SettingRow label="Surface Hex Colors">
+        <SettingRow label="Surface & Text Colors">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
                 ["bgPage", "Page"],
                 ["bgSurface", "Card"],
                 ["bgElevated", "Elevated"],
-                ["textPrimary", "Text"],
+                ["textPrimary", "Primary"],
+                ["textSecondary", "Muted"],
+                ["accentSecondary", "Secondary"],
               ] as const
             ).map(([k, label]) => (
               <label
@@ -203,15 +207,24 @@ export function AdminThemeTab() {
             ))}
           </div>
         </SettingRow>
+
+        <SliderRow
+          label="Hairline Border Opacity"
+          value={Math.round(theme.borderOpacity * 100)}
+          min={4}
+          max={40}
+          step={2}
+          unit="%"
+          onChange={(v) => setTheme("borderOpacity", v / 100)}
+        />
       </SectionGroup>
 
-      <SectionGroup title="Background & Shaders">
-        <SettingRow label="Background Engine">
+      <SectionGroup title="Background Engine (GPU-Composited)">
+        <SettingRow label="Background Mode">
           <SegmentedControl<BackgroundMode>
-            layoutKey="bg-mode"
             value={theme.backgroundMode}
             options={[
-              { value: "beams", label: "Beams" },
+              { value: "kinetic-beams", label: "Kinetic" },
               { value: "hairline-grid", label: "Grid" },
               { value: "radial-horizon", label: "Horizon" },
               { value: "gradient", label: "Gradient" },
@@ -222,7 +235,8 @@ export function AdminThemeTab() {
           />
         </SettingRow>
 
-        {theme.backgroundMode === "hairline-grid" && (
+        {(theme.backgroundMode === "kinetic-beams" ||
+          theme.backgroundMode === "hairline-grid") && (
           <SliderRow
             label="Architectural Grid Size"
             value={theme.gridCellSize}
@@ -301,14 +315,6 @@ export function AdminThemeTab() {
             />
           </div>
         )}
-
-        <SettingRow label="Cinema Film Grain">
-          <ToggleSwitch
-            label="Cinema Film Grain"
-            checked={theme.grainEnabled}
-            onChange={(v) => setTheme("grainEnabled", v)}
-          />
-        </SettingRow>
       </SectionGroup>
 
       <SectionGroup title="Typography & Geometry">
@@ -348,79 +354,106 @@ export function AdminThemeTab() {
         </div>
 
         <SliderRow
+          label="Type Scale Multiplier"
+          value={Math.round(theme.fontScale * 100)}
+          min={85}
+          max={120}
+          step={5}
+          unit="%"
+          onChange={(v) => setTheme("fontScale", v / 100)}
+        />
+
+        <SliderRow
           label="Card Corner Radius"
           value={theme.cardRadius}
-          min={4}
-          max={28}
+          min={0}
+          max={24}
           step={2}
           unit="px"
           onChange={(v) => setTheme("cardRadius", v)}
         />
-
-        <SliderRow
-          label="Glass Blur Intensity"
-          value={theme.glassBlur}
-          min={0}
-          max={28}
-          step={2}
-          unit="px"
-          onChange={(v) => setTheme("glassBlur", v)}
-        />
       </SectionGroup>
 
-      <SectionGroup title="Higgsfield Motion & React Bits">
-        <SettingRow label="WebGL Beams Shader" hint="Interactive rippling light ribbons in backdrop">
+      <SectionGroup
+        title="React Bits Motion Controls (60fps GPU)"
+        description="Toggle individual React Bits & GSAP effects globally."
+      >
+        <SettingRow
+          label="Kinetic Light Beams"
+          hint="GPU-composited ambient diagonal stage beams"
+        >
           <ToggleSwitch
-            label="WebGL Beams"
-            checked={theme.animations.heroBeams}
-            onChange={(v) => setAnim("heroBeams", v)}
+            label="Kinetic Light Beams"
+            checked={theme.animations.kineticBeams}
+            onChange={(v) => setAnim("kineticBeams", v)}
           />
         </SettingRow>
-        <SettingRow label="LaserFlow Stage Pour" hint="Laser shader pouring onto Hero 3D stage">
+        <SettingRow
+          label="GlareHover Cards"
+          hint="Lightweight diagonal specular sweep on card hover"
+        >
           <ToggleSwitch
-            label="LaserFlow"
-            checked={theme.animations.laserFlow}
-            onChange={(v) => setAnim("laserFlow", v)}
+            label="GlareHover Cards"
+            checked={theme.animations.glareCards}
+            onChange={(v) => setAnim("glareCards", v)}
           />
         </SettingRow>
-        <SettingRow label="ScrollVelocity Kinetic Bands" hint="Velocity-reactive marquee bands">
+        <SettingRow
+          label="GSAP Scroll Reveals"
+          hint="AnimatedContent viewport choreography across sections"
+        >
           <ToggleSwitch
-            label="ScrollVelocity"
+            label="GSAP Scroll Reveals"
+            checked={theme.animations.scrollReveals}
+            onChange={(v) => setAnim("scrollReveals", v)}
+          />
+        </SettingRow>
+        <SettingRow
+          label="ScrollVelocity Kinetic Bands"
+          hint="Scroll-speed reactive ticker banner"
+        >
+          <ToggleSwitch
+            label="ScrollVelocity Kinetic Bands"
             checked={theme.animations.scrollVelocity}
             onChange={(v) => setAnim("scrollVelocity", v)}
           />
         </SettingRow>
-        <SettingRow label="3D TiltedCards" hint="Interactive 3D tilt + glare on cards">
+        <SettingRow
+          label="BlurText + ShinyText Hero"
+          hint="Kinetic display headline reveal & metallic glint"
+        >
           <ToggleSwitch
-            label="3D TiltedCards"
-            checked={theme.animations.tiltedCards}
-            onChange={(v) => setAnim("tiltedCards", v)}
-          />
-        </SettingRow>
-        <SettingRow label="BlurText + ShinyText Hero" hint="Kinetic display typography">
-          <ToggleSwitch
-            label="BlurText"
+            label="BlurText + ShinyText Hero"
             checked={theme.animations.blurText}
             onChange={(v) => setAnim("blurText", v)}
           />
         </SettingRow>
-        <SettingRow label="DecryptedText Eyebrow" hint="Monospace scramble reveal">
+        <SettingRow
+          label="ShinyText Surface Glint"
+          hint="High-contrast specular highlight on Hero accent phrase"
+        >
           <ToggleSwitch
-            label="DecryptedText"
+            label="ShinyText Surface Glint"
+            checked={theme.animations.shinyText}
+            onChange={(v) => setAnim("shinyText", v)}
+          />
+        </SettingRow>
+        <SettingRow
+          label="DecryptedText Eyebrow"
+          hint="Monospace character scramble on section/hero command line"
+        >
+          <ToggleSwitch
+            label="DecryptedText Eyebrow"
             checked={theme.animations.decryptedText}
             onChange={(v) => setAnim("decryptedText", v)}
           />
         </SettingRow>
-        <SettingRow label="SpotlightCard Rim Glow" hint="Pointer-tracking glow on capability cards">
+        <SettingRow
+          label="Magnet Primary CTA"
+          hint="Tactile magnetic pull on primary hero action button"
+        >
           <ToggleSwitch
-            label="SpotlightCard"
-            checked={theme.animations.spotlightCards}
-            onChange={(v) => setAnim("spotlightCards", v)}
-          />
-        </SettingRow>
-        <SettingRow label="Magnetic Primary CTA" hint="Spring pull on primary button">
-          <ToggleSwitch
-            label="Magnet"
+            label="Magnet Primary CTA"
             checked={theme.animations.magnetButtons}
             onChange={(v) => setAnim("magnetButtons", v)}
           />

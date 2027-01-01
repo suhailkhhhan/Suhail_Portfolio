@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   Award,
@@ -10,7 +10,8 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
-import TiltedCard from "@/components/react-bits/TiltedCard";
+import AnimatedContent from "@/components/react-bits/AnimatedContent";
+import GlareHover from "@/components/react-bits/GlareHover";
 import { SectionHeading } from "@/components/SectionHeading";
 import { usePortfolio } from "@/context/PortfolioContext";
 
@@ -21,18 +22,10 @@ export function ExperienceSection() {
   const { config } = usePortfolio();
   const meta = config.sections.experience;
   const { experience, theme } = config;
-  const stageRef = useRef<HTMLDivElement>(null);
   const [certPreview, setCertPreview] = useState<{
     src: string;
     title: string;
   } | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "center center"],
-  });
-  const stageScale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
-  const stageOpacity = useTransform(scrollYProgress, [0, 0.5], [0.65, 1]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -55,76 +48,68 @@ export function ExperienceSection() {
           heading={meta.heading}
           highlight={meta.highlight}
           subtitle={meta.subtitle}
+          editTab="experience"
         />
 
-        {/* Featured Getroombookings Scroll-Scrubbed Autonomous Stage */}
+        {/* Featured Getroombookings Stage */}
         {featured && (
-          <motion.div
-            ref={stageRef}
-            style={{ scale: stageScale, opacity: stageOpacity }}
-            className="cinema-surface mb-8 p-6 sm:p-8"
+          <AnimatedContent
+            distance={28}
+            duration={0.55}
+            once
+            disabled={!theme.animations.scrollReveals}
+            className="mb-8"
           >
-            <div
-              className="flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-start"
-              style={{ borderColor: "var(--border-subtle)" }}
-            >
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span
-                    className="rounded px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
-                    style={{
-                      backgroundColor: "var(--accent)",
-                      color: "var(--accent-ink)",
-                    }}
+            <div className="cinema-surface p-6 sm:p-8">
+              <div
+                className="flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-start"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span
+                      className="rounded px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                      style={{
+                        backgroundColor: "var(--accent)",
+                        color: "var(--accent-ink)",
+                      }}
+                    >
+                      {featured.badge}
+                    </span>
+                    <span className="mono-tag text-[11px]">
+                      {featured.period} · {featured.location}
+                    </span>
+                  </div>
+                  <h3
+                    className="display-title text-2xl font-bold sm:text-3xl"
+                    style={{ color: "var(--text-primary)" }}
                   >
-                    {featured.badge}
-                  </span>
-                  <span className="mono-tag text-[11px]">
-                    {featured.period} · {featured.location}
-                  </span>
-                </div>
-                <h3
-                  className="display-title text-2xl font-bold sm:text-3xl"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {featured.organization}{" "}
-                  <span
-                    className="font-normal"
+                    {featured.organization}{" "}
+                    <span
+                      className="font-normal"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      — {featured.role}
+                    </span>
+                  </h3>
+                  <p
+                    className="max-w-3xl text-sm leading-relaxed"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    — {featured.role}
-                  </span>
-                </h3>
-                <p
-                  className="max-w-3xl text-sm leading-relaxed"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {featured.summary}
-                </p>
+                    {featured.summary}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            {/* Animated Live Data-Packet Flow Strip */}
-            {featured.architectureFlow.length > 0 && (
-              <div
-                className="relative mt-6 overflow-hidden rounded-xl border p-4"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-page)",
-                }}
-              >
-                <motion.div
-                  animate={{ x: ["-25%", "125%"] }}
-                  transition={{
-                    duration: 3.2,
-                    repeat: Infinity,
-                    ease: "linear",
+              {/* Pipeline Flow Strip */}
+              {featured.architectureFlow.length > 0 && (
+                <div
+                  className="mt-6 flex flex-wrap items-center gap-2.5 rounded-lg border p-4"
+                  style={{
+                    borderColor: "var(--border-subtle)",
+                    backgroundColor: "var(--bg-page)",
                   }}
-                  className="pointer-events-none absolute inset-y-0 left-0 w-40 opacity-20 blur-xl"
-                  style={{ backgroundColor: "var(--accent)" }}
-                />
-
-                <div className="relative flex flex-wrap items-center gap-2.5">
+                >
                   <span
                     className="mr-2 font-mono text-[10px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--accent)" }}
@@ -134,7 +119,7 @@ export function ExperienceSection() {
                   {featured.architectureFlow.map((node, i) => (
                     <div key={node} className="flex items-center gap-2.5">
                       <span
-                        className="rounded-lg border px-3 py-1.5 font-mono text-[11px]"
+                        className="rounded-md border px-3 py-1.5 font-mono text-[11px]"
                         style={{
                           borderColor: "var(--border-subtle)",
                           backgroundColor: "var(--bg-elevated)",
@@ -152,97 +137,92 @@ export function ExperienceSection() {
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* 4 Interactive 3D TiltedCard Bento Pillars */}
-            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {featured.pillars.map((pillar, idx) => {
-                const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-                return (
-                  <TiltedCard
-                    key={pillar.id}
-                    containerHeight="auto"
-                    containerWidth="100%"
-                    imageHeight="auto"
-                    imageWidth="100%"
-                    rotateAmplitude={theme.animations.tiltedCards ? 8 : 0}
-                    scaleOnHover={theme.animations.tiltedCards ? 1.02 : 1}
-                    glare={0.25}
-                    glareColor={theme.accent}
-                    showTooltip={false}
-                    radius={Math.max(10, theme.cardRadius - 2)}
-                  >
-                    <div
-                      className="flex h-full flex-col justify-between rounded-[inherit] border p-5"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        backgroundColor: "var(--bg-elevated)",
-                      }}
+              {/* 4 Pillars Grid with 60fps GlareHover */}
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {featured.pillars.map((pillar, idx) => {
+                  const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+                  return (
+                    <GlareHover
+                      key={pillar.id}
+                      width="100%"
+                      height="100%"
+                      borderRadius={`${Math.max(8, theme.cardRadius - 2)}px`}
+                      glareColor={theme.accent}
+                      glareOpacity={theme.animations.glareCards ? 0.22 : 0}
+                      mode="hover"
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <div
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border"
-                            style={{
-                              borderColor: "var(--border-subtle)",
-                              backgroundColor: "var(--bg-page)",
-                              color: "var(--accent)",
-                            }}
-                          >
-                            <Icon className="h-4 w-4" />
+                      <div
+                        className="flex h-full w-full flex-col justify-between rounded-[inherit] border p-5"
+                        style={{
+                          borderColor: "var(--border-subtle)",
+                          backgroundColor: "var(--bg-elevated)",
+                        }}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <div
+                              className="flex h-9 w-9 items-center justify-center rounded-lg border"
+                              style={{
+                                borderColor: "var(--border-subtle)",
+                                backgroundColor: "var(--bg-page)",
+                                color: "var(--accent)",
+                              }}
+                            >
+                              <Icon className="h-4 w-4" />
+                            </div>
+                            <span
+                              className="rounded border px-2 py-0.5 font-mono text-[10px]"
+                              style={{
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--accent)",
+                              }}
+                            >
+                              {pillar.metricBadge}
+                            </span>
                           </div>
-                          <span
-                            className="rounded border px-2 py-0.5 font-mono text-[10px]"
-                            style={{
-                              borderColor: "var(--border-subtle)",
-                              color: "var(--accent)",
-                            }}
+                          <p
+                            className="mono-tag mt-4 text-[10px]"
+                            style={{ color: "var(--accent)" }}
                           >
-                            {pillar.metricBadge}
-                          </span>
+                            {pillar.tag}
+                          </p>
+                          <h4
+                            className="mt-1 text-base font-semibold"
+                            style={{ color: "var(--text-primary)" }}
+                          >
+                            {pillar.title}
+                          </h4>
+                          <p
+                            className="mt-2 text-xs leading-relaxed sm:text-sm"
+                            style={{ color: "var(--text-secondary)" }}
+                          >
+                            {pillar.description}
+                          </p>
                         </div>
-                        <p
-                          className="mono-tag mt-4 text-[10px]"
-                          style={{ color: "var(--accent)" }}
-                        >
-                          {pillar.tag}
-                        </p>
-                        <h4
-                          className="mt-1 text-base font-semibold"
-                          style={{ color: "var(--text-primary)" }}
-                        >
-                          {pillar.title}
-                        </h4>
-                        <p
-                          className="mt-2 text-xs leading-relaxed sm:text-sm"
-                          style={{ color: "var(--text-secondary)" }}
-                        >
-                          {pillar.description}
-                        </p>
                       </div>
-                    </div>
-                  </TiltedCard>
-                );
-              })}
+                    </GlareHover>
+                  );
+                })}
+              </div>
             </div>
-          </motion.div>
+          </AnimatedContent>
         )}
 
         {/* Supporting Internships & Certifications */}
         {supporting.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {supporting.map((item, idx) => (
-              <motion.div
+          <AnimatedContent
+            distance={20}
+            duration={0.5}
+            stagger={0.08}
+            once
+            disabled={!theme.animations.scrollReveals}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          >
+            {supporting.map((item) => (
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.08,
-                  ease: KINETIC_EASE,
-                }}
                 className="cinema-surface flex flex-col justify-between p-6"
               >
                 <div>
@@ -317,13 +297,13 @@ export function ExperienceSection() {
                     <span>View Certificate</span>
                   </button>
                 )}
-              </motion.div>
+              </div>
             ))}
-          </div>
+          </AnimatedContent>
         )}
       </div>
 
-      {/* Certificate Lightbox */}
+      {/* Certificate Modal */}
       <AnimatePresence>
         {certPreview && (
           <motion.div
@@ -331,16 +311,16 @@ export function ExperienceSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCertPreview(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label={certPreview.title}
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 8 }}
-              transition={{ duration: 0.25, ease: KINETIC_EASE }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.22, ease: KINETIC_EASE }}
               onClick={(e) => e.stopPropagation()}
               className="cinema-surface w-full max-w-3xl p-4 sm:p-6"
             >
@@ -368,7 +348,7 @@ export function ExperienceSection() {
               <img
                 src={certPreview.src}
                 alt={certPreview.title}
-                className="max-h-[75vh] w-full rounded-xl object-contain"
+                className="max-h-[75vh] w-full rounded-lg object-contain"
               />
             </motion.div>
           </motion.div>

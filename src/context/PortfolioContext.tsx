@@ -11,27 +11,40 @@ import type { GitHubAuthInfo } from "@/lib/githubCms";
 import { applyThemeToDocument } from "@/lib/theme";
 import type { PortfolioConfig } from "@/types/portfolio";
 
-const DRAFT_STORAGE_KEY = "suhail_portfolio_admin_draft_v3";
+const DRAFT_STORAGE_KEY = "suhail_portfolio_admin_draft_v5";
 const TOKEN_STORAGE_KEY = "suhail_portfolio_admin_gh_token";
-const LOCAL_ADMIN_PIN_KEY = "suhail_portfolio_admin_local_pin";
+const LOCAL_ADMIN_KEY = "suhail_portfolio_admin_local_unlocked";
+
+export type StudioTabId =
+  | "theme"
+  | "layout"
+  | "hero"
+  | "experience"
+  | "projects"
+  | "skills"
+  | "contact";
 
 interface PortfolioContextValue {
   config: PortfolioConfig;
   isLoadingConfig: boolean;
   isAdminOpen: boolean;
+  isAdminPeeking: boolean;
+  setIsAdminPeeking: (peeking: boolean) => void;
+  activeStudioTab: StudioTabId;
+  setActiveStudioTab: (tab: StudioTabId) => void;
   isAdminUnlocked: boolean;
   hasUnsavedDraft: boolean;
   authMode: "github" | "local" | null;
   githubToken: string;
   githubUser: GitHubAuthInfo | null;
-  openAdmin: () => void;
+  openAdmin: (tab?: StudioTabId) => void;
   closeAdmin: () => void;
   unlockWithGitHub: (
     token: string,
     info: GitHubAuthInfo,
     remember: boolean
   ) => void;
-  unlockLocalDraft: (pin: string) => void;
+  unlockLocalDraft: () => void;
   lockAdmin: () => void;
   updateConfig: (updater: (prev: PortfolioConfig) => PortfolioConfig) => void;
   replaceConfig: (next: PortfolioConfig) => void;
@@ -43,8 +56,7 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 function mergeWithDefaults(partial: Partial<PortfolioConfig>): PortfolioConfig {
-  const versionMatch = partial.version === DEFAULT_PORTFOLIO_CONFIG.version;
-  if (!versionMatch) {
+  if (partial.version !== DEFAULT_PORTFOLIO_CONFIG.version) {
     return DEFAULT_PORTFOLIO_CONFIG;
   }
   return {
@@ -91,7 +103,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         return mergeWithDefaults(JSON.parse(savedDraft));
       }
     } catch {
-      // ignore invalid storage
+      // ignore storage errors
     }
     return DEFAULT_PORTFOLIO_CONFIG;
   });
@@ -107,6 +119,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return false;
     return window.location.hash === "#admin";
   });
+  const [isAdminPeeking, setIsAdminPeeking] = useState<boolean>(false);
+  const [activeStudioTab, setActiveStudioTab] = useState<StudioTabId>("theme");
   const [githubToken, setGithubToken] = useState<string>(() => {
     try {
       return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
@@ -115,7 +129,13 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
   });
   const [githubUser, setGithubUser] = useState<GitHubAuthInfo | null>(null);
-  const [authMode, setAuthMode] = useState<"github" | "local" | null>(null);
+  const [authMode, setAuthMode] = useState<"github" | "local" | null>(() => {
+    try {
+      return localStorage.getItem(LOCAL_ADMIN_KEY) === "1" ? "local" : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -134,7 +154,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .catch(() => {
-        // Fallback to bundled DEFAULT_PORTFOLIO_CONFIG
+        // Fallback to DEFAULT_PORTFOLIO_CONFIG
       })
       .finally(() => {
         if (!cancelled) setIsLoadingConfig(false);
@@ -225,6 +245,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setGithubUser(info);
       setAuthMode("github");
       try {
+        localStorage.removeItem(LOCAL_ADMIN_KEY);
         if (remember) localStorage.setItem(TOKEN_STORAGE_KEY, token);
         else localStorage.removeItem(TOKEN_STORAGE_KEY);
       } catch {
@@ -234,9 +255,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const unlockLocalDraft = useCallback((pin: string) => {
+  const unlockLocalDraft = useCallback(() => {
     try {
-      localStorage.setItem(LOCAL_ADMIN_PIN_KEY, pin || "local");
+      localStorage.setItem(LOCAL_ADMIN_KEY, "1");
     } catch {
       // ignore
     }
@@ -244,12 +265,24 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const lockAdmin = useCallback(() => {
+    try {
+      localStorage.removeItem(LOCAL_ADMIN_KEY);
+    } catch {
+      // ignore
+    }
     setAuthMode(null);
     setGithubUser(null);
+    setIsAdminPeeking(false);
   }, []);
 
-  const openAdmin = useCallback(() => setIsAdminOpen(true), []);
+  const openAdmin = useCallback((tab?: StudioTabId) => {
+    setIsAdminPeeking(false);
+    if (tab) setActiveStudioTab(tab);
+    setIsAdminOpen(true);
+  }, []);
+
   const closeAdmin = useCallback(() => {
+    setIsAdminPeeking(false);
     setIsAdminOpen(false);
     if (window.location.hash === "#admin") {
       history.replaceState(
@@ -265,6 +298,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       config,
       isLoadingConfig,
       isAdminOpen,
+      isAdminPeeking,
+      setIsAdminPeeking,
+      activeStudioTab,
+      setActiveStudioTab,
       isAdminUnlocked: authMode !== null,
       hasUnsavedDraft,
       authMode,
@@ -285,6 +322,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       config,
       isLoadingConfig,
       isAdminOpen,
+      isAdminPeeking,
+      activeStudioTab,
       authMode,
       hasUnsavedDraft,
       githubToken,

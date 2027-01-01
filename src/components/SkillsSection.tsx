@@ -1,9 +1,7 @@
-import { motion } from "motion/react";
-import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import AnimatedContent from "@/components/react-bits/AnimatedContent";
+import GlareHover from "@/components/react-bits/GlareHover";
 import { SectionHeading } from "@/components/SectionHeading";
 import { usePortfolio } from "@/context/PortfolioContext";
-
-const KINETIC_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SkillsSection() {
   const { config } = usePortfolio();
@@ -20,12 +18,28 @@ export function SkillsSection() {
           heading={meta.heading}
           highlight={meta.highlight}
           subtitle={meta.subtitle}
+          editTab="skills"
         />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {skillGroups.map((group, idx) => {
-            const content = (
-              <div>
+        <AnimatedContent
+          distance={20}
+          duration={0.5}
+          stagger={0.07}
+          once
+          disabled={!theme.animations.scrollReveals}
+          className="grid grid-cols-1 gap-5 md:grid-cols-2"
+        >
+          {skillGroups.map((group) => (
+            <GlareHover
+              key={group.id}
+              width="100%"
+              height="100%"
+              borderRadius={`${theme.cardRadius}px`}
+              glareColor={theme.accent}
+              glareOpacity={theme.animations.glareCards ? 0.2 : 0}
+              mode="hover"
+            >
+              <div className="cinema-surface h-full w-full p-6 sm:p-7">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3
                     className="text-lg font-bold tracking-tight"
@@ -45,7 +59,7 @@ export function SkillsSection() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors hover:border-[var(--accent)]"
+                      className="rounded-md border px-3 py-1.5 font-mono text-xs transition-colors hover:border-[var(--accent)]"
                       style={{
                         borderColor: "var(--border-subtle)",
                         backgroundColor: "var(--bg-page)",
@@ -57,43 +71,9 @@ export function SkillsSection() {
                   ))}
                 </div>
               </div>
-            );
-
-            return (
-              <motion.div
-                key={group.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.06,
-                  ease: KINETIC_EASE,
-                }}
-              >
-                {theme.animations.spotlightCards ? (
-                  <SpotlightCard
-                    theme={theme.mode}
-                    spotlightColor={theme.accent}
-                    intensity={0.14}
-                    borderGlow={0.5}
-                    className="cinema-surface h-full p-6 sm:p-7"
-                    style={{
-                      borderRadius: "var(--card-radius)",
-                      backgroundColor: "var(--bg-surface)",
-                    }}
-                  >
-                    {content}
-                  </SpotlightCard>
-                ) : (
-                  <div className="cinema-surface h-full p-6 sm:p-7">
-                    {content}
-                  </div>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
+            </GlareHover>
+          ))}
+        </AnimatedContent>
       </div>
     </section>
   );

@@ -7,10 +7,11 @@ import {
   ExternalLink,
   Eye,
   KeyRound,
-  Layers,
+  LayoutGrid,
   Loader2,
   Lock,
   LogOut,
+  Mail,
   Palette,
   Rocket,
   RotateCcw,
@@ -22,12 +23,13 @@ import {
 import {
   AdminExperienceTab,
   AdminHeroTab,
+  AdminLayoutTab,
   AdminSectionsContactTab,
   AdminSkillsTab,
 } from "@/components/admin/AdminContentTabs";
 import { AdminProjectsTab } from "@/components/admin/AdminProjectsTab";
 import { AdminThemeTab } from "@/components/admin/AdminThemeTab";
-import { usePortfolio } from "@/context/PortfolioContext";
+import { type StudioTabId, usePortfolio } from "@/context/PortfolioContext";
 import {
   REPO_NAME,
   REPO_OWNER,
@@ -35,34 +37,26 @@ import {
   verifyAdminToken,
 } from "@/lib/githubCms";
 
-type StudioTab =
-  | "theme"
-  | "hero"
-  | "experience"
-  | "projects"
-  | "skills"
-  | "sections";
-
-const NAV_ITEMS: { id: StudioTab; label: string; icon: typeof Palette }[] = [
-  { id: "theme", label: "Appearance", icon: Palette },
-  { id: "hero", label: "Identity & Hero", icon: User },
+const NAV_ITEMS: { id: StudioTabId; label: string; icon: typeof Palette }[] = [
+  { id: "theme", label: "Theme & Motion", icon: Palette },
+  { id: "layout", label: "Nav & Layout", icon: LayoutGrid },
+  { id: "hero", label: "Hero & Resume", icon: User },
   { id: "experience", label: "Experience", icon: Briefcase },
-  { id: "projects", label: "Systems", icon: Cpu },
-  { id: "skills", label: "Capabilities", icon: Wrench },
-  { id: "sections", label: "A–Z & Backup", icon: Layers },
+  { id: "projects", label: "Projects", icon: Cpu },
+  { id: "skills", label: "Skills", icon: Wrench },
+  { id: "contact", label: "Contact & JSON", icon: Mail },
 ];
 
-const APPLE_SPRING = {
-  type: "spring" as const,
-  stiffness: 380,
-  damping: 32,
-  mass: 0.8,
-};
+const KINETIC_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function AdminStudio() {
   const {
     config,
     isAdminOpen,
+    isAdminPeeking,
+    setIsAdminPeeking,
+    activeStudioTab,
+    setActiveStudioTab,
     isAdminUnlocked,
     hasUnsavedDraft,
     authMode,
@@ -76,8 +70,6 @@ export function AdminStudio() {
     markPublished,
   } = usePortfolio();
 
-  const [tab, setTab] = useState<StudioTab>("theme");
-  const [peeking, setPeeking] = useState(false);
   const [tokenInput, setTokenInput] = useState(githubToken);
   const [rememberToken, setRememberToken] = useState(true);
   const [verifying, setVerifying] = useState(false);
@@ -96,13 +88,13 @@ export function AdminStudio() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isAdminOpen) {
-        if (peeking) setPeeking(false);
+        if (isAdminPeeking) setIsAdminPeeking(false);
         else closeAdmin();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isAdminOpen, peeking, closeAdmin]);
+  }, [isAdminOpen, isAdminPeeking, setIsAdminPeeking, closeAdmin]);
 
   const handleGitHubUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,27 +133,33 @@ export function AdminStudio() {
 
   if (!isAdminOpen) return null;
 
-  // Compact floating pill while peeking at the live site
-  if (peeking && isAdminUnlocked) {
+  if (isAdminPeeking && isAdminUnlocked) {
     return (
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl border px-3 py-2 shadow-2xl apple-glass">
-        <span
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: "var(--accent)" }}
-        />
-        <span className="font-mono text-[11px]">Live Preview</span>
-        <button
-          type="button"
-          onClick={() => setPeeking(false)}
-          className="tactile-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold"
-          style={{
-            backgroundColor: "var(--accent)",
-            color: "var(--accent-ink)",
-          }}
+      <div className="fixed bottom-6 right-6 z-50">
+        <div
+          className="cinema-surface flex items-center gap-3 px-3.5 py-2.5 shadow-2xl"
+          style={{ borderColor: "var(--border-strong)" }}
         >
-          <SlidersHorizontal className="h-3 w-3" />
-          <span>Resume Studio</span>
-        </button>
+          <span
+            className="h-2 w-2 shrink-0 rounded-sm"
+            style={{ backgroundColor: "var(--accent)" }}
+          />
+          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-wider">
+            Live Preview
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsAdminPeeking(false)}
+            className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold"
+            style={{
+              backgroundColor: "var(--accent)",
+              color: "var(--accent-ink)",
+            }}
+          >
+            <SlidersHorizontal className="h-3 w-3" />
+            <span>Resume Studio</span>
+          </button>
+        </div>
       </div>
     );
   }
@@ -172,63 +170,55 @@ export function AdminStudio() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.18 }}
+        transition={{ duration: 0.16, ease: KINETIC_EASE }}
         onClick={closeAdmin}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-md sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
       >
         <motion.div
           role="dialog"
           aria-modal="true"
           aria-label="Portfolio Admin Studio"
-          initial={{ opacity: 0, scale: 0.97, y: 12 }}
+          initial={{ opacity: 0, scale: 0.98, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.97, y: 8 }}
-          transition={APPLE_SPRING}
+          exit={{ opacity: 0, scale: 0.98, y: 6 }}
+          transition={{ duration: 0.2, ease: KINETIC_EASE }}
           onClick={(e) => e.stopPropagation()}
-          className="apple-glass flex h-[min(86vh,740px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
+          className="cinema-surface flex h-[min(88vh,780px)] w-full max-w-5xl flex-col overflow-hidden"
           style={{
             borderColor: "var(--border-strong)",
-            backgroundColor:
-              "color-mix(in srgb, var(--bg-surface) 95%, transparent)",
+            backgroundColor: "var(--bg-surface)",
           }}
         >
-          {/* Window Chrome Header */}
+          {/* Precision Studio Header */}
           <div
             className="flex items-center justify-between border-b px-5 py-3.5"
-            style={{ borderColor: "var(--border-subtle)" }}
+            style={{
+              borderColor: "var(--border-subtle)",
+              backgroundColor: "var(--bg-page)",
+            }}
           >
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={closeAdmin}
-                  aria-label="Close Studio"
-                  className="h-3 w-3 rounded-full bg-[#ff5f57] transition-opacity hover:opacity-80"
-                />
-                <button
-                  type="button"
-                  onClick={() => isAdminUnlocked && setPeeking(true)}
-                  aria-label="Peek Live Site"
-                  className="h-3 w-3 rounded-full bg-[#febc2e] transition-opacity hover:opacity-80"
-                />
-                <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-              </div>
-
-              <div className="h-4 w-px" style={{ backgroundColor: "var(--border-subtle)" }} />
-
-              <div>
-                <span className="text-xs font-semibold">Portfolio Studio</span>
-                <span
-                  className="ml-2 font-mono text-[10px]"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {isAdminUnlocked
-                    ? authMode === "github" && githubUser
-                      ? `@${githubUser.login} · GitHub CMS`
-                      : "Local Draft Mode"
-                    : "Locked"}
-                </span>
-              </div>
+              <span
+                className="h-2.5 w-2.5 rounded-sm"
+                style={{ backgroundColor: "var(--accent)" }}
+              />
+              <span className="font-display text-xs font-bold tracking-wider uppercase">
+                Portfolio Studio
+              </span>
+              <span
+                className="hidden h-3.5 w-px sm:inline-block"
+                style={{ backgroundColor: "var(--border-subtle)" }}
+              />
+              <span
+                className="hidden font-mono text-[10px] sm:inline"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {isAdminUnlocked
+                  ? authMode === "github" && githubUser
+                    ? `@${githubUser.login} · GitHub CMS`
+                    : "Local Draft Mode · Instant Preview"
+                  : "Authentication Required"}
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -236,11 +226,11 @@ export function AdminStudio() {
                 <>
                   <button
                     type="button"
-                    onClick={() => setPeeking(true)}
-                    className="tactile-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium"
+                    onClick={() => setIsAdminPeeking(true)}
+                    className="tactile-btn inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium"
                     style={{
                       borderColor: "var(--border-subtle)",
-                      backgroundColor: "var(--bg-page)",
+                      backgroundColor: "var(--bg-surface)",
                       color: "var(--text-secondary)",
                     }}
                   >
@@ -250,10 +240,10 @@ export function AdminStudio() {
                   <button
                     type="button"
                     onClick={lockAdmin}
-                    className="tactile-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium"
+                    className="tactile-btn inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium"
                     style={{
                       borderColor: "var(--border-subtle)",
-                      backgroundColor: "var(--bg-page)",
+                      backgroundColor: "var(--bg-surface)",
                       color: "var(--text-secondary)",
                     }}
                   >
@@ -266,10 +256,10 @@ export function AdminStudio() {
                 type="button"
                 onClick={closeAdmin}
                 aria-label="Close Admin Studio"
-                className="tactile-btn inline-flex h-7 w-7 items-center justify-center rounded-lg border"
+                className="tactile-btn inline-flex h-7 w-7 items-center justify-center rounded-md border"
                 style={{
                   borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-page)",
+                  backgroundColor: "var(--bg-surface)",
                   color: "var(--text-primary)",
                 }}
               >
@@ -281,21 +271,22 @@ export function AdminStudio() {
           {!isAdminUnlocked ? (
             /* Auth Gate */
             <div className="flex flex-1 items-center justify-center overflow-y-auto p-6">
-              <div className="precision-card w-full max-w-md p-6 sm:p-7">
+              <div className="cinema-surface w-full max-w-md p-6 sm:p-7">
                 <div className="flex items-center gap-2.5">
                   <Lock className="h-4 w-4" style={{ color: "var(--accent)" }} />
-                  <h2 className="text-base font-semibold">Admin Access</h2>
+                  <h2 className="text-base font-semibold">Admin CMS Unlock</h2>
                 </div>
                 <p
                   className="mt-2 text-xs leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Authenticate with a GitHub Fine-Grained Personal Access Token
-                  (<strong>Contents: Read &amp; Write</strong> on{" "}
+                  Connect a GitHub Fine-Grained Token with{" "}
+                  <strong>Contents: Read &amp; Write</strong> on{" "}
                   <code>
                     {REPO_OWNER}/{REPO_NAME}
-                  </code>
-                  ) to edit and publish live to GitHub Pages.
+                  </code>{" "}
+                  to edit and commit live to GitHub Pages, or open Local Preview
+                  Mode for immediate testing &amp; JSON export.
                 </p>
 
                 <form onSubmit={handleGitHubUnlock} className="mt-5 space-y-4">
@@ -357,7 +348,7 @@ export function AdminStudio() {
                     <span>
                       {verifying
                         ? "Verifying Repo Access..."
-                        : "Unlock with GitHub"}
+                        : "Unlock & Publish to GitHub"}
                     </span>
                   </button>
                 </form>
@@ -368,22 +359,21 @@ export function AdminStudio() {
                 >
                   <button
                     type="button"
-                    onClick={() => unlockLocalDraft("local")}
+                    onClick={() => unlockLocalDraft()}
                     className="tactile-btn inline-flex w-full items-center justify-center rounded-lg border px-4 py-2 text-xs font-medium"
                     style={{
                       borderColor: "var(--border-strong)",
                       backgroundColor: "var(--bg-page)",
                     }}
                   >
-                    Open in Local Preview Mode
+                    Open in Local Preview Mode (Edit Everything A–Z)
                   </button>
                 </div>
               </div>
             </div>
           ) : (
-            /* Linear Two-Pane Settings Layout */
+            /* Two-Pane A-Z Editor Workspace */
             <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-              {/* Left Sidebar Navigation */}
               <aside
                 className="flex shrink-0 gap-1 overflow-x-auto border-b p-2.5 md:w-52 md:flex-col md:border-b-0 md:border-r md:p-3"
                 style={{
@@ -393,14 +383,17 @@ export function AdminStudio() {
               >
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
-                  const active = tab === item.id;
+                  const active = activeStudioTab === item.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setTab(item.id)}
-                      className="flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors"
+                      onClick={() => setActiveStudioTab(item.id)}
+                      className="flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors"
                       style={{
+                        borderColor: active
+                          ? "var(--border-strong)"
+                          : "transparent",
                         backgroundColor: active
                           ? "var(--bg-elevated)"
                           : "transparent",
@@ -423,18 +416,18 @@ export function AdminStudio() {
                 })}
               </aside>
 
-              {/* Right Content Pane */}
               <div className="flex min-h-0 flex-1 flex-col">
                 <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-                  {tab === "theme" && <AdminThemeTab />}
-                  {tab === "hero" && <AdminHeroTab />}
-                  {tab === "experience" && <AdminExperienceTab />}
-                  {tab === "projects" && <AdminProjectsTab />}
-                  {tab === "skills" && <AdminSkillsTab />}
-                  {tab === "sections" && <AdminSectionsContactTab />}
+                  {activeStudioTab === "theme" && <AdminThemeTab />}
+                  {activeStudioTab === "layout" && <AdminLayoutTab />}
+                  {activeStudioTab === "hero" && <AdminHeroTab />}
+                  {activeStudioTab === "experience" && <AdminExperienceTab />}
+                  {activeStudioTab === "projects" && <AdminProjectsTab />}
+                  {activeStudioTab === "skills" && <AdminSkillsTab />}
+                  {activeStudioTab === "contact" && <AdminSectionsContactTab />}
                 </div>
 
-                {/* Bottom Publish Bar */}
+                {/* Bottom Action & Publish Bar */}
                 <div
                   className="space-y-2 border-t px-5 py-3.5"
                   style={{
