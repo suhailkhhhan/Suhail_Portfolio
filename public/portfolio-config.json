@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2027-01-01T09:43:24.164Z",
+  "version": 5,
+  "updatedAt": "2027-01-01T09:45:24.589Z",
   "site": {
     "pageTitle": "Suhail Khan — AI Engineer & Systems Builder",
     "brandName": "SUHAIL.AI",
@@ -139,9 +139,9 @@
         },
         {
           "id": "grb-claude",
-          "title": "Claude-Powered Automation",
+          "title": "Claude-Powered LinkedIn Automation",
           "tag": "AI Operations",
-          "description": "Designed an AI-driven workflow using Claude automation for OTAs.",
+          "description": "Designed an AI-driven workflow using Claude automation to systematically optimize LinkedIn outreach, positioning, and content operations.",
           "metricBadge": "Claude Agent"
         },
         {
@@ -455,13 +455,13 @@
     {
       "id": "sg-frontend",
       "title": "Frontend & Motion",
-      "caption": "Shaders · 60fps UI",
+      "caption": "GSAP · Framer Motion",
       "items": [
         "React 19",
         "TypeScript",
         "Tailwind CSS",
+        "GSAP ScrollTrigger",
         "Framer Motion",
-        "WebGL Shaders",
         "React Bits"
       ]
     }
@@ -478,40 +478,36 @@
     "submitButtonLabel": "Send Message"
   },
   "theme": {
-    "presetName": "Solar Obsidian",
-    "mode": "dark",
-    "bgPage": "#070708",
-    "bgSurface": "#0E0E11",
-    "bgElevated": "#16161B",
-    "textPrimary": "#FAFAFA",
-    "textSecondary": "#94949E",
-    "accent": "#FF4F00",
-    "accentSecondary": "#FB923C",
+    "presetName": "Editorial Daylight",
+    "mode": "light",
+    "bgPage": "#FAFAFA",
+    "bgSurface": "#FFFFFF",
+    "bgElevated": "#F2F2F5",
+    "textPrimary": "#09090B",
+    "textSecondary": "#52525B",
+    "accent": "#2563EB",
+    "accentSecondary": "#FF4F00",
     "borderOpacity": 0.1,
-    "cardRadius": 16,
-    "glassBlur": 16,
+    "cardRadius": 12,
     "fontDisplay": "Space Grotesk",
     "fontBody": "Inter",
     "fontMono": "JetBrains Mono",
     "fontScale": 1,
-    "backgroundMode": "beams",
-    "backgroundGradient": "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(210, 255, 40, 0.12), transparent 70%), linear-gradient(180deg, #050506 0%, #0B0B0E 100%)",
+    "backgroundMode": "hairline-grid",
+    "backgroundGradient": "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(210, 255, 40, 0.12), transparent 70%), linear-gradient(180deg, #050506 0%, #0C0C0F 100%)",
     "backgroundImageUrl": "",
     "backgroundImageOpacity": 0.25,
     "backgroundImageBlur": 4,
-    "grainEnabled": false,
     "gridCellSize": 48,
     "animations": {
-      "heroBeams": false,
-      "laserFlow": false,
-      "scrollVelocity": false,
-      "tiltedCards": true,
+      "kineticBeams": false,
+      "scrollVelocity": true,
+      "glareCards": false,
+      "scrollReveals": true,
       "blurText": true,
       "decryptedText": true,
       "shinyText": true,
-      "spotlightCards": true,
-      "magnetButtons": true,
-      "springSpeed": "balanced"
+      "magnetButtons": true
     }
   }
 }
