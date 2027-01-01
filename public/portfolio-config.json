@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2027-01-01T09:45:24.589Z",
+  "updatedAt": "2027-01-01T09:46:56.117Z",
   "site": {
     "pageTitle": "Suhail Khan — AI Engineer & Systems Builder",
     "brandName": "SUHAIL.AI",
@@ -139,9 +139,9 @@
         },
         {
           "id": "grb-claude",
-          "title": "Claude-Powered LinkedIn Automation",
+          "title": "Claude-Powered Automation",
           "tag": "AI Operations",
-          "description": "Designed an AI-driven workflow using Claude automation to systematically optimize LinkedIn outreach, positioning, and content operations.",
+          "description": "Designed an AI-driven workflow using Claude automation for OTAs.",
           "metricBadge": "Claude Agent"
         },
         {
@@ -503,7 +503,7 @@
       "kineticBeams": false,
       "scrollVelocity": true,
       "glareCards": false,
-      "scrollReveals": true,
+      "scrollReveals": false,
       "blurText": true,
       "decryptedText": true,
       "shinyText": true,
