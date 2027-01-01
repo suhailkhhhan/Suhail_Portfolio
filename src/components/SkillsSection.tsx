@@ -1,44 +1,18 @@
-import { useMemo } from "react";
-import LogoLoop, { type LogoItem } from "@/components/react-bits/LogoLoop";
+import { motion } from "motion/react";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SkillIcon } from "@/components/SkillIcon";
 import { usePortfolio } from "@/context/PortfolioContext";
+
+const APPLE_SPRING = {
+  type: "spring" as const,
+  stiffness: 380,
+  damping: 32,
+  mass: 0.8,
+};
 
 export function SkillsSection() {
   const { config } = usePortfolio();
   const meta = config.sections.skills;
-  const { skills, theme } = config;
-
-  const loopItems = useMemo<LogoItem[]>(
-    () =>
-      skills.map((skill) => ({
-        title: skill.name,
-        ariaLabel: skill.name,
-        node: (
-          <div
-            className="inline-flex items-center gap-2.5 rounded-xl border px-3.5 py-2"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-surface)",
-            }}
-          >
-            <SkillIcon
-              iconKey={skill.iconKey}
-              customUrl={skill.customIconUrl}
-              name={skill.name}
-              className="h-5 w-5"
-            />
-            <span
-              className="text-xs font-medium"
-              style={{ color: "var(--text-primary)" }}
-            >
-              {skill.name}
-            </span>
-          </div>
-        ),
-      })),
-    [skills]
-  );
+  const groups = config.skillGroups;
 
   if (!meta.visible) return null;
 
@@ -46,67 +20,56 @@ export function SkillsSection() {
     <section id="skills" className="px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          eyebrow={meta.eyebrow}
           heading={meta.heading}
           highlight={meta.highlight}
           subtitle={meta.subtitle}
         />
 
-        {theme.animations.skillMarquee && skills.length > 0 && (
-          <div
-            className="mb-10 overflow-hidden rounded-2xl border py-4"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor:
-                "color-mix(in srgb, var(--bg-surface) 75%, transparent)",
-            }}
-          >
-            <LogoLoop
-              logos={loopItems}
-              speed={48}
-              pauseOnHover
-              fadeOut
-              gap={16}
-              logoHeight={40}
-              ariaLabel="Technical stack marquee"
-            />
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {skills.map((skill) => (
-            <div
-              key={skill.id}
-              className="graphite-panel group p-5 transition-transform duration-200 hover:-translate-y-0.5"
+        {/* Categorized Precision Grid — Zero Progress Bars */}
+        <div
+          className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border md:grid-cols-2"
+          style={{
+            borderColor: "var(--border-subtle)",
+            backgroundColor: "var(--border-subtle)",
+          }}
+        >
+          {groups.map((group, idx) => (
+            <motion.div
+              key={group.id}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ ...APPLE_SPRING, delay: idx * 0.04 }}
+              className="p-6 sm:p-8"
+              style={{ backgroundColor: "var(--bg-surface)" }}
             >
-              <div className="graphite-liner" />
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <SkillIcon
-                    iconKey={skill.iconKey}
-                    customUrl={skill.customIconUrl}
-                    name={skill.name}
-                    className="h-9 w-9"
-                  />
-                  <span className="mono-label text-[10px]">
-                    {skill.category.split(" ")[0]}
-                  </span>
-                </div>
-                <div>
-                  <h3
-                    className="text-base font-semibold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {skill.name}
-                  </h3>
-                  <p
-                    className="mt-1 text-xs"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {skill.proficiency}
-                  </p>
-                </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3
+                  className="text-lg font-semibold tracking-tight"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {group.title}
+                </h3>
+                <span className="mono-tag text-[10px]">{group.caption}</span>
               </div>
-            </div>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors"
+                    style={{
+                      borderColor: "var(--border-subtle)",
+                      backgroundColor: "var(--bg-page)",
+                      color: "var(--text-primary)",
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

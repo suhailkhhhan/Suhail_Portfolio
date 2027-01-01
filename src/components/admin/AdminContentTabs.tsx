@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { Download, Loader2, Plus, RotateCcw, Trash2, Upload } from "lucide-react";
-import { DEFAULT_PORTFOLIO_CONFIG } from "@/data/defaultConfig";
+import {
+  SectionGroup,
+  SettingRow,
+  StudioInput,
+  StudioTextarea,
+  ToggleSwitch,
+} from "@/components/admin/StudioControls";
 import { usePortfolio } from "@/context/PortfolioContext";
+import { DEFAULT_PORTFOLIO_CONFIG } from "@/data/defaultConfig";
 import { uploadAssetToGitHub } from "@/lib/githubCms";
-import type { SectionKey, SkillItem } from "@/types/portfolio";
+import type { SectionKey } from "@/types/portfolio";
 
 export function AdminHeroTab() {
   const { config, updateConfig, githubToken, authMode } = usePortfolio();
@@ -40,206 +47,202 @@ export function AdminHeroTab() {
   };
 
   return (
-    <div className="space-y-4 text-xs">
-      <div className="grid grid-cols-2 gap-2.5">
-        <label className="space-y-1">
-          <span className="opacity-70">Browser Tab Title</span>
-          <input
-            type="text"
-            value={site.pageTitle}
-            onChange={(e) =>
-              updateConfig((p) => ({
-                ...p,
-                site: { ...p.site, pageTitle: e.target.value },
-              }))
-            }
-            className="w-full rounded-xl border px-3 py-2"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          />
-        </label>
-        <label className="space-y-1">
-          <span className="opacity-70">Navbar Brand</span>
-          <input
-            type="text"
+    <div className="space-y-6">
+      <SectionGroup title="Site Identity & Navigation">
+        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
+          <StudioInput
+            label="Brand Name"
             value={site.brandName}
-            onChange={(e) =>
-              updateConfig((p) => ({
-                ...p,
-                site: { ...p.site, brandName: e.target.value },
-              }))
+            onChange={(v) =>
+              updateConfig((p) => ({ ...p, site: { ...p.site, brandName: v } }))
             }
-            className="w-full rounded-xl border px-3 py-2"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
           />
-        </label>
-      </div>
-
-      <label className="block space-y-1">
-        <span className="opacity-70">Availability Pill</span>
-        <input
-          type="text"
-          value={hero.availabilityText}
-          onChange={(e) =>
-            updateConfig((p) => ({
-              ...p,
-              hero: { ...p.hero, availabilityText: e.target.value },
-            }))
-          }
-          className="w-full rounded-xl border px-3 py-2"
-          style={{
-            borderColor: "var(--border-subtle)",
-            backgroundColor: "var(--bg-page)",
-          }}
-        />
-      </label>
-
-      <label className="block space-y-1">
-        <span className="opacity-70">Main Hero Heading</span>
-        <input
-          type="text"
-          value={hero.name}
-          onChange={(e) =>
-            updateConfig((p) => ({
-              ...p,
-              hero: { ...p.hero, name: e.target.value },
-            }))
-          }
-          className="w-full rounded-xl border px-3 py-2"
-          style={{
-            borderColor: "var(--border-subtle)",
-            backgroundColor: "var(--bg-page)",
-          }}
-        />
-      </label>
-
-      <label className="block space-y-1">
-        <span className="opacity-70">Role Subtitle</span>
-        <input
-          type="text"
-          value={hero.roleLine}
-          onChange={(e) =>
-            updateConfig((p) => ({
-              ...p,
-              hero: { ...p.hero, roleLine: e.target.value },
-            }))
-          }
-          className="w-full rounded-xl border px-3 py-2"
-          style={{
-            borderColor: "var(--border-subtle)",
-            backgroundColor: "var(--bg-page)",
-          }}
-        />
-      </label>
-
-      <label className="block space-y-1">
-        <span className="opacity-70">Hero Bio Summary</span>
-        <textarea
-          rows={3}
-          value={hero.summary}
-          onChange={(e) =>
-            updateConfig((p) => ({
-              ...p,
-              hero: { ...p.hero, summary: e.target.value },
-            }))
-          }
-          className="w-full rounded-xl border px-3 py-2"
-          style={{
-            borderColor: "var(--border-subtle)",
-            backgroundColor: "var(--bg-page)",
-          }}
-        />
-      </label>
-
-      <div className="space-y-1.5">
-        <span className="opacity-70">Portrait Image URL / Upload</span>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={hero.portraitUrl}
-            onChange={(e) =>
-              updateConfig((p) => ({
-                ...p,
-                hero: { ...p.hero, portraitUrl: e.target.value },
-              }))
+          <StudioInput
+            label="Brand Mono Tag"
+            value={site.brandTag}
+            onChange={(v) =>
+              updateConfig((p) => ({ ...p, site: { ...p.site, brandTag: v } }))
             }
-            className="flex-1 rounded-xl border px-3 py-2"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
           />
-          <label
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 font-medium"
-            style={{ borderColor: "var(--border-strong)" }}
-          >
-            {uploadingField === "portraitUrl" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Upload className="h-3.5 w-3.5" />
-            )}
-            <span>Upload</span>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) =>
-                handleAssetUpload(e.target.files?.[0], "portraitUrl", "uploads")
+          <StudioInput
+            label="Browser Title"
+            value={site.pageTitle}
+            onChange={(v) =>
+              updateConfig((p) => ({ ...p, site: { ...p.site, pageTitle: v } }))
+            }
+          />
+        </div>
+      </SectionGroup>
+
+      <SectionGroup title="Hero Statement & Positioning">
+        <div className="space-y-3 p-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <StudioInput
+              label="Availability Pill"
+              value={hero.availabilityText}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: { ...p.hero, availabilityText: v },
+                }))
               }
             />
-          </label>
-        </div>
-      </div>
-
-      <div className="space-y-1.5">
-        <span className="opacity-70">Resume PDF URL / Upload</span>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={hero.resumeUrl}
-            onChange={(e) =>
-              updateConfig((p) => ({
-                ...p,
-                hero: { ...p.hero, resumeUrl: e.target.value },
-              }))
-            }
-            className="flex-1 rounded-xl border px-3 py-2"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          />
-          <label
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 font-medium"
-            style={{ borderColor: "var(--border-strong)" }}
-          >
-            {uploadingField === "resumeUrl" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Upload className="h-3.5 w-3.5" />
-            )}
-            <span>PDF</span>
-            <input
-              type="file"
-              accept=".pdf"
-              className="hidden"
-              onChange={(e) =>
-                handleAssetUpload(e.target.files?.[0], "resumeUrl", "resume")
+            <StudioInput
+              label="Terminal Eyebrow Command"
+              value={hero.eyebrowCommand}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: { ...p.hero, eyebrowCommand: v },
+                }))
               }
             />
-          </label>
-        </div>
-      </div>
+          </div>
 
-      {/* Hero Stats */}
-      <div className="space-y-2.5 border-t pt-4" style={{ borderColor: "var(--border-subtle)" }}>
-        <div className="flex items-center justify-between">
-          <span className="mono-label text-[11px]">Hero KPI Metrics</span>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <StudioInput
+              label="Headline Prefix"
+              value={hero.headlinePrefix}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: { ...p.hero, headlinePrefix: v },
+                }))
+              }
+            />
+            <StudioInput
+              label="Headline Accent"
+              value={hero.headlineAccent}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: { ...p.hero, headlineAccent: v },
+                }))
+              }
+            />
+            <StudioInput
+              label="Headline Suffix"
+              value={hero.headlineSuffix}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: { ...p.hero, headlineSuffix: v },
+                }))
+              }
+            />
+          </div>
+
+          <StudioInput
+            label="Role Label (on card)"
+            value={hero.roleLine}
+            onChange={(v) =>
+              updateConfig((p) => ({ ...p, hero: { ...p.hero, roleLine: v } }))
+            }
+          />
+
+          <StudioTextarea
+            label="Positioning Summary"
+            rows={3}
+            value={hero.summary}
+            onChange={(v) =>
+              updateConfig((p) => ({ ...p, hero: { ...p.hero, summary: v } }))
+            }
+          />
+        </div>
+
+        <SettingRow label="Show Portrait Card" hint="Toggle right-column identity portrait">
+          <ToggleSwitch
+            label="Show Portrait Card"
+            checked={hero.showPortrait}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                hero: { ...p.hero, showPortrait: v },
+              }))
+            }
+          />
+        </SettingRow>
+
+        <div className="space-y-3 p-4">
+          <div className="flex items-end gap-2">
+            <div className="flex-1">
+              <StudioInput
+                label="Portrait Image URL"
+                value={hero.portraitUrl}
+                onChange={(v) =>
+                  updateConfig((p) => ({
+                    ...p,
+                    hero: { ...p.hero, portraitUrl: v },
+                  }))
+                }
+              />
+            </div>
+            <label
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--bg-surface)",
+              }}
+            >
+              {uploadingField === "portraitUrl" ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Upload className="h-3.5 w-3.5" />
+              )}
+              <span>Upload</span>
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) =>
+                  handleAssetUpload(e.target.files?.[0], "portraitUrl", "uploads")
+                }
+              />
+            </label>
+          </div>
+
+          <div className="flex items-end gap-2">
+            <div className="flex-1">
+              <StudioInput
+                label="Resume PDF URL"
+                value={hero.resumeUrl}
+                onChange={(v) =>
+                  updateConfig((p) => ({
+                    ...p,
+                    hero: { ...p.hero, resumeUrl: v },
+                  }))
+                }
+              />
+            </div>
+            <label
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--bg-surface)",
+              }}
+            >
+              {uploadingField === "resumeUrl" ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Upload className="h-3.5 w-3.5" />
+              )}
+              <span>PDF</span>
+              <input
+                type="file"
+                accept=".pdf"
+                className="hidden"
+                onChange={(e) =>
+                  handleAssetUpload(e.target.files?.[0], "resumeUrl", "resume")
+                }
+              />
+            </label>
+          </div>
+        </div>
+      </SectionGroup>
+
+      <SectionGroup
+        title="Precision Metrics Strip"
+        action={
           <button
             type="button"
             onClick={() =>
@@ -251,71 +254,38 @@ export function AdminHeroTab() {
                     ...p.hero.stats,
                     {
                       id: `stat-${Date.now()}`,
-                      value: 100,
-                      suffix: "%",
-                      label: "New KPI metric",
-                      detail: "Metric context",
+                      value: "100%",
+                      label: "New Metric",
+                      detail: "Pipeline detail",
                     },
                   ],
                 },
               }))
             }
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium"
-            style={{ backgroundColor: "var(--accent)", color: "#06100c" }}
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium text-white"
+            style={{ backgroundColor: "var(--accent)" }}
           >
-            <Plus className="h-3 w-3" /> Add Stat
+            <Plus className="h-3 w-3" /> Add Metric
           </button>
-        </div>
-
+        }
+      >
         {hero.stats.map((st) => (
-          <div
-            key={st.id}
-            className="grid grid-cols-12 gap-2 rounded-xl border p-2.5"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          >
+          <div key={st.id} className="grid grid-cols-12 items-center gap-2 p-3">
             <input
-              type="number"
+              type="text"
               value={st.value}
               onChange={(e) =>
                 updateConfig((p) => ({
                   ...p,
                   hero: {
                     ...p.hero,
-                    stats: p.hero.stats.map((item) =>
-                      item.id === st.id
-                        ? { ...item, value: Number(e.target.value) }
-                        : item
+                    stats: p.hero.stats.map((i) =>
+                      i.id === st.id ? { ...i, value: e.target.value } : i
                     ),
                   },
                 }))
               }
-              className="col-span-4 rounded-lg border px-2 py-1 font-mono"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-surface)",
-              }}
-            />
-            <input
-              type="text"
-              value={st.suffix || ""}
-              placeholder="Suffix (+)"
-              onChange={(e) =>
-                updateConfig((p) => ({
-                  ...p,
-                  hero: {
-                    ...p.hero,
-                    stats: p.hero.stats.map((item) =>
-                      item.id === st.id
-                        ? { ...item, suffix: e.target.value }
-                        : item
-                    ),
-                  },
-                }))
-              }
-              className="col-span-3 rounded-lg border px-2 py-1"
+              className="col-span-3 rounded-lg border px-2.5 py-1.5 font-mono text-xs"
               style={{
                 borderColor: "var(--border-subtle)",
                 backgroundColor: "var(--bg-surface)",
@@ -329,13 +299,33 @@ export function AdminHeroTab() {
                   ...p,
                   hero: {
                     ...p.hero,
-                    stats: p.hero.stats.map((item) =>
-                      item.id === st.id ? { ...item, label: e.target.value } : item
+                    stats: p.hero.stats.map((i) =>
+                      i.id === st.id ? { ...i, label: e.target.value } : i
                     ),
                   },
                 }))
               }
-              className="col-span-4 rounded-lg border px-2 py-1"
+              className="col-span-4 rounded-lg border px-2.5 py-1.5 text-xs"
+              style={{
+                borderColor: "var(--border-subtle)",
+                backgroundColor: "var(--bg-surface)",
+              }}
+            />
+            <input
+              type="text"
+              value={st.detail}
+              onChange={(e) =>
+                updateConfig((p) => ({
+                  ...p,
+                  hero: {
+                    ...p.hero,
+                    stats: p.hero.stats.map((i) =>
+                      i.id === st.id ? { ...i, detail: e.target.value } : i
+                    ),
+                  },
+                }))
+              }
+              className="col-span-4 rounded-lg border px-2.5 py-1.5 text-xs"
               style={{
                 borderColor: "var(--border-subtle)",
                 backgroundColor: "var(--bg-surface)",
@@ -343,308 +333,312 @@ export function AdminHeroTab() {
             />
             <button
               type="button"
-              aria-label="Remove stat"
+              aria-label="Delete metric"
               onClick={() =>
                 updateConfig((p) => ({
                   ...p,
                   hero: {
                     ...p.hero,
-                    stats: p.hero.stats.filter((item) => item.id !== st.id),
+                    stats: p.hero.stats.filter((i) => i.id !== st.id),
                   },
                 }))
               }
-              className="col-span-1 flex items-center justify-center text-red-400"
+              className="col-span-1 flex justify-center text-red-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
         ))}
-      </div>
+      </SectionGroup>
     </div>
   );
 }
 
-export function AdminSkillsExperienceTab() {
+export function AdminExperienceTab() {
   const { config, updateConfig } = usePortfolio();
 
-  const iconChoices: SkillItem["iconKey"][] = [
-    "python",
-    "sql",
-    "powerbi",
-    "excel",
-    "mysql",
-    "postgresql",
-    "java",
-    "springboot",
-    "html",
-    "css",
-    "custom",
-  ];
+  return (
+    <div className="space-y-6">
+      {config.experience.map((exp) => (
+        <SectionGroup
+          key={exp.id}
+          title={`${exp.organization} — ${exp.role}`}
+          description={exp.period}
+        >
+          <div className="space-y-3 p-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <StudioInput
+                label="Organization"
+                value={exp.organization}
+                onChange={(v) =>
+                  updateConfig((p) => ({
+                    ...p,
+                    experience: p.experience.map((e) =>
+                      e.id === exp.id ? { ...e, organization: v } : e
+                    ),
+                  }))
+                }
+              />
+              <StudioInput
+                label="Role"
+                value={exp.role}
+                onChange={(v) =>
+                  updateConfig((p) => ({
+                    ...p,
+                    experience: p.experience.map((e) =>
+                      e.id === exp.id ? { ...e, role: v } : e
+                    ),
+                  }))
+                }
+              />
+              <StudioInput
+                label="Period"
+                value={exp.period}
+                onChange={(v) =>
+                  updateConfig((p) => ({
+                    ...p,
+                    experience: p.experience.map((e) =>
+                      e.id === exp.id ? { ...e, period: v } : e
+                    ),
+                  }))
+                }
+              />
+            </div>
+
+            <StudioTextarea
+              label="Summary"
+              rows={2}
+              value={exp.summary}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  experience: p.experience.map((e) =>
+                    e.id === exp.id ? { ...e, summary: v } : e
+                  ),
+                }))
+              }
+            />
+
+            <StudioInput
+              label="Pipeline Flow Nodes (comma-separated)"
+              value={exp.architectureFlow.join(", ")}
+              onChange={(v) =>
+                updateConfig((p) => ({
+                  ...p,
+                  experience: p.experience.map((e) =>
+                    e.id === exp.id
+                      ? {
+                          ...e,
+                          architectureFlow: v
+                            .split(",")
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        }
+                      : e
+                  ),
+                }))
+              }
+            />
+
+            {exp.pillars.length > 0 && (
+              <div className="space-y-2.5 pt-2">
+                <div
+                  className="text-[11px] font-medium"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Interactive Bento Pillars
+                </div>
+                {exp.pillars.map((pil) => (
+                  <div
+                    key={pil.id}
+                    className="space-y-2 rounded-lg border p-3"
+                    style={{
+                      borderColor: "var(--border-subtle)",
+                      backgroundColor: "var(--bg-surface)",
+                    }}
+                  >
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <StudioInput
+                        label="Pillar Title"
+                        value={pil.title}
+                        onChange={(v) =>
+                          updateConfig((p) => ({
+                            ...p,
+                            experience: p.experience.map((e) =>
+                              e.id === exp.id
+                                ? {
+                                    ...e,
+                                    pillars: e.pillars.map((x) =>
+                                      x.id === pil.id ? { ...x, title: v } : x
+                                    ),
+                                  }
+                                : e
+                            ),
+                          }))
+                        }
+                      />
+                      <StudioInput
+                        label="Metric Badge"
+                        value={pil.metricBadge}
+                        onChange={(v) =>
+                          updateConfig((p) => ({
+                            ...p,
+                            experience: p.experience.map((e) =>
+                              e.id === exp.id
+                                ? {
+                                    ...e,
+                                    pillars: e.pillars.map((x) =>
+                                      x.id === pil.id
+                                        ? { ...x, metricBadge: v }
+                                        : x
+                                    ),
+                                  }
+                                : e
+                            ),
+                          }))
+                        }
+                      />
+                    </div>
+                    <StudioTextarea
+                      label="Description"
+                      rows={2}
+                      value={pil.description}
+                      onChange={(v) =>
+                        updateConfig((p) => ({
+                          ...p,
+                          experience: p.experience.map((e) =>
+                            e.id === exp.id
+                              ? {
+                                  ...e,
+                                  pillars: e.pillars.map((x) =>
+                                    x.id === pil.id
+                                      ? { ...x, description: v }
+                                      : x
+                                  ),
+                                }
+                              : e
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </SectionGroup>
+      ))}
+    </div>
+  );
+}
+
+export function AdminSkillsTab() {
+  const { config, updateConfig } = usePortfolio();
 
   return (
-    <div className="space-y-6 text-xs">
-      {/* Skills */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="mono-label text-[11px]">Technical Stack</span>
+    <div className="space-y-5">
+      <SectionGroup
+        title="Categorized Capabilities Matrix"
+        description="Edit skill groups and comma-separated tags (no progress bars)."
+        action={
           <button
             type="button"
             onClick={() =>
               updateConfig((p) => ({
                 ...p,
-                skills: [
-                  ...p.skills,
+                skillGroups: [
+                  ...p.skillGroups,
                   {
-                    id: `sk-${Date.now()}`,
-                    name: "New Skill",
-                    category: "Analytics & BI",
-                    iconKey: "sql",
-                    proficiency: "Core tool",
+                    id: `sg-${Date.now()}`,
+                    title: "New Capability Group",
+                    caption: "Core layer",
+                    items: ["Tool A", "Tool B"],
                   },
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium"
-            style={{ backgroundColor: "var(--accent)", color: "#06100c" }}
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium text-white"
+            style={{ backgroundColor: "var(--accent)" }}
           >
-            <Plus className="h-3 w-3" /> Add Skill
+            <Plus className="h-3 w-3" /> Add Group
           </button>
-        </div>
-
-        <div className="space-y-2">
-          {config.skills.map((skill) => (
-            <div
-              key={skill.id}
-              className="grid grid-cols-12 items-center gap-2 rounded-xl border p-2.5"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              <input
-                type="text"
-                value={skill.name}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    skills: p.skills.map((s) =>
-                      s.id === skill.id ? { ...s, name: e.target.value } : s
-                    ),
-                  }))
-                }
-                className="col-span-4 rounded-lg border px-2 py-1"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              />
-              <select
-                value={skill.iconKey}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    skills: p.skills.map((s) =>
-                      s.id === skill.id
-                        ? {
-                            ...s,
-                            iconKey: e.target.value as SkillItem["iconKey"],
-                          }
-                        : s
-                    ),
-                  }))
-                }
-                className="col-span-3 rounded-lg border px-2 py-1"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              >
-                {iconChoices.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="text"
-                value={skill.proficiency}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    skills: p.skills.map((s) =>
-                      s.id === skill.id
-                        ? { ...s, proficiency: e.target.value }
-                        : s
-                    ),
-                  }))
-                }
-                className="col-span-4 rounded-lg border px-2 py-1"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              />
+        }
+      >
+        {config.skillGroups.map((group) => (
+          <div key={group.id} className="space-y-3 p-4">
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <StudioInput
+                  label="Group Title"
+                  value={group.title}
+                  onChange={(v) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      skillGroups: p.skillGroups.map((g) =>
+                        g.id === group.id ? { ...g, title: v } : g
+                      ),
+                    }))
+                  }
+                />
+              </div>
+              <div className="flex-1">
+                <StudioInput
+                  label="Caption"
+                  value={group.caption}
+                  onChange={(v) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      skillGroups: p.skillGroups.map((g) =>
+                        g.id === group.id ? { ...g, caption: v } : g
+                      ),
+                    }))
+                  }
+                />
+              </div>
               <button
                 type="button"
-                aria-label="Delete skill"
+                aria-label="Delete skill group"
                 onClick={() =>
                   updateConfig((p) => ({
                     ...p,
-                    skills: p.skills.filter((s) => s.id !== skill.id),
+                    skillGroups: p.skillGroups.filter((g) => g.id !== group.id),
                   }))
                 }
-                className="col-span-1 flex justify-center text-red-400"
+                className="mb-1 rounded-lg p-2 text-red-400 hover:bg-red-500/10"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section className="space-y-2.5 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <div className="flex items-center justify-between">
-          <span className="mono-label text-[11px]">Experience & Credentials</span>
-          <button
-            type="button"
-            onClick={() =>
-              updateConfig((p) => ({
-                ...p,
-                experience: [
-                  ...p.experience,
-                  {
-                    id: `exp-${Date.now()}`,
-                    role: "New Role",
-                    organization: "Organization",
-                    period: "2026",
-                    highlights: ["Key achievement or responsibility."],
-                  },
-                ],
-              }))
-            }
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium"
-            style={{ backgroundColor: "var(--accent)", color: "#06100c" }}
-          >
-            <Plus className="h-3 w-3" /> Add Role
-          </button>
-        </div>
-
-        {config.experience.map((exp) => (
-          <div
-            key={exp.id}
-            className="space-y-2 rounded-xl border p-3"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={exp.role}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    experience: p.experience.map((item) =>
-                      item.id === exp.id ? { ...item, role: e.target.value } : item
-                    ),
-                  }))
-                }
-                className="flex-1 rounded-lg border px-2 py-1 font-medium"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              />
-              <input
-                type="text"
-                value={exp.period}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    experience: p.experience.map((item) =>
-                      item.id === exp.id
-                        ? { ...item, period: e.target.value }
-                        : item
-                    ),
-                  }))
-                }
-                className="w-20 rounded-lg border px-2 py-1 font-mono"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              />
-              <button
-                type="button"
-                aria-label="Delete experience"
-                onClick={() =>
-                  updateConfig((p) => ({
-                    ...p,
-                    experience: p.experience.filter((item) => item.id !== exp.id),
-                  }))
-                }
-                className="text-red-400"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-            <input
-              type="text"
-              value={exp.organization}
-              onChange={(e) =>
+            <StudioInput
+              label="Skills (comma-separated)"
+              value={group.items.join(", ")}
+              onChange={(v) =>
                 updateConfig((p) => ({
                   ...p,
-                  experience: p.experience.map((item) =>
-                    item.id === exp.id
-                      ? { ...item, organization: e.target.value }
-                      : item
+                  skillGroups: p.skillGroups.map((g) =>
+                    g.id === group.id
+                      ? {
+                          ...g,
+                          items: v
+                            .split(",")
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        }
+                      : g
                   ),
                 }))
               }
-              className="w-full rounded-lg border px-2 py-1"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-surface)",
-              }}
-            />
-            <textarea
-              rows={2}
-              value={exp.highlights.join("\n")}
-              onChange={(e) =>
-                updateConfig((p) => ({
-                  ...p,
-                  experience: p.experience.map((item) =>
-                    item.id === exp.id
-                      ? { ...item, highlights: e.target.value.split("\n") }
-                      : item
-                  ),
-                }))
-              }
-              className="w-full rounded-lg border px-2 py-1"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-surface)",
-              }}
             />
           </div>
         ))}
-      </section>
+      </SectionGroup>
     </div>
   );
 }
 
 export function AdminSectionsContactTab() {
   const { config, updateConfig, replaceConfig } = usePortfolio();
-  const sectionKeys: SectionKey[] = [
-    "projects",
-    "skills",
-    "workflow",
-    "experience",
-    "engineering",
-    "contact",
-  ];
+  const keys: SectionKey[] = ["experience", "projects", "skills", "contact"];
 
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(config, null, 2)], {
@@ -663,8 +657,7 @@ export function AdminSectionsContactTab() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result || "{}"));
-        replaceConfig(parsed);
+        replaceConfig(JSON.parse(String(reader.result || "{}")));
       } catch {
         // ignore invalid JSON
       }
@@ -673,220 +666,180 @@ export function AdminSectionsContactTab() {
   };
 
   return (
-    <div className="space-y-6 text-xs">
-      {/* Section Visibility & Headings */}
-      <section className="space-y-3">
-        <span className="mono-label text-[11px]">
-          Sections Visibility & Headings
-        </span>
-        {sectionKeys.map((key) => {
+    <div className="space-y-6">
+      <SectionGroup title="Section Visibility & Headings">
+        {keys.map((key) => {
           const sec = config.sections[key];
           return (
-            <div
-              key={key}
-              className="space-y-2 rounded-xl border p-3"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
+            <div key={key} className="space-y-3 p-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase">{key}</span>
-                <label className="flex items-center gap-2">
-                  <span className="opacity-70">Visible</span>
-                  <input
-                    type="checkbox"
-                    checked={sec.visible}
-                    onChange={(e) =>
-                      updateConfig((p) => ({
-                        ...p,
-                        sections: {
-                          ...p.sections,
-                          [key]: { ...sec, visible: e.target.checked },
-                        },
-                      }))
-                    }
-                    className="h-4 w-4 accent-[var(--accent)]"
-                  />
-                </label>
+                <span className="font-mono text-[11px] uppercase">
+                  {key}
+                </span>
+                <ToggleSwitch
+                  label={`Show ${key}`}
+                  checked={sec.visible}
+                  onChange={(v) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      sections: { ...p.sections, [key]: { ...sec, visible: v } },
+                    }))
+                  }
+                />
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="text"
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <StudioInput
+                  label="Eyebrow"
+                  value={sec.eyebrow}
+                  onChange={(v) =>
+                    updateConfig((p) => ({
+                      ...p,
+                      sections: {
+                        ...p.sections,
+                        [key]: { ...sec, eyebrow: v },
+                      },
+                    }))
+                  }
+                />
+                <StudioInput
+                  label="Heading"
                   value={sec.heading}
-                  onChange={(e) =>
+                  onChange={(v) =>
                     updateConfig((p) => ({
                       ...p,
                       sections: {
                         ...p.sections,
-                        [key]: { ...sec, heading: e.target.value },
+                        [key]: { ...sec, heading: v },
                       },
                     }))
                   }
-                  placeholder="Heading"
-                  className="rounded-lg border px-2.5 py-1.5"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-surface)",
-                  }}
                 />
-                <input
-                  type="text"
+                <StudioInput
+                  label="Muted Word"
                   value={sec.highlight}
-                  onChange={(e) =>
+                  onChange={(v) =>
                     updateConfig((p) => ({
                       ...p,
                       sections: {
                         ...p.sections,
-                        [key]: { ...sec, highlight: e.target.value },
+                        [key]: { ...sec, highlight: v },
                       },
                     }))
                   }
-                  placeholder="Accent word"
-                  className="rounded-lg border px-2.5 py-1.5"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-surface)",
-                  }}
                 />
               </div>
-              <input
-                type="text"
-                value={sec.subtitle}
-                onChange={(e) =>
-                  updateConfig((p) => ({
-                    ...p,
-                    sections: {
-                      ...p.sections,
-                      [key]: { ...sec, subtitle: e.target.value },
-                    },
-                  }))
-                }
-                placeholder="Subtitle"
-                className="w-full rounded-lg border px-2.5 py-1.5"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              />
             </div>
           );
         })}
-      </section>
+      </SectionGroup>
 
-      {/* Contact & Footer */}
-      <section className="space-y-2.5 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <span className="mono-label text-[11px]">Contact & Footer</span>
-        {(
-          [
-            ["email", "Email"],
-            ["location", "Location"],
-            ["githubUrl", "GitHub URL"],
-            ["linkedinUrl", "LinkedIn URL"],
-            ["formEndpoint", "FormSubmit Endpoint"],
-          ] as const
-        ).map(([field, label]) => (
-          <label key={field} className="block space-y-1">
-            <span className="opacity-70">{label}</span>
-            <input
-              type="text"
-              value={config.contact[field]}
-              onChange={(e) =>
-                updateConfig((p) => ({
-                  ...p,
-                  contact: { ...p.contact, [field]: e.target.value },
-                }))
-              }
-              className="w-full rounded-xl border px-3 py-2"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            />
-          </label>
-        ))}
-
-        <div className="grid grid-cols-3 gap-2">
-          <label className="col-span-2 space-y-1">
-            <span className="opacity-70">Footer Text</span>
-            <input
-              type="text"
-              value={config.site.footerText}
-              onChange={(e) =>
-                updateConfig((p) => ({
-                  ...p,
-                  site: { ...p.site, footerText: e.target.value },
-                }))
-              }
-              className="w-full rounded-xl border px-3 py-2"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            />
-          </label>
-          <label className="space-y-1">
-            <span className="opacity-70">Year</span>
-            <input
-              type="text"
-              value={config.site.copyrightYear}
-              onChange={(e) =>
-                updateConfig((p) => ({
-                  ...p,
-                  site: { ...p.site, copyrightYear: e.target.value },
-                }))
-              }
-              className="w-full rounded-xl border px-3 py-2 font-mono"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            />
-          </label>
+      <SectionGroup title="Contact Endpoints & Footer">
+        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
+          <StudioInput
+            label="Email"
+            value={config.contact.email}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                contact: { ...p.contact, email: v },
+              }))
+            }
+          />
+          <StudioInput
+            label="Location"
+            value={config.contact.location}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                contact: { ...p.contact, location: v },
+              }))
+            }
+          />
+          <StudioInput
+            label="LinkedIn URL"
+            value={config.contact.linkedinUrl}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                contact: { ...p.contact, linkedinUrl: v },
+              }))
+            }
+          />
+          <StudioInput
+            label="GitHub URL"
+            value={config.contact.githubUrl}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                contact: { ...p.contact, githubUrl: v },
+              }))
+            }
+          />
+          <StudioInput
+            label="Footer Text"
+            value={config.site.footerText}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                site: { ...p.site, footerText: v },
+              }))
+            }
+          />
+          <StudioInput
+            label="Copyright Year"
+            value={config.site.copyrightYear}
+            onChange={(v) =>
+              updateConfig((p) => ({
+                ...p,
+                site: { ...p.site, copyrightYear: v },
+              }))
+            }
+          />
         </div>
-      </section>
+      </SectionGroup>
 
-      {/* Backup / Export / Reset */}
-      <section className="space-y-2.5 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <span className="mono-label text-[11px]">Backup & Restore</span>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-medium"
-            style={{
-              borderColor: "var(--border-strong)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          >
-            <Download className="h-3.5 w-3.5" /> Export JSON
-          </button>
-
-          <label
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 font-medium"
-            style={{
-              borderColor: "var(--border-strong)",
-              backgroundColor: "var(--bg-page)",
-            }}
-          >
-            <Upload className="h-3.5 w-3.5" /> Import JSON
-            <input
-              type="file"
-              accept=".json,application/json"
-              className="hidden"
-              onChange={(e) => handleImportJson(e.target.files?.[0])}
-            />
-          </label>
-
-          <button
-            type="button"
-            onClick={() => replaceConfig(DEFAULT_PORTFOLIO_CONFIG)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 font-medium text-red-400"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> Reset Defaults
-          </button>
-        </div>
-      </section>
+      <SectionGroup title="Configuration Backup">
+        <SettingRow
+          label="Export or Restore Config"
+          hint="Download portfolio-config.json or reset to defaults"
+        >
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--bg-surface)",
+              }}
+            >
+              <Download className="h-3.5 w-3.5" /> Export
+            </button>
+            <label
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--bg-surface)",
+              }}
+            >
+              <Upload className="h-3.5 w-3.5" /> Import
+              <input
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={(e) => handleImportJson(e.target.files?.[0])}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={() => replaceConfig(DEFAULT_PORTFOLIO_CONFIG)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-400"
+            >
+              <RotateCcw className="h-3.5 w-3.5" /> Reset
+            </button>
+          </div>
+        </SettingRow>
+      </SectionGroup>
     </div>
   );
 }

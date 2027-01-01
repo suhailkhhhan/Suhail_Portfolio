@@ -1,16 +1,14 @@
 export type BackgroundMode =
-  | "cursor-grid"
-  | "graphite-glow"
+  | "hairline-grid"
+  | "radial-horizon"
   | "gradient"
   | "image"
   | "solid";
 
 export type SectionKey =
+  | "experience"
   | "projects"
   | "skills"
-  | "workflow"
-  | "experience"
-  | "engineering"
   | "contact";
 
 export interface ThemeSettings {
@@ -39,79 +37,67 @@ export interface ThemeSettings {
   gridCellSize: number;
   animations: {
     blurText: boolean;
+    decryptedText: boolean;
+    shinyText: boolean;
     spotlightCards: boolean;
     magnetButtons: boolean;
-    countUpMetrics: boolean;
-    skillMarquee: boolean;
+    macDock: boolean;
     springSpeed: "snappy" | "balanced" | "calm";
   };
 }
 
 export interface HeroStat {
   id: string;
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  displayOverride?: string;
+  value: string;
   label: string;
   detail: string;
 }
 
-export interface CaseStudyProject {
+export interface ExperienceCardHighlight {
   id: string;
   title: string;
-  category: "analytics" | "engineering";
-  badge: string;
-  techStack: string[];
-  summary: string;
-  businessQuestion: string;
-  approach: string[];
-  keyFinding: string;
-  recommendation: string;
-  imageUrl: string;
-  codeUrl: string;
-  liveUrl?: string;
-  featured: boolean;
-}
-
-export interface SkillItem {
-  id: string;
-  name: string;
-  category: "Analytics & BI" | "Data & Databases" | "Backend & Web";
-  iconKey:
-    | "python"
-    | "sql"
-    | "powerbi"
-    | "excel"
-    | "mysql"
-    | "postgresql"
-    | "java"
-    | "springboot"
-    | "html"
-    | "css"
-    | "custom";
-  customIconUrl?: string;
-  proficiency: string;
-}
-
-export interface WorkflowStep {
-  id: string;
-  stepNumber: string;
-  title: string;
-  toolTag: string;
-  summary: string;
-  deliverable: string;
+  tag: string;
+  description: string;
+  metricBadge: string;
 }
 
 export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
+  badge: string;
   period: string;
-  location?: string;
+  location: string;
+  summary: string;
+  architectureFlow: string[];
+  pillars: ExperienceCardHighlight[];
   highlights: string[];
   certificateImageUrl?: string;
   certificateTitle?: string;
+}
+
+export interface CaseStudyProject {
+  id: string;
+  title: string;
+  category: "ai-systems" | "data-bi";
+  badge: string;
+  architectureFlow: string[];
+  techStack: string[];
+  summary: string;
+  problemStatement: string;
+  architectureNotes: string[];
+  impactOutcome: string;
+  imageUrl: string;
+  codeUrl: string;
+  liveUrl?: string;
+  featured: boolean;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  caption: string;
+  items: string[];
 }
 
 export interface NavItem {
@@ -122,6 +108,7 @@ export interface NavItem {
 
 export interface SectionMeta {
   visible: boolean;
+  eyebrow: string;
   heading: string;
   highlight: string;
   subtitle: string;
@@ -141,22 +128,27 @@ export interface PortfolioConfig {
   };
   hero: {
     availabilityText: string;
-    name: string;
+    eyebrowCommand: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    headlineSuffix: string;
     roleLine: string;
     summary: string;
     portraitUrl: string;
+    showPortrait: boolean;
     resumeUrl: string;
     resumeLabel: string;
-    secondaryCtaLabel: string;
-    secondaryCtaUrl: string;
+    primaryCtaLabel: string;
+    primaryCtaHref: string;
     stats: HeroStat[];
   };
   sections: Record<SectionKey, SectionMeta>;
-  projects: CaseStudyProject[];
-  skills: SkillItem[];
-  workflow: WorkflowStep[];
   experience: ExperienceItem[];
+  projects: CaseStudyProject[];
+  skillGroups: SkillGroup[];
   contact: {
+    heading: string;
+    subtitle: string;
     formEndpoint: string;
     email: string;
     location: string;

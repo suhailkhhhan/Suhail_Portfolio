@@ -1,410 +1,180 @@
 {
-  "version": 2,
+  "version": 3,
   "updatedAt": "2027-01-01T00:00:00.000Z",
   "site": {
-    "pageTitle": "Suhail Khan | Data Analyst & BI Engineer",
+    "pageTitle": "Suhail Khan — AI Engineer & Systems Builder",
     "brandName": "Suhail Khan",
-    "brandTag": "DATA ANALYTICS · BI",
+    "brandTag": "AI ENGINEER · SYSTEMS",
     "navItems": [
       {
-        "id": "nav-projects",
-        "label": "Case Studies",
-        "href": "#projects"
-      },
-      {
-        "id": "nav-skills",
-        "label": "Stack",
-        "href": "#skills"
-      },
-      {
-        "id": "nav-workflow",
-        "label": "Process",
-        "href": "#workflow"
-      },
-      {
-        "id": "nav-experience",
+        "id": "nav-exp",
         "label": "Experience",
         "href": "#experience"
       },
       {
-        "id": "nav-engineering",
-        "label": "Engineering",
-        "href": "#engineering"
+        "id": "nav-systems",
+        "label": "Systems",
+        "href": "#projects"
+      },
+      {
+        "id": "nav-skills",
+        "label": "Capabilities",
+        "href": "#skills"
       },
       {
         "id": "nav-contact",
-        "label": "Contact",
+        "label": "Connect",
         "href": "#contact"
       }
     ],
     "sectionOrder": [
+      "experience",
       "projects",
       "skills",
-      "workflow",
-      "experience",
-      "engineering",
       "contact"
     ],
-    "footerText": "Suhail Khan · Data Analytics & Business Intelligence",
+    "footerText": "Suhail Khan · Engineered with precision",
     "copyrightYear": "2027"
   },
   "hero": {
-    "availabilityText": "Open to Data Analyst & BI roles",
-    "name": "Suhail Khan",
-    "roleLine": "Data Analyst — SQL, Python & Power BI",
-    "summary": "I turn raw, multi-table operational datasets into clear business decisions—cleaning and modeling data in Python and SQL, then building Power BI dashboards structured around stakeholder questions rather than vanity charts.",
+    "availabilityText": "Available for AI Engineer & Systems Roles",
+    "eyebrowCommand": "suhail.systems // ai · automation · full-stack",
+    "headlinePrefix": "Engineering",
+    "headlineAccent": "Autonomous Systems,",
+    "headlineSuffix": "AI Pipelines & Modern Software",
+    "roleLine": "AI Engineer & Systems Builder",
+    "summary": "I architect end-to-end intelligent systems—bridging autonomous web scrapers, Claude-powered operational workflows, real-time computer vision, executive BI dashboards, and production Spring Boot backends.",
     "portraitUrl": "assets/Image/Personal_Photo.jpg",
+    "showPortrait": true,
     "resumeUrl": "Suhail_Khan_Data_Analyst_Resume.pdf",
-    "resumeLabel": "Download Resume",
-    "secondaryCtaLabel": "GitHub Profile",
-    "secondaryCtaUrl": "https://github.com/suhailkhhhan/",
+    "resumeLabel": "Resume",
+    "primaryCtaLabel": "View Systems",
+    "primaryCtaHref": "#projects",
     "stats": [
       {
-        "id": "stat-hr",
-        "value": 4410,
-        "suffix": "+",
-        "label": "HR employee records modeled",
-        "detail": "Attrition drivers & risk modeling"
+        "id": "stat-ota",
+        "value": "24/7",
+        "label": "OTA Extraction Pipelines",
+        "detail": "Google Maps & Agoda scrapers"
       },
       {
-        "id": "stat-retail",
-        "value": 3900,
-        "suffix": "+",
-        "label": "Purchase transactions analyzed",
-        "detail": "Cohort & revenue segmentation"
+        "id": "stat-remote",
+        "value": "Mobile",
+        "label": "Remote Trigger Control",
+        "detail": "Phone-orchestrated job runs"
       },
       {
-        "id": "stat-tables",
-        "value": 6,
-        "suffix": "-table",
-        "label": "Normalized banking schema",
-        "detail": "5-page Power BI DAX report"
+        "id": "stat-cv",
+        "value": "Real-Time",
+        "label": "YOLOv3 + OpenCV",
+        "detail": "CCTV violation inference"
+      },
+      {
+        "id": "stat-bi",
+        "value": "5-Page",
+        "label": "Banking BI Warehouse",
+        "detail": "MySQL + Power BI DAX"
       }
     ]
   },
   "sections": {
+    "experience": {
+      "visible": true,
+      "eyebrow": "01 · PRODUCTION EXPERIENCE",
+      "heading": "Getroombookings &",
+      "highlight": "Autonomous Ops",
+      "subtitle": "Shipping autonomous extraction pipelines, phone-controlled remote job triggers, and Claude-powered growth workflows in a live hospitality startup."
+    },
     "projects": {
       "visible": true,
-      "heading": "Analytics",
-      "highlight": "Case Studies",
-      "subtitle": "Each case study follows one discipline: a real business question, reproducible SQL and Python preparation, and quantified findings for stakeholders."
+      "eyebrow": "02 · SYSTEM ARCHITECTURE",
+      "heading": "Core Engineering &",
+      "highlight": "AI Systems",
+      "subtitle": "Production-oriented software, real-time computer vision, and multi-table BI warehouses engineered end-to-end."
     },
     "skills": {
       "visible": true,
+      "eyebrow": "03 · CAPABILITIES MATRIX",
       "heading": "Technical",
       "highlight": "Stack",
-      "subtitle": "Core analytics, relational database, and backend engineering tools used across production-style case studies."
-    },
-    "workflow": {
-      "visible": true,
-      "heading": "End-to-End",
-      "highlight": "Analytics Process",
-      "subtitle": "A repeatable pipeline from messy CSV and transactional exports to modeled SQL views and decision-ready Power BI reports."
-    },
-    "experience": {
-      "visible": true,
-      "heading": "Experience &",
-      "highlight": "Credentials",
-      "subtitle": "Hands-on internships and verified cloud/engineering training."
-    },
-    "engineering": {
-      "visible": true,
-      "heading": "Backend",
-      "highlight": "Engineering Work",
-      "subtitle": "Systems built alongside analytics work—understanding how transactional APIs and schemas generate clean data upstream."
+      "subtitle": "Organized by engineering layer—from AI automation and scraping infrastructure to Spring Boot backends and fluid React interfaces."
     },
     "contact": {
       "visible": true,
-      "heading": "Let's",
-      "highlight": "Connect",
-      "subtitle": "Reach out for Data Analyst, Business Intelligence, or SQL/Power BI opportunities."
+      "eyebrow": "04 · TERMINAL & CONTACT",
+      "heading": "Let's Build",
+      "highlight": "Together",
+      "subtitle": "Open to AI Engineer, Automation Systems, Data Engineering, and Full-Stack roles."
     }
   },
-  "projects": [
-    {
-      "id": "proj-hr-attrition",
-      "title": "Employee Attrition & HR Analytics",
-      "category": "analytics",
-      "badge": "HR Analytics · Risk Modeling",
-      "techStack": [
-        "Python",
-        "Pandas",
-        "MySQL",
-        "Power BI",
-        "DAX",
-        "scikit-learn"
-      ],
-      "summary": "End-to-end attrition analysis of 4,410 IBM HR records combining MySQL segmentation, Power BI KPI slicing, and logistic regression risk estimation.",
-      "businessQuestion": "Which departments, age bands, and workplace factors drive voluntary employee attrition—and can attrition risk be estimated from HR records?",
-      "approach": [
-        "Cleaned 4,410 employee records, standardized categories, and encoded variables in Python (Pandas, NumPy).",
-        "Loaded structured HR tables into MySQL and queried attrition rates across department, role, age band, and travel frequency.",
-        "Built an interactive Power BI DAX dashboard and trained a logistic regression baseline in scikit-learn."
-      ],
-      "keyFinding": "Overall attrition sits at 16.12%, peaking among employees aged 18–25 (35.77%) and in Human Resources (30.16%). Poor work-life balance (31.38%) and frequent travel (24.91% vs. 8.00% non-travelers) show the strongest attrition spikes.",
-      "recommendation": "Prioritize early-career retention programs for the 18–25 cohort, audit workload in high-turnover teams, and revise travel-heavy role policies.",
-      "imageUrl": "assets/Image/hr-attrition-dashboard.jpg",
-      "codeUrl": "https://github.com/suhailkhhhan/employee-attrition-hr-analytics",
-      "featured": true
-    },
-    {
-      "id": "proj-customer-behavior",
-      "title": "Customer Shopping Behavior Analysis",
-      "category": "analytics",
-      "badge": "Retail · Cohort Segmentation",
-      "techStack": [
-        "Python",
-        "Pandas",
-        "PostgreSQL",
-        "SQL",
-        "Power BI",
-        "Excel"
-      ],
-      "summary": "Cohort, shipping-tier, and subscription revenue breakdown across 3,900+ customer purchase records using PostgreSQL and Power BI.",
-      "businessQuestion": "Which customer segments, shipping options, and discount mechanics contribute disproportionately to order value and repeat revenue?",
-      "approach": [
-        "Cleaned and deduplicated 3,900+ purchase records and engineered customer tenure/frequency features in Pandas.",
-        "Loaded normalized tables into PostgreSQL and wrote SQL queries for category, segment, and subscription revenue.",
-        "Designed an interactive Power BI dashboard segmenting New, Returning, and Loyal buyers."
-      ],
-      "keyFinding": "Express Shipping customers spent 12% more per order; subscription holders generated significantly higher revenue, and targeted discounts drove higher spend among premium-tier buyers.",
-      "recommendation": "Bundle express shipping thresholds into loyalty tiers and promote subscription conversion immediately after a customer's second order.",
-      "imageUrl": "assets/Image/dashboard-placeholder.png",
-      "codeUrl": "https://github.com/suhailkhhhan/customer_behavior_analysis",
-      "featured": true
-    },
-    {
-      "id": "proj-banking-bi",
-      "title": "Banking & Financial BI Dashboard",
-      "category": "analytics",
-      "badge": "Finance · 6-Table Relational BI",
-      "techStack": [
-        "Python",
-        "Pandas",
-        "MySQL",
-        "SQL Views",
-        "Power BI",
-        "DAX"
-      ],
-      "summary": "Relational MySQL warehouse across six banking datasets powering a 5-page Power BI executive, branch, loan risk, and channel dashboard.",
-      "businessQuestion": "How do branch deposits, customer demographics, loan portfolio health, credit utilization, and transaction channels perform across the bank?",
-      "approach": [
-        "Validated primary/foreign keys and standardized 6 banking CSV datasets (Customers, Accounts, Transactions, Loans, Credit Cards, Branches) in Pandas.",
-        "Designed a normalized MySQL schema with reusable SQL reporting views using JOINs, CASE logic, and window functions.",
-        "Built a 5-page Power BI report: Executive Overview, Customer Insights, Branch Performance, Loans & Credit Risk, and Channels."
-      ],
-      "keyFinding": "Unified fragmented operational exports into one relational MySQL model, enabling drill-down across branch rankings, loan status, credit utilization, and monthly channel success rates.",
-      "recommendation": "Review branch deposit-to-loan ratios weekly via the SQL reporting views and flag elevated credit-utilization accounts before delinquency.",
-      "imageUrl": "assets/Image/banking-bi-dashboard.png",
-      "codeUrl": "https://github.com/suhailkhhhan/banking-bi-dashboard",
-      "featured": false
-    },
-    {
-      "id": "proj-ola-rides",
-      "title": "OLA Ride Analytics Dashboard",
-      "category": "analytics",
-      "badge": "Mobility · Operations BI",
-      "techStack": [
-        "Python",
-        "NumPy",
-        "MySQL",
-        "Power BI",
-        "Excel"
-      ],
-      "summary": "Operational ride-booking analysis tracking booking status, cancellation drivers, payment method mix, and customer vs. driver ratings.",
-      "businessQuestion": "What operational factors drive ride cancellations, and how do revenue, ride distance, and ratings vary by vehicle category and payment mode?",
-      "approach": [
-        "Preprocessed raw ride booking logs in Python and Excel, resolving missing timestamps and status categories.",
-        "Wrote MySQL aggregations across booking status, cancellation reasons, payment channels, and vehicle types.",
-        "Delivered multi-view Power BI dashboards covering Overview, Revenue, Cancellations, and Ratings."
-      ],
-      "keyFinding": "Isolated peak cancellation windows and separated driver-side vs. customer-side cancellation patterns alongside revenue concentration across payment methods and vehicle classes.",
-      "recommendation": "Rebalance driver supply during peak-hour cancellation spikes and nudge cash-heavy corridors toward digital checkout incentives.",
-      "imageUrl": "assets/Image/dashboard-placeholder2.png",
-      "codeUrl": "https://github.com/suhailkhhhan/ola-ride-analytics-dashboard",
-      "featured": false
-    },
-    {
-      "id": "proj-url-shortener",
-      "title": "URL Shortener Service",
-      "category": "engineering",
-      "badge": "Backend · REST API",
-      "techStack": [
-        "Java",
-        "Spring Boot",
-        "MySQL",
-        "REST API"
-      ],
-      "summary": "Full-stack URL shortening service with low-latency redirect handling and click-tracking telemetry stored in a relational MySQL backend.",
-      "businessQuestion": "How can link resolution and usage telemetry be logged cleanly in a relational schema for downstream analytics?",
-      "approach": [
-        "Implemented REST endpoints in Spring Boot for short-code generation, validation, and HTTP redirection.",
-        "Persisted click timestamps and link metadata in MySQL for reliable usage aggregation."
-      ],
-      "keyFinding": "Clean schema separation between link definitions and click events makes traffic trend queries fast without locking writes.",
-      "recommendation": "Extend with daily materialized click summaries and rate limiting for public deployments.",
-      "imageUrl": "",
-      "codeUrl": "https://github.com/suhailkhhhan/url-shortener-springboot",
-      "featured": false
-    },
-    {
-      "id": "proj-mediflow",
-      "title": "MediFlow System",
-      "category": "engineering",
-      "badge": "Backend · RBAC & JWT",
-      "techStack": [
-        "Java",
-        "Spring Boot",
-        "Hibernate",
-        "MySQL",
-        "JWT"
-      ],
-      "summary": "Layered REST backend (Controller → Service → Repository) featuring stateless JWT authentication and role-based access control.",
-      "businessQuestion": "How should healthcare operational workflows enforce strict role permissions while maintaining clean relational auditability?",
-      "approach": [
-        "Structured clean MVC layers with Hibernate ORM mappings over MySQL.",
-        "Secured endpoints with stateless JWT authentication and role-based authorization guards."
-      ],
-      "keyFinding": "Decoupled service boundaries keep authentication, validation, and relational persistence maintainable.",
-      "recommendation": "Add structured audit logs and OpenAPI contract documentation for client integrations.",
-      "imageUrl": "",
-      "codeUrl": "https://github.com/suhailkhhhan/Medi-Flow",
-      "featured": false
-    }
-  ],
-  "skills": [
-    {
-      "id": "sk-python",
-      "name": "Python",
-      "category": "Analytics & BI",
-      "iconKey": "python",
-      "proficiency": "Pandas · NumPy · EDA"
-    },
-    {
-      "id": "sk-sql",
-      "name": "SQL",
-      "category": "Data & Databases",
-      "iconKey": "sql",
-      "proficiency": "Window Functions · CTEs"
-    },
-    {
-      "id": "sk-powerbi",
-      "name": "Power BI",
-      "category": "Analytics & BI",
-      "iconKey": "powerbi",
-      "proficiency": "DAX · Data Modeling"
-    },
-    {
-      "id": "sk-excel",
-      "name": "Excel",
-      "category": "Analytics & BI",
-      "iconKey": "excel",
-      "proficiency": "Pivot · Power Query"
-    },
-    {
-      "id": "sk-mysql",
-      "name": "MySQL",
-      "category": "Data & Databases",
-      "iconKey": "mysql",
-      "proficiency": "Schemas · Views · Joins"
-    },
-    {
-      "id": "sk-postgres",
-      "name": "PostgreSQL",
-      "category": "Data & Databases",
-      "iconKey": "postgresql",
-      "proficiency": "Cohort & Funnel SQL"
-    },
-    {
-      "id": "sk-java",
-      "name": "Java",
-      "category": "Backend & Web",
-      "iconKey": "java",
-      "proficiency": "OOP · Core Systems"
-    },
-    {
-      "id": "sk-spring",
-      "name": "Spring Boot",
-      "category": "Backend & Web",
-      "iconKey": "springboot",
-      "proficiency": "REST APIs · JWT · JPA"
-    },
-    {
-      "id": "sk-html",
-      "name": "HTML5",
-      "category": "Backend & Web",
-      "iconKey": "html",
-      "proficiency": "Semantic Markup"
-    },
-    {
-      "id": "sk-css",
-      "name": "CSS3",
-      "category": "Backend & Web",
-      "iconKey": "css",
-      "proficiency": "Responsive Systems"
-    }
-  ],
-  "workflow": [
-    {
-      "id": "wf-1",
-      "stepNumber": "01",
-      "title": "Raw Data Ingestion",
-      "toolTag": "CSV · Excel · SQL",
-      "summary": "Audit source exports, schema contracts, and business definitions before touching visuals.",
-      "deliverable": "Data dictionary & problem framing"
-    },
-    {
-      "id": "wf-2",
-      "stepNumber": "02",
-      "title": "Cleaning & Validation",
-      "toolTag": "Python · Pandas",
-      "summary": "Deduplicate records, fix data types, handle nulls, and verify primary/foreign key integrity.",
-      "deliverable": "Reproducible cleaning notebook"
-    },
-    {
-      "id": "wf-3",
-      "stepNumber": "03",
-      "title": "Relational Modeling",
-      "toolTag": "MySQL · PostgreSQL",
-      "summary": "Normalize tables and author SQL views with CTEs, window functions, and KPI aggregations.",
-      "deliverable": "Validated SQL reporting layer"
-    },
-    {
-      "id": "wf-4",
-      "stepNumber": "04",
-      "title": "Exploratory Analysis",
-      "toolTag": "Pandas · NumPy · SQL",
-      "summary": "Quantify cohort trends, outliers, attrition drivers, and revenue concentration.",
-      "deliverable": "Statistical & trend summary"
-    },
-    {
-      "id": "wf-5",
-      "stepNumber": "05",
-      "title": "Power BI Dashboarding",
-      "toolTag": "Power BI · DAX",
-      "summary": "Build star-schema models, DAX measures, and clean executive + drill-down pages.",
-      "deliverable": "Interactive .pbix decision report"
-    },
-    {
-      "id": "wf-6",
-      "stepNumber": "06",
-      "title": "Stakeholder Action",
-      "toolTag": "Recommendations",
-      "summary": "Translate metrics into concrete retention, pricing, or operational next steps.",
-      "deliverable": "Actionable business brief"
-    }
-  ],
   "experience": [
+    {
+      "id": "exp-getroombookings",
+      "role": "Data Analyst & Automation Intern",
+      "organization": "Getroombookings",
+      "badge": "Startup · Live Production",
+      "period": "2026 — Present",
+      "location": "Remote / India",
+      "summary": "Architected autonomous hotel OTA intelligence pipelines, mobile remote-control execution, and AI-assisted LinkedIn operations.",
+      "architectureFlow": [
+        "Google Maps & Agoda Scrapers",
+        "Phone Remote Trigger",
+        "Normalized OTA Store",
+        "Pricing & Gap Dashboards"
+      ],
+      "pillars": [
+        {
+          "id": "grb-scrapers",
+          "title": "Google Maps & Agoda Price Scrapers",
+          "tag": "Autonomous Extraction",
+          "description": "Engineered automated extraction pipelines for real-time hotel pricing, availability, and listing intelligence across major Hotel OTAs.",
+          "metricBadge": "Real-Time OTA"
+        },
+        {
+          "id": "grb-phone",
+          "title": "Phone-Controlled Remote Automation",
+          "tag": "Remote Orchestration",
+          "description": "Built a remote-trigger architecture allowing scraper execution, live status monitoring, and job control directly from a mobile device.",
+          "metricBadge": "Mobile Trigger"
+        },
+        {
+          "id": "grb-claude",
+          "title": "Claude-Powered LinkedIn Automation",
+          "tag": "AI Agent Workflow",
+          "description": "Designed an AI-driven workflow using Claude automation to systematically optimize LinkedIn outreach, positioning, and content operations.",
+          "metricBadge": "Claude Ops"
+        },
+        {
+          "id": "grb-dashboards",
+          "title": "Interactive OTA Pricing Dashboards",
+          "tag": "Competitive BI",
+          "description": "Built live pricing comparison and operational dashboards to track OTA competitiveness, rate parity gaps, and market opportunities.",
+          "metricBadge": "Live Parity"
+        }
+      ],
+      "highlights": [
+        "Automated multi-OTA hotel rate extraction across Google Maps and Agoda listings.",
+        "Enabled mobile-first remote execution & monitoring without desktop intervention.",
+        "Combined Claude AI workflows with operational dashboards for rapid commercial decisions."
+      ]
+    },
     {
       "id": "exp-oasis",
       "role": "Java Developer Intern",
       "organization": "Oasis Infobyte",
+      "badge": "Engineering Internship",
       "period": "2025",
       "location": "Remote",
+      "summary": "Built modular core Java systems applying object-oriented architecture, state management, and structured debugging.",
+      "architectureFlow": [
+        "Java Core",
+        "OOP State Machines",
+        "Modular Services"
+      ],
+      "pillars": [],
       "highlights": [
-        "Built core Java applications including an ATM interface simulation and number guessing game.",
-        "Applied object-oriented design and modular control flow across structured deliverables.",
-        "Practiced debugging, edge-case handling, and clean code structure."
+        "Engineered ATM interface simulation and interactive console systems in core Java.",
+        "Applied clean OOP abstractions, exception handling, and modular control flow."
       ],
       "certificateImageUrl": "assets/Image/infoByte_Certification.jpeg",
       "certificateTitle": "Oasis Infobyte Internship Certificate"
@@ -413,56 +183,331 @@
       "id": "exp-smartinternz",
       "role": "Cloud & AI Labs Trainee",
       "organization": "SmartInternz",
+      "badge": "Google Cloud · AI",
       "period": "2024",
       "location": "Remote",
+      "summary": "Completed applied Google Cloud infrastructure labs and generative AI prototyping with Gemini and Vertex AI.",
+      "architectureFlow": [
+        "Google Cloud",
+        "Vertex AI",
+        "Gemini API"
+      ],
+      "pillars": [],
       "highlights": [
-        "Completed hands-on Google Cloud labs covering cloud fundamentals and deployment workflows.",
-        "Built applied experiments with Gemini and Vertex AI.",
-        "Strengthened backend and cloud data foundation alongside analytics tooling."
+        "Completed Google Cloud deployment labs and foundation service architecture.",
+        "Prototyped AI workflows using Gemini and Vertex AI."
       ],
       "certificateImageUrl": "assets/Image/smartinternz_Certification2.jpeg",
       "certificateTitle": "SmartInternz Cloud & AI Certificate"
     }
   ],
+  "projects": [
+    {
+      "id": "sys-traffic-cv",
+      "title": "AI-Powered Traffic Violation Detection System",
+      "category": "ai-systems",
+      "badge": "Computer Vision · Real-Time AI",
+      "architectureFlow": [
+        "CCTV / Video Stream",
+        "OpenCV Frame Pipeline",
+        "YOLOv3 Inference",
+        "Spring Boot API",
+        "MySQL Violation Log"
+      ],
+      "techStack": [
+        "Python",
+        "OpenCV",
+        "YOLOv3",
+        "Spring Boot",
+        "MySQL"
+      ],
+      "summary": "Real-time computer vision pipeline detecting helmetless riding, triple riding, and overspeeding across live CCTV feeds and recorded video streams.",
+      "problemStatement": "Manual traffic CCTV monitoring misses concurrent rider violations and lacks structured incident logging for enforcement teams.",
+      "architectureNotes": [
+        "Ingests live RTSP/video frames via OpenCV with calibrated region-of-interest zones.",
+        "Runs YOLOv3 object detection to classify riders, helmets, passenger counts, and speed thresholds.",
+        "Persists timestamped violation events and evidence frames through a Spring Boot REST service into MySQL."
+      ],
+      "impactOutcome": "Automated multi-class traffic violation capture end-to-end—connecting real-time Python CV inference directly to an enterprise Java/MySQL backend.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/",
+      "featured": true
+    },
+    {
+      "id": "sys-medical-center",
+      "title": "Medical Center Management System",
+      "category": "ai-systems",
+      "badge": "Full-Stack Healthcare · Payments",
+      "architectureFlow": [
+        "Role-Based Portal",
+        "Java 17 · Spring Boot",
+        "Hibernate · MySQL",
+        "Central & Sub-Store",
+        "Razorpay Checkout"
+      ],
+      "techStack": [
+        "Java 17",
+        "Spring Boot",
+        "Hibernate",
+        "MySQL",
+        "Razorpay",
+        "JWT"
+      ],
+      "summary": "Full-stack clinical operations platform unifying prescriptions, central/sub-store pharmacy inventory tracking, billing reports, and Razorpay online payments.",
+      "problemStatement": "Multi-department clinics struggle with disconnected prescription queues, sub-store stockouts, and manual billing reconciliation.",
+      "architectureNotes": [
+        "Built a layered Java 17 + Spring Boot architecture (Controller → Service → Repository) backed by Hibernate and MySQL.",
+        "Implemented central-to-sub-store medical inventory transfers, automated stock alerts, and structured prescription workflows.",
+        "Integrated Razorpay payment verification alongside role-based access control and downloadable billing reports."
+      ],
+      "impactOutcome": "Eliminates inventory blind spots between central pharmacies and sub-stores while automating patient billing and online payment reconciliation.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/Medi-Flow",
+      "featured": true
+    },
+    {
+      "id": "sys-banking-bi",
+      "title": "Banking & Financial Analytics Dashboard",
+      "category": "data-bi",
+      "badge": "Enterprise BI · 6-Table Warehouse",
+      "architectureFlow": [
+        "6 Raw Banking CSVs",
+        "Python ETL Cleaning",
+        "Normalized MySQL Views",
+        "Power BI Star Schema",
+        "5-Page Executive Report"
+      ],
+      "techStack": [
+        "Power BI",
+        "DAX",
+        "MySQL",
+        "SQL Views",
+        "Python"
+      ],
+      "summary": "5-page executive BI system covering Customer Insights, Branch Performance, Loans & Credit Risk, and Transaction Channels from a normalized 6-table MySQL model.",
+      "problemStatement": "Fragmented customer, loan, card, and branch tables prevent leadership from evaluating credit utilization and branch liquidity in one place.",
+      "architectureNotes": [
+        "Cleaned and key-validated six relational banking datasets in Python (Pandas) prior to MySQL ingestion.",
+        "Authored reusable SQL views using JOINs, CASE logic, and window functions across Customers, Accounts, Loans, Cards, Transactions, and Branches.",
+        "Designed a 5-page Power BI DAX report: Executive Overview, Customer Insights, Branch Performance, Loans & Credit Risk, and Channels."
+      ],
+      "impactOutcome": "Delivers unified executive visibility into branch deposit rankings, loan portfolio health, credit risk exposure, and channel mix.",
+      "imageUrl": "assets/Image/banking-bi-dashboard.png",
+      "codeUrl": "https://github.com/suhailkhhhan/banking-bi-dashboard",
+      "featured": true
+    },
+    {
+      "id": "sys-supply-chain",
+      "title": "Order & Supply Chain Management System",
+      "category": "ai-systems",
+      "badge": "Operations · Orchestration",
+      "architectureFlow": [
+        "Supplier Catalog",
+        "Order State Engine",
+        "Inventory Ledger",
+        "Fulfillment Tracking"
+      ],
+      "techStack": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST API",
+        "SQL"
+      ],
+      "summary": "End-to-end inventory, supplier coordination, and order fulfillment orchestration engine built on transactional relational integrity.",
+      "problemStatement": "Concurrent order intake and multi-supplier restocking require strict transactional boundaries to avoid overselling or fulfillment delays.",
+      "architectureNotes": [
+        "Modeled suppliers, purchase orders, warehouse stock levels, and fulfillment states in relational SQL.",
+        "Exposed REST APIs for order lifecycle transitions, low-stock triggers, and supplier lead-time reporting."
+      ],
+      "impactOutcome": "Provides reliable order-to-stock synchronization and operational visibility from supplier dispatch to customer delivery.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/",
+      "featured": false
+    },
+    {
+      "id": "sys-hr-attrition",
+      "title": "Employee Attrition & HR Risk Modeling",
+      "category": "data-bi",
+      "badge": "HR Analytics · scikit-learn",
+      "architectureFlow": [
+        "4,410 HR Records",
+        "Pandas + MySQL",
+        "Logistic Regression",
+        "Power BI Risk Report"
+      ],
+      "techStack": [
+        "Python",
+        "scikit-learn",
+        "MySQL",
+        "Power BI",
+        "DAX"
+      ],
+      "summary": "End-to-end attrition diagnostic and risk scoring across 4,410 employee records isolating demographic, satisfaction, and travel churn drivers.",
+      "problemStatement": "HR teams lack early visibility into which departments, tenure bands, and workload patterns drive voluntary turnover.",
+      "architectureNotes": [
+        "Cleaned 4,410 IBM HR records in Python and queried attrition segments in MySQL.",
+        "Trained a logistic regression risk baseline in scikit-learn paired with an interactive Power BI dashboard."
+      ],
+      "impactOutcome": "Pinpointed 16.12% baseline attrition peaking at 35.77% (ages 18–25), 31.38% (poor work-life balance), and 24.91% (frequent travel).",
+      "imageUrl": "assets/Image/hr-attrition-dashboard.jpg",
+      "codeUrl": "https://github.com/suhailkhhhan/employee-attrition-hr-analytics",
+      "featured": false
+    },
+    {
+      "id": "sys-customer-behavior",
+      "title": "Customer Shopping Behavior Pipeline",
+      "category": "data-bi",
+      "badge": "Retail · PostgreSQL Cohort BI",
+      "architectureFlow": [
+        "3,900+ Purchases",
+        "Feature Engineering",
+        "PostgreSQL Queries",
+        "Power BI Dashboard"
+      ],
+      "techStack": [
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "Power BI",
+        "Excel"
+      ],
+      "summary": "Cohort, shipping-tier, and subscription revenue breakdown across 3,900+ purchase records using PostgreSQL and Power BI.",
+      "problemStatement": "E-commerce merchandising teams need clear attribution of how shipping tiers, discounts, and subscriptions drive average order value.",
+      "architectureNotes": [
+        "Deduplicated and transformed 3,900+ purchase transactions into cohort tables inside PostgreSQL.",
+        "Built drill-down Power BI views comparing New, Returning, and Loyal customer segments."
+      ],
+      "impactOutcome": "Demonstrated that Express Shipping buyers spent 12% more per order while subscription holders drove significantly higher repeat revenue.",
+      "imageUrl": "assets/Image/dashboard-placeholder.png",
+      "codeUrl": "https://github.com/suhailkhhhan/customer_behavior_analysis",
+      "featured": false
+    },
+    {
+      "id": "sys-ola-rides",
+      "title": "OLA Ride Operations Dashboard",
+      "category": "data-bi",
+      "badge": "Mobility · Cancellation BI",
+      "architectureFlow": [
+        "Ride Booking Logs",
+        "MySQL Aggregations",
+        "Power BI Multi-View"
+      ],
+      "techStack": [
+        "Python",
+        "NumPy",
+        "MySQL",
+        "Power BI",
+        "Excel"
+      ],
+      "summary": "Operational mobility dashboard tracking ride demand, driver vs. customer cancellation drivers, payment method mix, and rating trends.",
+      "problemStatement": "High peak-hour ride cancellations erode fleet utilization without clear root-cause segmentation.",
+      "architectureNotes": [
+        "Preprocessed raw booking logs in Python & Excel and modeled SQL KPI aggregations in MySQL.",
+        "Built Overview, Revenue, Cancellation, and Ratings report pages in Power BI."
+      ],
+      "impactOutcome": "Isolated peak cancellation windows and benchmarked revenue distribution across payment channels and vehicle classes.",
+      "imageUrl": "assets/Image/dashboard-placeholder2.png",
+      "codeUrl": "https://github.com/suhailkhhhan/ola-ride-analytics-dashboard",
+      "featured": false
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "sg-ai",
+      "title": "AI & Automation",
+      "caption": "Autonomous agents & vision",
+      "items": [
+        "Claude Automation",
+        "YOLOv3",
+        "OpenCV",
+        "Gemini / Vertex AI",
+        "scikit-learn",
+        "Prompt Pipelines"
+      ]
+    },
+    {
+      "id": "sg-data",
+      "title": "Data & Scraping",
+      "caption": "Extraction, modeling & BI",
+      "items": [
+        "Python (Pandas / NumPy)",
+        "OTA Price Scrapers",
+        "Google Maps Extraction",
+        "SQL / Window Functions",
+        "MySQL & PostgreSQL",
+        "Power BI & DAX"
+      ]
+    },
+    {
+      "id": "sg-backend",
+      "title": "Backend & Systems",
+      "caption": "Production APIs & orchestration",
+      "items": [
+        "Java 17",
+        "Spring Boot",
+        "Hibernate / JPA",
+        "REST APIs & JWT",
+        "Razorpay Integration",
+        "Remote Mobile Triggers"
+      ]
+    },
+    {
+      "id": "sg-frontend",
+      "title": "Frontend & Motion",
+      "caption": "Interfaces & fluid physics",
+      "items": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "React Bits",
+        "Design Systems"
+      ]
+    }
+  ],
   "contact": {
+    "heading": "Initiate a conversation",
+    "subtitle": "Available for AI Engineer, Automation Systems, and Full-Stack roles. Reach out directly or copy my email below.",
     "formEndpoint": "https://formsubmit.co/suhailkhan6669@gmail.com",
     "email": "suhailkhan6669@gmail.com",
-    "location": "Ghaziabad, Uttar Pradesh, India",
-    "availabilityNote": "Data Analyst — SQL, Python & Power BI",
-    "githubUrl": "https://github.com/suhailkhhhan/",
-    "linkedinUrl": "https://www.linkedin.com/in/suhail-khan-053a27372",
-    "submitButtonLabel": "Send Message"
+    "location": "Ghaziabad, India · Remote Worldwide",
+    "availabilityNote": "AI Engineer & Systems Builder",
+    "githubUrl": "https://github.com/suhailkhhhan",
+    "linkedinUrl": "https://www.linkedin.com/in/suhailkhan-india/",
+    "submitButtonLabel": "Send Transmission"
   },
   "theme": {
-    "presetName": "Graphite Studio",
+    "presetName": "Obsidian Precision",
     "mode": "dark",
-    "bgPage": "#070708",
-    "bgSurface": "#111114",
-    "bgElevated": "#18181c",
-    "textPrimary": "#f1f1f3",
-    "textSecondary": "#9ca3af",
-    "accent": "#10b981",
-    "accentSecondary": "#22d3ee",
-    "borderOpacity": 0.1,
-    "cardRadius": 20,
-    "glassBlur": 20,
-    "fontDisplay": "Geist",
-    "fontBody": "Geist",
-    "fontMono": "Geist Mono",
+    "bgPage": "#0A0A0A",
+    "bgSurface": "#111112",
+    "bgElevated": "#171719",
+    "textPrimary": "#FAFAFA",
+    "textSecondary": "#8E8E93",
+    "accent": "#FF4F00",
+    "accentSecondary": "#FF7A3D",
+    "borderOpacity": 0.09,
+    "cardRadius": 16,
+    "glassBlur": 16,
+    "fontDisplay": "Inter",
+    "fontBody": "Inter",
+    "fontMono": "JetBrains Mono",
     "fontScale": 1,
-    "backgroundMode": "cursor-grid",
-    "backgroundGradient": "radial-gradient(ellipse 75% 55% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 70%), linear-gradient(180deg, #070708 0%, #0d0e12 100%)",
+    "backgroundMode": "hairline-grid",
+    "backgroundGradient": "radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 79, 0, 0.09), transparent 70%), linear-gradient(180deg, #0A0A0A 0%, #111112 100%)",
     "backgroundImageUrl": "",
-    "backgroundImageOpacity": 0.25,
+    "backgroundImageOpacity": 0.22,
     "backgroundImageBlur": 4,
-    "grainEnabled": true,
-    "gridCellSize": 56,
+    "grainEnabled": false,
+    "gridCellSize": 48,
     "animations": {
       "blurText": true,
+      "decryptedText": true,
+      "shinyText": true,
       "spotlightCards": true,
       "magnetButtons": true,
-      "countUpMetrics": true,
-      "skillMarquee": true,
+      "macDock": true,
       "springSpeed": "balanced"
     }
   }

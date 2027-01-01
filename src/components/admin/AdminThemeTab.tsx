@@ -1,10 +1,20 @@
 import { useState } from "react";
 import { Loader2, Upload } from "lucide-react";
+import {
+  SectionGroup,
+  SegmentedControl,
+  SettingRow,
+  SliderRow,
+  StudioInput,
+  StudioTextarea,
+  ToggleSwitch,
+} from "@/components/admin/StudioControls";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { uploadAssetToGitHub } from "@/lib/githubCms";
 import {
   FONT_OPTIONS,
   MONO_FONT_OPTIONS,
+  SURGICAL_ACCENTS,
   THEME_PRESETS,
 } from "@/lib/theme";
 import type { BackgroundMode, ThemeSettings } from "@/types/portfolio";
@@ -15,7 +25,7 @@ export function AdminThemeTab() {
   const [uploadingBg, setUploadingBg] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<string | null>(null);
 
-  const setThemeField = <K extends keyof ThemeSettings>(
+  const setTheme = <K extends keyof ThemeSettings>(
     key: K,
     value: ThemeSettings[K]
   ) => {
@@ -25,7 +35,7 @@ export function AdminThemeTab() {
     }));
   };
 
-  const setAnimField = <K extends keyof ThemeSettings["animations"]>(
+  const setAnim = <K extends keyof ThemeSettings["animations"]>(
     key: K,
     value: ThemeSettings["animations"][K]
   ) => {
@@ -45,9 +55,9 @@ export function AdminThemeTab() {
       setUploadingBg(true);
       try {
         const url = await uploadAssetToGitHub(file, "uploads", githubToken);
-        setThemeField("backgroundImageUrl", url);
-        setThemeField("backgroundMode", "image");
-        setUploadMsg(`Uploaded ${url} to GitHub repo.`);
+        setTheme("backgroundImageUrl", url);
+        setTheme("backgroundMode", "image");
+        setUploadMsg(`Hosted at ${url}`);
       } catch (err) {
         setUploadMsg(err instanceof Error ? err.message : "Upload failed.");
       } finally {
@@ -56,9 +66,9 @@ export function AdminThemeTab() {
     } else {
       const reader = new FileReader();
       reader.onload = () => {
-        setThemeField("backgroundImageUrl", String(reader.result || ""));
-        setThemeField("backgroundMode", "image");
-        setUploadMsg("Loaded locally for preview (use GitHub login to host file).");
+        setTheme("backgroundImageUrl", String(reader.result || ""));
+        setTheme("backgroundMode", "image");
+        setUploadMsg("Loaded locally for live preview.");
       };
       reader.readAsDataURL(file);
     }
@@ -67,9 +77,11 @@ export function AdminThemeTab() {
   return (
     <div className="space-y-6">
       {/* Presets */}
-      <section className="space-y-2.5">
-        <h3 className="mono-label text-[11px]">Theme Presets</h3>
-        <div className="grid grid-cols-2 gap-2">
+      <SectionGroup
+        title="Theme Presets"
+        description="Switch base polarity, hairline contrast, and surgical accent."
+      >
+        <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2">
           {THEME_PRESETS.map((preset) => {
             const active = theme.presetName === preset.name;
             return (
@@ -82,421 +94,331 @@ export function AdminThemeTab() {
                     theme: { ...prev.theme, ...preset.values },
                   }))
                 }
-                className="rounded-xl border p-3 text-left transition-all"
+                className="flex items-start justify-between gap-3 rounded-lg border p-3 text-left transition-all"
                 style={{
-                  borderColor: active
-                    ? "var(--accent)"
-                    : "var(--border-subtle)",
+                  borderColor: active ? "var(--accent)" : "var(--border-subtle)",
                   backgroundColor: active
-                    ? "color-mix(in srgb, var(--accent) 10%, var(--bg-page))"
-                    : "var(--bg-page)",
+                    ? "color-mix(in srgb, var(--accent) 8%, var(--bg-surface))"
+                    : "var(--bg-surface)",
                 }}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold">{preset.name}</span>
-                  <span
-                    className="h-3 w-3 rounded-full border border-white/20"
-                    style={{
-                      backgroundColor: preset.values.accent || "#10b981",
-                    }}
-                  />
+                <div>
+                  <div className="text-xs font-semibold">{preset.name}</div>
+                  <div
+                    className="mt-0.5 text-[11px] leading-snug"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {preset.description}
+                  </div>
                 </div>
-                <p
-                  className="mt-1 text-[11px] leading-snug"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {preset.description}
-                </p>
+                <span
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-white/20"
+                  style={{ backgroundColor: preset.values.accent }}
+                />
               </button>
             );
           })}
         </div>
-      </section>
+      </SectionGroup>
 
-      {/* Colors */}
-      <section className="space-y-3 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <div className="flex items-center justify-between">
-          <h3 className="mono-label text-[11px]">Color Palette</h3>
-          <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: "var(--border-subtle)" }}>
-            {(["dark", "light"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setThemeField("mode", m)}
-                className="rounded-md px-2.5 py-1 text-[11px] font-medium capitalize"
-                style={{
-                  backgroundColor:
-                    theme.mode === m ? "var(--accent)" : "transparent",
-                  color: theme.mode === m ? "#06100c" : "var(--text-secondary)",
-                }}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-        </div>
+      {/* Surface & Surgical Accent */}
+      <SectionGroup title="Palette & Surgical Accent">
+        <SettingRow label="Surface Polarity" hint="Switch between Obsidian Dark and Paper Light">
+          <SegmentedControl
+            layoutKey="theme-mode"
+            value={theme.mode}
+            options={[
+              { value: "dark", label: "Dark" },
+              { value: "light", label: "Light" },
+            ]}
+            onChange={(m) => setTheme("mode", m)}
+          />
+        </SettingRow>
 
-        <div className="grid grid-cols-2 gap-3">
-          {(
-            [
-              ["bgPage", "Page BG"],
-              ["bgSurface", "Card Surface"],
-              ["bgElevated", "Elevated Panel"],
-              ["textPrimary", "Primary Text"],
-              ["textSecondary", "Muted Text"],
-              ["accent", "Primary Accent"],
-              ["accentSecondary", "Secondary Accent"],
-            ] as const
-          ).map(([key, label]) => (
-            <label
-              key={key}
-              className="flex items-center justify-between rounded-xl border px-3 py-2 text-xs"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              <span>{label}</span>
-              <span className="flex items-center gap-2">
-                <span className="font-mono text-[10px] opacity-70">
-                  {theme[key]}
-                </span>
-                <input
-                  type="color"
-                  value={theme[key]}
-                  onChange={(e) => setThemeField(key, e.target.value)}
-                  className="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0"
+        <SettingRow
+          label="Surgical Accent"
+          hint="Single high-contrast engineering accent across the interface"
+        >
+          <div className="flex items-center gap-2">
+            {SURGICAL_ACCENTS.map((sw) => {
+              const selected =
+                theme.accent.toLowerCase() === sw.value.toLowerCase();
+              return (
+                <button
+                  key={sw.value}
+                  type="button"
+                  title={sw.name}
+                  aria-label={sw.name}
+                  onClick={() => setTheme("accent", sw.value)}
+                  className="h-5 w-5 rounded-full transition-transform hover:scale-110"
+                  style={{
+                    backgroundColor: sw.value,
+                    boxShadow: selected
+                      ? `0 0 0 2px var(--bg-page), 0 0 0 4px ${sw.value}`
+                      : "none",
+                  }}
                 />
-              </span>
-            </label>
-          ))}
-        </div>
-      </section>
-
-      {/* Background Engine */}
-      <section className="space-y-3 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <h3 className="mono-label text-[11px]">Background Style & Image</h3>
-        <div className="grid grid-cols-3 gap-2">
-          {(
-            [
-              ["cursor-grid", "Cursor Grid"],
-              ["graphite-glow", "Studio Glow"],
-              ["gradient", "Gradient"],
-              ["image", "Custom Image"],
-              ["solid", "Solid Color"],
-            ] as [BackgroundMode, string][]
-          ).map(([mode, label]) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setThemeField("backgroundMode", mode)}
-              className="rounded-xl border px-2.5 py-2 text-xs font-medium"
-              style={{
-                borderColor:
-                  theme.backgroundMode === mode
-                    ? "var(--accent)"
-                    : "var(--border-subtle)",
-                backgroundColor:
-                  theme.backgroundMode === mode
-                    ? "color-mix(in srgb, var(--accent) 12%, var(--bg-page))"
-                    : "var(--bg-page)",
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {theme.backgroundMode === "cursor-grid" && (
-          <label className="block space-y-1 text-xs">
-            <div className="flex justify-between">
-              <span>Grid Cell Size</span>
-              <span className="font-mono">{theme.gridCellSize}px</span>
-            </div>
-            <input
-              type="range"
-              min={28}
-              max={96}
-              value={theme.gridCellSize}
-              onChange={(e) =>
-                setThemeField("gridCellSize", Number(e.target.value))
-              }
-              className="w-full accent-[var(--accent)]"
-            />
-          </label>
-        )}
-
-        {theme.backgroundMode === "gradient" && (
-          <label className="block space-y-1 text-xs">
-            <span>CSS Gradient Value</span>
-            <textarea
-              rows={2}
-              value={theme.backgroundGradient}
-              onChange={(e) =>
-                setThemeField("backgroundGradient", e.target.value)
-              }
-              className="w-full rounded-xl border px-3 py-2 font-mono text-[11px]"
+              );
+            })}
+            <label
+              title="Custom hex accent"
+              className="flex h-6 cursor-pointer items-center gap-1.5 rounded-md border px-2 font-mono text-[10px]"
               style={{
                 borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
+                backgroundColor: "var(--bg-surface)",
               }}
-            />
-          </label>
-        )}
-
-        {theme.backgroundMode === "image" && (
-          <div className="space-y-3 rounded-xl border p-3" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-page)" }}>
-            <label className="block space-y-1 text-xs">
-              <span>Background Image URL</span>
+            >
+              <span>{theme.accent}</span>
               <input
-                type="text"
-                value={theme.backgroundImageUrl}
-                onChange={(e) =>
-                  setThemeField("backgroundImageUrl", e.target.value)
-                }
-                placeholder="https://... or upload below"
-                className="w-full rounded-lg border px-3 py-2 text-xs"
+                type="color"
+                value={theme.accent}
+                onChange={(e) => setTheme("accent", e.target.value)}
+                className="h-3.5 w-3.5 cursor-pointer border-0 bg-transparent p-0"
+              />
+            </label>
+          </div>
+        </SettingRow>
+
+        <SettingRow label="Canvas & Card Colors" hint="Fine-tune page, card, and primary text hex values">
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                ["bgPage", "Page"],
+                ["bgSurface", "Card"],
+                ["bgElevated", "Elevated"],
+                ["textPrimary", "Text"],
+              ] as const
+            ).map(([k, label]) => (
+              <label
+                key={k}
+                className="flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11px]"
                 style={{
                   borderColor: "var(--border-subtle)",
                   backgroundColor: "var(--bg-surface)",
                 }}
-              />
-            </label>
+              >
+                <span style={{ color: "var(--text-secondary)" }}>{label}</span>
+                <input
+                  type="color"
+                  value={theme[k]}
+                  onChange={(e) => setTheme(k, e.target.value)}
+                  className="h-4 w-4 cursor-pointer rounded border-0 bg-transparent p-0"
+                />
+              </label>
+            ))}
+          </div>
+        </SettingRow>
+      </SectionGroup>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium" style={{ borderColor: "var(--border-strong)" }}>
-              {uploadingBg ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Upload className="h-3.5 w-3.5" />
-              )}
-              <span>{uploadingBg ? "Uploading..." : "Upload Background Image"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => handleBgImageUpload(e.target.files?.[0])}
-              />
-            </label>
+      {/* Background Engine */}
+      <SectionGroup title="Background & Surface Texture">
+        <SettingRow label="Background Layer">
+          <SegmentedControl<BackgroundMode>
+            layoutKey="bg-mode"
+            value={theme.backgroundMode}
+            options={[
+              { value: "hairline-grid", label: "Grid" },
+              { value: "radial-horizon", label: "Horizon" },
+              { value: "gradient", label: "Gradient" },
+              { value: "image", label: "Image" },
+              { value: "solid", label: "Solid" },
+            ]}
+            onChange={(m) => setTheme("backgroundMode", m)}
+          />
+        </SettingRow>
+
+        {theme.backgroundMode === "hairline-grid" && (
+          <SliderRow
+            label="Architectural Grid Size"
+            value={theme.gridCellSize}
+            min={24}
+            max={96}
+            step={4}
+            unit="px"
+            onChange={(v) => setTheme("gridCellSize", v)}
+          />
+        )}
+
+        {theme.backgroundMode === "gradient" && (
+          <div className="p-4">
+            <StudioTextarea
+              label="CSS Gradient Definition"
+              rows={2}
+              value={theme.backgroundGradient}
+              onChange={(v) => setTheme("backgroundGradient", v)}
+            />
+          </div>
+        )}
+
+        {theme.backgroundMode === "image" && (
+          <div className="space-y-3 p-4">
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <StudioInput
+                  label="Background Image URL"
+                  value={theme.backgroundImageUrl}
+                  onChange={(v) => setTheme("backgroundImageUrl", v)}
+                  placeholder="https://... or upload"
+                />
+              </div>
+              <label
+                className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"
+                style={{
+                  borderColor: "var(--border-strong)",
+                  backgroundColor: "var(--bg-surface)",
+                }}
+              >
+                {uploadingBg ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                <span>Upload</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => handleBgImageUpload(e.target.files?.[0])}
+                />
+              </label>
+            </div>
             {uploadMsg && (
               <p className="text-[11px]" style={{ color: "var(--accent)" }}>
                 {uploadMsg}
               </p>
             )}
-
-            <label className="block space-y-1 text-xs">
-              <div className="flex justify-between">
-                <span>Image Opacity</span>
-                <span className="font-mono">
-                  {Math.round(theme.backgroundImageOpacity * 100)}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0.05}
-                max={0.9}
-                step={0.05}
-                value={theme.backgroundImageOpacity}
-                onChange={(e) =>
-                  setThemeField("backgroundImageOpacity", Number(e.target.value))
-                }
-                className="w-full accent-[var(--accent)]"
-              />
-            </label>
-
-            <label className="block space-y-1 text-xs">
-              <div className="flex justify-between">
-                <span>Image Blur</span>
-                <span className="font-mono">{theme.backgroundImageBlur}px</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={24}
-                value={theme.backgroundImageBlur}
-                onChange={(e) =>
-                  setThemeField("backgroundImageBlur", Number(e.target.value))
-                }
-                className="w-full accent-[var(--accent)]"
-              />
-            </label>
+            <SliderRow
+              label="Image Opacity"
+              value={Math.round(theme.backgroundImageOpacity * 100)}
+              min={5}
+              max={90}
+              step={5}
+              unit="%"
+              onChange={(v) => setTheme("backgroundImageOpacity", v / 100)}
+            />
+            <SliderRow
+              label="Image Blur"
+              value={theme.backgroundImageBlur}
+              min={0}
+              max={24}
+              unit="px"
+              onChange={(v) => setTheme("backgroundImageBlur", v)}
+            />
           </div>
         )}
 
-        <label className="flex items-center justify-between rounded-xl border px-3 py-2 text-xs" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-page)" }}>
-          <span>Subtle Film Grain Overlay</span>
-          <input
-            type="checkbox"
+        <SettingRow label="Subtle Film Grain" hint="35mm monochrome texture overlay">
+          <ToggleSwitch
+            label="Subtle Film Grain"
             checked={theme.grainEnabled}
-            onChange={(e) => setThemeField("grainEnabled", e.target.checked)}
-            className="h-4 w-4 accent-[var(--accent)]"
+            onChange={(v) => setTheme("grainEnabled", v)}
           />
-        </label>
-      </section>
+        </SettingRow>
+      </SectionGroup>
 
-      {/* Typography & Geometry */}
-      <section className="space-y-3 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <h3 className="mono-label text-[11px]">Typography & Surface Shape</h3>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <label className="block space-y-1 text-xs">
-            <span>Display Font</span>
-            <select
-              value={theme.fontDisplay}
-              onChange={(e) => setThemeField("fontDisplay", e.target.value)}
-              className="w-full rounded-xl border px-3 py-2 text-xs"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              {FONT_OPTIONS.map((f) => (
-                <option key={f.value} value={f.value}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block space-y-1 text-xs">
-            <span>Body Font</span>
-            <select
-              value={theme.fontBody}
-              onChange={(e) => setThemeField("fontBody", e.target.value)}
-              className="w-full rounded-xl border px-3 py-2 text-xs"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              {FONT_OPTIONS.map((f) => (
-                <option key={f.value} value={f.value}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block space-y-1 text-xs sm:col-span-2">
-            <span>Monospace Font</span>
-            <select
-              value={theme.fontMono}
-              onChange={(e) => setThemeField("fontMono", e.target.value)}
-              className="w-full rounded-xl border px-3 py-2 text-xs"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              {MONO_FONT_OPTIONS.map((f) => (
-                <option key={f.value} value={f.value}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <label className="block space-y-1 text-xs">
-          <div className="flex justify-between">
-            <span>Card Corner Radius</span>
-            <span className="font-mono">{theme.cardRadius}px</span>
-          </div>
-          <input
-            type="range"
-            min={4}
-            max={32}
-            value={theme.cardRadius}
-            onChange={(e) => setThemeField("cardRadius", Number(e.target.value))}
-            className="w-full accent-[var(--accent)]"
-          />
-        </label>
-
-        <label className="block space-y-1 text-xs">
-          <div className="flex justify-between">
-            <span>Glass Blur Intensity</span>
-            <span className="font-mono">{theme.glassBlur}px</span>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={32}
-            value={theme.glassBlur}
-            onChange={(e) => setThemeField("glassBlur", Number(e.target.value))}
-            className="w-full accent-[var(--accent)]"
-          />
-        </label>
-
-        <label className="block space-y-1 text-xs">
-          <div className="flex justify-between">
-            <span>Global Font Scale</span>
-            <span className="font-mono">{Math.round(theme.fontScale * 100)}%</span>
-          </div>
-          <input
-            type="range"
-            min={0.9}
-            max={1.15}
-            step={0.02}
-            value={theme.fontScale}
-            onChange={(e) => setThemeField("fontScale", Number(e.target.value))}
-            className="w-full accent-[var(--accent)]"
-          />
-        </label>
-      </section>
-
-      {/* Motion & React Bits Controls */}
-      <section className="space-y-3 border-t pt-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <h3 className="mono-label text-[11px]">Animations & Motion UI</h3>
-        <div className="space-y-2">
+      {/* Typography & Radius */}
+      <SectionGroup title="Typography & Geometry">
+        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
           {(
             [
-              ["blurText", "BlurText Hero Title Reveal"],
-              ["spotlightCards", "SpotlightCard Pointer Glow"],
-              ["magnetButtons", "Magnetic Spring Primary Buttons"],
-              ["countUpMetrics", "Animated KPI CountUp Numbers"],
-              ["skillMarquee", "LogoLoop Tech Stack Marquee"],
+              ["fontDisplay", "Display Font", FONT_OPTIONS],
+              ["fontBody", "Body Font", FONT_OPTIONS],
+              ["fontMono", "Mono Font", MONO_FONT_OPTIONS],
             ] as const
-          ).map(([key, label]) => (
-            <label
-              key={key}
-              className="flex items-center justify-between rounded-xl border px-3 py-2 text-xs"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              <span>{label}</span>
-              <input
-                type="checkbox"
-                checked={theme.animations[key]}
-                onChange={(e) => setAnimField(key, e.target.checked)}
-                className="h-4 w-4 accent-[var(--accent)]"
-              />
+          ).map(([key, label, opts]) => (
+            <label key={key} className="space-y-1.5 text-xs">
+              <span
+                className="block text-[11px] font-medium"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {label}
+              </span>
+              <select
+                value={theme[key]}
+                onChange={(e) => setTheme(key, e.target.value)}
+                className="w-full rounded-lg border px-2.5 py-2 text-xs focus:border-[var(--accent)] focus:outline-none"
+                style={{
+                  borderColor: "var(--border-subtle)",
+                  backgroundColor: "var(--bg-surface)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                {opts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
             </label>
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          {(["snappy", "balanced", "calm"] as const).map((spd) => (
-            <button
-              key={spd}
-              type="button"
-              onClick={() => setAnimField("springSpeed", spd)}
-              className="rounded-xl border py-2 text-xs font-medium capitalize"
-              style={{
-                borderColor:
-                  theme.animations.springSpeed === spd
-                    ? "var(--accent)"
-                    : "var(--border-subtle)",
-                backgroundColor:
-                  theme.animations.springSpeed === spd
-                    ? "color-mix(in srgb, var(--accent) 12%, var(--bg-page))"
-                    : "var(--bg-page)",
-              }}
-            >
-              {spd}
-            </button>
-          ))}
-        </div>
-      </section>
+        <SliderRow
+          label="Card Corner Radius"
+          value={theme.cardRadius}
+          min={4}
+          max={28}
+          step={2}
+          unit="px"
+          onChange={(v) => setTheme("cardRadius", v)}
+        />
+
+        <SliderRow
+          label="Glass Blur Radius"
+          value={theme.glassBlur}
+          min={0}
+          max={28}
+          step={2}
+          unit="px"
+          onChange={(v) => setTheme("glassBlur", v)}
+        />
+      </SectionGroup>
+
+      {/* Motion & React Bits */}
+      <SectionGroup title="Motion & React Bits">
+        <SettingRow label="Hero BlurText Reveal" hint="Soft-focus staggered word entrance">
+          <ToggleSwitch
+            label="BlurText"
+            checked={theme.animations.blurText}
+            onChange={(v) => setAnim("blurText", v)}
+          />
+        </SettingRow>
+        <SettingRow label="DecryptedText Identifier" hint="Monospace system-tag scramble reveal">
+          <ToggleSwitch
+            label="DecryptedText"
+            checked={theme.animations.decryptedText}
+            onChange={(v) => setAnim("decryptedText", v)}
+          />
+        </SettingRow>
+        <SettingRow label="ShinyText Focal Sweep" hint="Subtle light sweep across hero accent">
+          <ToggleSwitch
+            label="ShinyText"
+            checked={theme.animations.shinyText}
+            onChange={(v) => setAnim("shinyText", v)}
+          />
+        </SettingRow>
+        <SettingRow label="SpotlightCard Rim Glow" hint="Pointer-tracking card edge highlight">
+          <ToggleSwitch
+            label="SpotlightCard"
+            checked={theme.animations.spotlightCards}
+            onChange={(v) => setAnim("spotlightCards", v)}
+          />
+        </SettingRow>
+        <SettingRow label="Magnetic Primary CTA" hint="Spring pull on primary action button">
+          <ToggleSwitch
+            label="Magnet"
+            checked={theme.animations.magnetButtons}
+            onChange={(v) => setAnim("magnetButtons", v)}
+          />
+        </SettingRow>
+        <SettingRow label="macOS Floating Dock" hint="Bottom quick-jump dock on desktop">
+          <ToggleSwitch
+            label="macOS Dock"
+            checked={theme.animations.macDock}
+            onChange={(v) => setAnim("macDock", v)}
+          />
+        </SettingRow>
+      </SectionGroup>
     </div>
   );
 }

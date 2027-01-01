@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, MapPin, Send, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Send } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { usePortfolio } from "@/context/PortfolioContext";
 
@@ -6,6 +7,7 @@ export function ContactSection() {
   const { config } = usePortfolio();
   const meta = config.sections.contact;
   const { contact } = config;
+  const [copied, setCopied] = useState(false);
 
   if (!meta.visible) return null;
 
@@ -14,23 +16,148 @@ export function ContactSection() {
       ? `${window.location.origin}${window.location.pathname}thanks.html`
       : "thanks.html";
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback ignored
+    }
+  };
+
   return (
     <section id="contact" className="px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          eyebrow={meta.eyebrow}
           heading={meta.heading}
           highlight={meta.highlight}
           subtitle={meta.subtitle}
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Accessible Contact Form */}
-          <div className="graphite-panel p-6 sm:p-8 lg:col-span-7">
-            <div className="graphite-liner" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Minimal Terminal / Direct Actions Card */}
+          <div className="precision-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+            <div className="space-y-6">
+              <div>
+                <p className="mono-tag text-[10px]" style={{ color: "var(--accent)" }}>
+                  DIRECT ENDPOINTS
+                </p>
+                <h3
+                  className="display-title mt-2 text-2xl font-semibold"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {contact.heading}
+                </h3>
+                <p
+                  className="mt-2 text-sm leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {contact.subtitle}
+                </p>
+              </div>
+
+              {/* Copy-to-clipboard Email */}
+              <div
+                className="flex items-center justify-between gap-2 rounded-xl border p-3"
+                style={{
+                  borderColor: "var(--border-subtle)",
+                  backgroundColor: "var(--bg-page)",
+                }}
+              >
+                <div className="min-w-0">
+                  <p className="mono-tag text-[10px]">Email</p>
+                  <p
+                    className="truncate font-mono text-xs"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {contact.email}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="tactile-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium"
+                  style={{
+                    borderColor: copied
+                      ? "var(--accent)"
+                      : "var(--border-strong)",
+                    backgroundColor: "var(--bg-elevated)",
+                    color: copied ? "var(--accent)" : "var(--text-primary)",
+                  }}
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={contact.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="tactile-btn flex items-center justify-between rounded-xl border px-4 py-3 text-xs font-medium"
+                  style={{
+                    borderColor: "var(--border-subtle)",
+                    backgroundColor: "var(--bg-page)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Linkedin className="h-4 w-4" style={{ color: "var(--accent)" }} />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                </a>
+
+                <a
+                  href={contact.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="tactile-btn flex items-center justify-between rounded-xl border px-4 py-3 text-xs font-medium"
+                  style={{
+                    borderColor: "var(--border-subtle)",
+                    backgroundColor: "var(--bg-page)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Github className="h-4 w-4" style={{ color: "var(--accent)" }} />
+                    GitHub
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                </a>
+              </div>
+            </div>
+
+            <div
+              className="mt-6 border-t pt-4 font-mono text-[11px]"
+              style={{
+                borderColor: "var(--border-subtle)",
+                color: "var(--text-secondary)",
+              }}
+            >
+              {contact.location}
+            </div>
+          </div>
+
+          {/* Clean Message Form */}
+          <div className="precision-card p-6 sm:p-8 lg:col-span-7">
             <form
               action={contact.formEndpoint}
               method="POST"
-              className="space-y-5"
+              className="space-y-4"
             >
               <input type="hidden" name="_captcha" value="false" />
               <input
@@ -39,71 +166,67 @@ export function ContactSection() {
                 value="New Portfolio Contact"
               />
               <input type="hidden" name="_template" value="table" />
-              <input
-                type="hidden"
-                name="_autoresponse"
-                value="Thank you for contacting me. I have received your message and will get back to you soon."
-              />
               <input type="hidden" name="_next" value={nextUrl} />
 
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mono-label mb-2 block text-[11px]"
-                >
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="Jane Doe"
-                  className="w-full rounded-xl border px-4 py-3 text-sm transition-colors focus:outline-none"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="mono-label mb-2 block text-[11px]"
-                >
-                  Your Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="jane@company.com"
-                  className="w-full rounded-xl border px-4 py-3 text-sm transition-colors focus:outline-none"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mono-tag mb-2 block text-[10px]"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Alex Rivera"
+                    className="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none"
+                    style={{
+                      borderColor: "var(--border-subtle)",
+                      backgroundColor: "var(--bg-page)",
+                      color: "var(--text-primary)",
+                    }}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mono-tag mb-2 block text-[10px]"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="alex@company.com"
+                    className="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none"
+                    style={{
+                      borderColor: "var(--border-subtle)",
+                      backgroundColor: "var(--bg-page)",
+                      color: "var(--text-primary)",
+                    }}
+                  />
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mono-label mb-2 block text-[11px]"
+                  className="mono-tag mb-2 block text-[10px]"
                 >
-                  Message
+                  Brief / Message
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
                   rows={4}
                   required
-                  placeholder="Tell me about the role or analytics project..."
-                  className="w-full rounded-xl border px-4 py-3 text-sm transition-colors focus:outline-none"
+                  placeholder="Tell me about the system, role, or engineering challenge..."
+                  className="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none"
                   style={{
                     borderColor: "var(--border-subtle)",
                     backgroundColor: "var(--bg-page)",
@@ -114,123 +237,13 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold shadow-lg"
-                style={{
-                  backgroundColor: "var(--accent)",
-                  color: "#06100c",
-                }}
+                className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-white"
+                style={{ backgroundColor: "var(--accent)" }}
               >
                 <Send className="h-4 w-4" />
                 <span>{contact.submitButtonLabel}</span>
               </button>
             </form>
-          </div>
-
-          {/* Direct Channels */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="graphite-panel p-6 sm:p-8">
-              <div className="graphite-liner" />
-              <p className="mono-label mb-4 text-[11px]">Direct Channels</p>
-              <div className="space-y-4 text-sm">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="flex items-center gap-3.5 rounded-xl border p-3.5 transition-colors hover:opacity-90"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <Mail
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: "var(--accent)" }}
-                  />
-                  <span className="truncate">{contact.email}</span>
-                </a>
-
-                <div
-                  className="flex items-center gap-3.5 rounded-xl border p-3.5"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-secondary)",
-                  }}
-                >
-                  <MapPin
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: "var(--accent)" }}
-                  />
-                  <span>{contact.location}</span>
-                </div>
-
-                <div
-                  className="flex items-center gap-3.5 rounded-xl border p-3.5"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-secondary)",
-                  }}
-                >
-                  <Sparkles
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: "var(--accent)" }}
-                  />
-                  <span>{contact.availabilityNote}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="graphite-panel p-6 sm:p-8">
-              <div className="graphite-liner" />
-              <p className="mono-label mb-4 text-[11px]">Connect Online</p>
-              <div className="grid grid-cols-3 gap-3">
-                <a
-                  href={contact.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub profile"
-                  className="tactile-btn flex flex-col items-center gap-2 rounded-xl border p-4 text-xs font-medium"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <Github className="h-5 w-5" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href={contact.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="tactile-btn flex flex-col items-center gap-2 rounded-xl border p-4 text-xs font-medium"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <Linkedin className="h-5 w-5" />
-                  <span>LinkedIn</span>
-                </a>
-
-                <a
-                  href={`mailto:${contact.email}`}
-                  aria-label="Send email"
-                  className="tactile-btn flex flex-col items-center gap-2 rounded-xl border p-4 text-xs font-medium"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <Mail className="h-5 w-5" />
-                  <span>Email</span>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

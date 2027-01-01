@@ -1,236 +1,285 @@
-import { ArrowUpRight, Download, Github } from "lucide-react";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { ArrowDownRight, ArrowUpRight, FileText, Terminal } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import BlurText from "@/components/react-bits/BlurText";
-import CountUp from "@/components/react-bits/CountUp";
+import DecryptedText from "@/components/react-bits/DecryptedText";
 import Magnet from "@/components/react-bits/Magnet";
+import ShinyText from "@/components/react-bits/ShinyText";
 import { usePortfolio } from "@/context/PortfolioContext";
+
+const APPLE_SPRING = {
+  type: "spring" as const,
+  stiffness: 380,
+  damping: 32,
+  mass: 0.8,
+};
 
 export function HeroSection() {
   const { config } = usePortfolio();
-  const { hero, theme } = config;
-  const springDuration =
-    theme.animations.springSpeed === "snappy"
-      ? 0.3
-      : theme.animations.springSpeed === "calm"
-        ? 0.6
-        : 0.42;
+  const { hero, contact, theme } = config;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const cardParallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center px-4 pb-20 pt-28 sm:px-6 lg:pt-32"
+      className="relative px-4 pb-20 pt-28 sm:px-6 lg:pb-24 lg:pt-36"
     >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Left thesis column */}
+      <div className="mx-auto max-w-6xl">
+        {/* Top bar: status + decrypted system identifier */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: "spring", bounce: 0, duration: springDuration }}
-          className="lg:col-span-7"
+          transition={APPLE_SPRING}
+          className="mb-8 flex flex-wrap items-center justify-between gap-4"
         >
-          {hero.availabilityText && (
-            <div
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5"
-              style={{
-                borderColor: "var(--border-subtle)",
-                backgroundColor:
-                  "color-mix(in srgb, var(--bg-elevated) 82%, transparent)",
-              }}
-            >
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{
-                  backgroundColor: "var(--accent)",
-                  boxShadow: "0 0 10px var(--accent)",
-                }}
-              />
-              <span className="mono-label text-[11px]">
-                {hero.availabilityText}
-              </span>
-            </div>
-          )}
-
-          {theme.animations.blurText ? (
-            <h1 className="display-heading text-4xl font-semibold sm:text-6xl lg:text-[4rem]">
-              <BlurText
-                text={hero.name}
-                animateBy="words"
-                effect="focus"
-                trigger="load"
-                delay={70}
-                stepDuration={0.38}
-                blur={8}
-                distance={18}
-                className="display-heading"
-              />
-            </h1>
-          ) : (
-            <h1 className="display-heading text-4xl font-semibold sm:text-6xl lg:text-[4rem]">
-              {hero.name}
-            </h1>
-          )}
-
-          <p
-            className="mt-4 text-xl font-medium tracking-tight sm:text-2xl"
-            style={{ color: "var(--accent)" }}
+          <div
+            className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5"
+            style={{
+              borderColor: "var(--border-subtle)",
+              backgroundColor: "var(--bg-surface)",
+            }}
           >
-            {hero.roleLine}
-          </p>
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: "var(--accent)" }}
+            />
+            <span className="mono-tag text-[11px]">
+              {hero.availabilityText}
+            </span>
+          </div>
 
-          <p
-            className="mt-5 max-w-[62ch] text-base leading-relaxed sm:text-lg"
+          <div
+            className="hidden items-center gap-2 font-mono text-[11px] sm:inline-flex"
             style={{ color: "var(--text-secondary)" }}
           >
-            {hero.summary}
-          </p>
-
-          {/* Primary Actions */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            {theme.animations.magnetButtons ? (
-              <Magnet padding={48} magnetStrength={4}>
-                <a
-                  href={hero.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="tactile-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-medium shadow-lg"
-                  style={{
-                    backgroundColor: "var(--accent)",
-                    color: "#06100c",
-                  }}
-                >
-                  <Download className="h-4 w-4" />
-                  <span>{hero.resumeLabel}</span>
-                </a>
-              </Magnet>
+            <Terminal className="h-3.5 w-3.5" style={{ color: "var(--accent)" }} />
+            {theme.animations.decryptedText ? (
+              <DecryptedText
+                text={hero.eyebrowCommand}
+                animateOn="view"
+                speed={32}
+                maxIterations={8}
+                sequential
+                revealDirection="start"
+                scrambleColor={theme.accent}
+              />
             ) : (
+              <span>{hero.eyebrowCommand}</span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Main 12-col Grid */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...APPLE_SPRING, delay: 0.04 }}
+            className={hero.showPortrait ? "lg:col-span-8" : "lg:col-span-10"}
+          >
+            <h1 className="display-title text-4xl font-semibold sm:text-5xl lg:text-[3.75rem]">
+              {theme.animations.blurText ? (
+                <BlurText
+                  text={hero.headlinePrefix.trim()}
+                  animateBy="words"
+                  effect="focus"
+                  trigger="load"
+                  delay={45}
+                  stepDuration={0.32}
+                  blur={6}
+                  distance={14}
+                  className="inline-flex"
+                />
+              ) : (
+                <span>{hero.headlinePrefix.trim()}</span>
+              )}{" "}
+              {theme.animations.shinyText ? (
+                <ShinyText
+                  text={hero.headlineAccent.trim()}
+                  color={theme.accent}
+                  shineColor={theme.mode === "light" ? "#ffffff" : "#ffd2bd"}
+                  speed={3.2}
+                  delay={1.5}
+                  className="display-title"
+                />
+              ) : (
+                <span style={{ color: "var(--accent)" }}>
+                  {hero.headlineAccent.trim()}
+                </span>
+              )}{" "}
+              {theme.animations.blurText ? (
+                <BlurText
+                  text={hero.headlineSuffix.trim()}
+                  animateBy="words"
+                  effect="focus"
+                  trigger="load"
+                  delay={55}
+                  stepDuration={0.34}
+                  blur={6}
+                  distance={14}
+                  className="inline-flex"
+                />
+              ) : (
+                <span>{hero.headlineSuffix.trim()}</span>
+              )}
+            </h1>
+
+            <p
+              className="mt-6 max-w-[64ch] text-base leading-relaxed sm:text-lg"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {hero.summary}
+            </p>
+
+            {/* Primary CTAs: View Systems, LinkedIn, Resume */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {theme.animations.magnetButtons ? (
+                <Magnet padding={40} magnetStrength={4}>
+                  <a
+                    href={hero.primaryCtaHref}
+                    className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-medium text-white shadow-sm"
+                    style={{ backgroundColor: "var(--accent)" }}
+                  >
+                    <span>{hero.primaryCtaLabel}</span>
+                    <ArrowDownRight className="h-4 w-4" />
+                  </a>
+                </Magnet>
+              ) : (
+                <a
+                  href={hero.primaryCtaHref}
+                  className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-medium text-white shadow-sm"
+                  style={{ backgroundColor: "var(--accent)" }}
+                >
+                  <span>{hero.primaryCtaLabel}</span>
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
+              )}
+
+              <a
+                href={contact.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-3 text-sm font-medium"
+                style={{
+                  borderColor: "var(--border-strong)",
+                  backgroundColor: "var(--bg-surface)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+              </a>
+
               <a
                 href={hero.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="tactile-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-medium shadow-lg"
+                className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-3 text-sm font-medium"
                 style={{
-                  backgroundColor: "var(--accent)",
-                  color: "#06100c",
+                  borderColor: "var(--border-subtle)",
+                  backgroundColor: "transparent",
+                  color: "var(--text-secondary)",
                 }}
               >
-                <Download className="h-4 w-4" />
+                <FileText className="h-3.5 w-3.5" />
                 <span>{hero.resumeLabel}</span>
               </a>
-            )}
+            </div>
+          </motion.div>
 
-            <a
-              href={hero.secondaryCtaUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="tactile-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-5 py-3 text-sm font-medium"
-              style={{
-                borderColor: "var(--border-strong)",
-                backgroundColor: "var(--bg-elevated)",
-                color: "var(--text-primary)",
-              }}
+          {/* Right Identity Card with Parallax Depth */}
+          {hero.showPortrait && (
+            <motion.div
+              style={{ y: cardParallaxY }}
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ ...APPLE_SPRING, delay: 0.1 }}
+              className="lg:col-span-4"
             >
-              <Github className="h-4 w-4" />
-              <span>{hero.secondaryCtaLabel}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
-            </a>
-          </div>
-
-          {/* Quantified Pipeline Scale */}
-          <div
-            className="mt-12 grid grid-cols-1 gap-4 border-t pt-8 sm:grid-cols-3"
-            style={{ borderColor: "var(--border-subtle)" }}
-          >
-            {hero.stats.map((stat) => (
-              <div key={stat.id} className="space-y-1">
+              <div className="precision-card overflow-hidden p-3">
                 <div
-                  className="font-mono text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {stat.displayOverride ? (
-                    stat.displayOverride
-                  ) : theme.animations.countUpMetrics ? (
-                    <CountUp
-                      to={stat.value}
-                      separator=","
-                      prefix={stat.prefix || ""}
-                      suffix={stat.suffix || ""}
-                      duration={1.3}
-                      trigger="load"
-                    />
-                  ) : (
-                    `${stat.prefix || ""}${stat.value.toLocaleString("en-US")}${stat.suffix || ""}`
-                  )}
-                </div>
-                <div
-                  className="text-sm font-medium"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {stat.label}
-                </div>
-                <div
-                  className="text-xs"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {stat.detail}
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Right Graphite Framed Portrait */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 14 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{
-            type: "spring",
-            bounce: 0,
-            duration: springDuration + 0.08,
-            delay: 0.06,
-          }}
-          className="flex justify-center lg:col-span-5 lg:justify-end"
-        >
-          <div className="graphite-panel w-full max-w-[360px] p-3">
-            <div className="graphite-liner" />
-            <div
-              className="relative aspect-[4/4.3] w-full overflow-hidden"
-              style={{
-                borderRadius: "calc(var(--card-radius) - 6px)",
-                backgroundColor: "var(--bg-page)",
-              }}
-            >
-              <img
-                src={hero.portraitUrl}
-                alt={hero.name}
-                className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-              />
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 0%, rgba(7, 7, 8, 0.86) 100%)",
-                }}
-              />
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2.5 backdrop-blur-md">
-                <div>
-                  <p className="mono-label text-[10px] text-white/60">Focus</p>
-                  <p className="text-xs font-medium text-white">
-                    SQL · Python · Power BI
-                  </p>
-                </div>
-                <span
-                  className="rounded-lg px-2 py-1 font-mono text-[11px] font-medium"
+                  className="relative aspect-[4/4.2] w-full overflow-hidden"
                   style={{
-                    backgroundColor:
-                      "color-mix(in srgb, var(--accent) 22%, transparent)",
-                    color: "var(--accent)",
+                    borderRadius: "calc(var(--card-radius) - 4px)",
+                    backgroundColor: "var(--bg-page)",
                   }}
                 >
-                  BI Ready
-                </span>
+                  <img
+                    src={hero.portraitUrl}
+                    alt="Suhail Khan"
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.88) 100%)",
+                    }}
+                  />
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/65 px-3 py-2 backdrop-blur-md">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-white/60">
+                        {config.site.brandName}
+                      </p>
+                      <p className="text-xs font-medium text-white">
+                        {hero.roleLine}
+                      </p>
+                    </div>
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: "var(--accent)" }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </div>
+
+        {/* Precision Tabular Metrics Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...APPLE_SPRING, delay: 0.14 }}
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border sm:grid-cols-4"
+          style={{
+            borderColor: "var(--border-subtle)",
+            backgroundColor: "var(--border-subtle)",
+          }}
+        >
+          {hero.stats.map((stat) => (
+            <div
+              key={stat.id}
+              className="p-5"
+              style={{ backgroundColor: "var(--bg-surface)" }}
+            >
+              <div
+                className="font-mono text-xl font-semibold tracking-tight tabular-nums sm:text-2xl"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {stat.value}
+              </div>
+              <div
+                className="mt-1 text-xs font-medium"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {stat.label}
+              </div>
+              <div
+                className="mt-0.5 font-mono text-[11px]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {stat.detail}
               </div>
             </div>
-          </div>
+          ))}
         </motion.div>
       </div>
     </section>

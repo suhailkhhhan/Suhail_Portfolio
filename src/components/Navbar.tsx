@@ -32,36 +32,32 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-3.5 sm:px-6">
         <nav
           aria-label="Primary navigation"
-          className="apple-glass-bar mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 shadow-lg"
+          className="apple-glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5"
         >
           <a
             href="#home"
-            className="flex items-center gap-3 rounded-lg px-1.5 py-1 text-left transition-opacity hover:opacity-85"
+            className="flex items-center gap-3 rounded-lg px-1 py-0.5 transition-opacity hover:opacity-85"
           >
             <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{
-                backgroundColor: "var(--accent)",
-                boxShadow: "0 0 12px var(--accent)",
-              }}
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: "var(--accent)" }}
             />
-            <span className="flex flex-col">
+            <span className="flex items-baseline gap-2.5">
               <span
                 className="text-sm font-semibold tracking-tight"
                 style={{ color: "var(--text-primary)" }}
               >
                 {config.site.brandName}
               </span>
-              <span className="mono-label hidden text-[10px] sm:block">
+              <span className="mono-tag hidden text-[10px] sm:inline">
                 {config.site.brandTag}
               </span>
             </span>
           </a>
 
-          {/* Desktop links */}
           <div className="hidden items-center gap-1 md:flex">
             {config.site.navItems.map((item) => {
               const isActive = activeHref === item.href;
@@ -70,7 +66,7 @@ export function Navbar() {
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveHref(item.href)}
-                  className="relative rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors"
+                  className="relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
                   style={{
                     color: isActive
                       ? "var(--text-primary)"
@@ -80,13 +76,16 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-                      className="absolute inset-0 -z-10 rounded-xl border"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                        mass: 0.8,
+                      }}
+                      className="absolute inset-0 -z-10 rounded-lg border"
                       style={{
-                        backgroundColor:
-                          "color-mix(in srgb, var(--accent) 14%, var(--bg-elevated))",
-                        borderColor:
-                          "color-mix(in srgb, var(--accent) 32%, transparent)",
+                        backgroundColor: "var(--bg-elevated)",
+                        borderColor: "var(--border-strong)",
                       }}
                     />
                   )}
@@ -101,10 +100,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openAdmin}
-                className="tactile-btn inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium"
+                className="tactile-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-medium"
                 style={{
                   backgroundColor:
-                    "color-mix(in srgb, var(--accent) 16%, transparent)",
+                    "color-mix(in srgb, var(--accent) 12%, var(--bg-elevated))",
                   borderColor:
                     "color-mix(in srgb, var(--accent) 40%, transparent)",
                   color: "var(--accent)",
@@ -119,44 +118,54 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="tactile-btn inline-flex h-9 w-9 items-center justify-center rounded-xl border md:hidden"
+              aria-label={
+                mobileOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-lg border md:hidden"
               style={{
                 borderColor: "var(--border-subtle)",
                 color: "var(--text-primary)",
                 backgroundColor: "var(--bg-elevated)",
               }}
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile navigation sheet (fixes missing mobile nav bug) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 bg-black/55 backdrop-blur-sm md:hidden"
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm md:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -16, scale: 0.98 }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ type: "spring", bounce: 0, duration: 0.32 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{
+                type: "spring",
+                stiffness: 380,
+                damping: 32,
+                mass: 0.8,
+              }}
               onClick={(e) => e.stopPropagation()}
-              className="apple-glass-bar mx-4 mt-20 rounded-2xl p-3 shadow-2xl"
+              className="apple-glass mx-4 mt-20 rounded-2xl p-2 shadow-2xl"
             >
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-0.5">
                 <a
                   href="#home"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                  className="rounded-xl px-4 py-2.5 text-sm font-medium"
                   style={{ color: "var(--text-primary)" }}
                 >
                   Overview
@@ -166,7 +175,7 @@ export function Navbar() {
                     key={item.id}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                    className="rounded-xl px-4 py-2.5 text-sm font-medium"
                     style={{
                       color:
                         activeHref === item.href
@@ -174,7 +183,7 @@ export function Navbar() {
                           : "var(--text-secondary)",
                       backgroundColor:
                         activeHref === item.href
-                          ? "color-mix(in srgb, var(--accent) 10%, transparent)"
+                          ? "var(--bg-elevated)"
                           : "transparent",
                     }}
                   >

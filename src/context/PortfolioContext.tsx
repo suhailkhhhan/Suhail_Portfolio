@@ -7,11 +7,11 @@ import React, {
   useState,
 } from "react";
 import { DEFAULT_PORTFOLIO_CONFIG } from "@/data/defaultConfig";
-import { applyThemeToDocument } from "@/lib/theme";
 import type { GitHubAuthInfo } from "@/lib/githubCms";
+import { applyThemeToDocument } from "@/lib/theme";
 import type { PortfolioConfig } from "@/types/portfolio";
 
-const DRAFT_STORAGE_KEY = "suhail_portfolio_admin_draft_v2";
+const DRAFT_STORAGE_KEY = "suhail_portfolio_admin_draft_v3";
 const TOKEN_STORAGE_KEY = "suhail_portfolio_admin_gh_token";
 const LOCAL_ADMIN_PIN_KEY = "suhail_portfolio_admin_local_pin";
 
@@ -26,7 +26,11 @@ interface PortfolioContextValue {
   githubUser: GitHubAuthInfo | null;
   openAdmin: () => void;
   closeAdmin: () => void;
-  unlockWithGitHub: (token: string, info: GitHubAuthInfo, remember: boolean) => void;
+  unlockWithGitHub: (
+    token: string,
+    info: GitHubAuthInfo,
+    remember: boolean
+  ) => void;
   unlockLocalDraft: (pin: string) => void;
   lockAdmin: () => void;
   updateConfig: (updater: (prev: PortfolioConfig) => PortfolioConfig) => void;
@@ -39,6 +43,10 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 function mergeWithDefaults(partial: Partial<PortfolioConfig>): PortfolioConfig {
+  const versionMatch = partial.version === DEFAULT_PORTFOLIO_CONFIG.version;
+  if (!versionMatch) {
+    return DEFAULT_PORTFOLIO_CONFIG;
+  }
   return {
     ...DEFAULT_PORTFOLIO_CONFIG,
     ...partial,
@@ -60,18 +68,15 @@ function mergeWithDefaults(partial: Partial<PortfolioConfig>): PortfolioConfig {
         ...(partial.theme?.animations || {}),
       },
     },
-    projects: Array.isArray(partial.projects)
-      ? partial.projects
-      : DEFAULT_PORTFOLIO_CONFIG.projects,
-    skills: Array.isArray(partial.skills)
-      ? partial.skills
-      : DEFAULT_PORTFOLIO_CONFIG.skills,
-    workflow: Array.isArray(partial.workflow)
-      ? partial.workflow
-      : DEFAULT_PORTFOLIO_CONFIG.workflow,
     experience: Array.isArray(partial.experience)
       ? partial.experience
       : DEFAULT_PORTFOLIO_CONFIG.experience,
+    projects: Array.isArray(partial.projects)
+      ? partial.projects
+      : DEFAULT_PORTFOLIO_CONFIG.projects,
+    skillGroups: Array.isArray(partial.skillGroups)
+      ? partial.skillGroups
+      : DEFAULT_PORTFOLIO_CONFIG.skillGroups,
   };
 }
 
@@ -86,7 +91,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         return mergeWithDefaults(JSON.parse(savedDraft));
       }
     } catch {
-      // ignore corrupted draft
+      // ignore invalid storage
     }
     return DEFAULT_PORTFOLIO_CONFIG;
   });
@@ -139,13 +144,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Apply theme & title dynamically whenever config changes
   useEffect(() => {
     applyThemeToDocument(config.theme);
-    document.title = config.site.pageTitle || "Suhail Khan | Portfolio";
+    document.title = config.site.pageTitle || "Suhail Khan — AI Engineer";
   }, [config.theme, config.site.pageTitle]);
 
-  // Global keyboard shortcut Ctrl+Shift+A / Cmd+Shift+A + #admin hash listener
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
@@ -171,7 +174,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(next));
       setHasUnsavedDraft(true);
     } catch {
-      // ignore storage quota errors
+      // ignore quota errors
     }
   }, []);
 
@@ -249,7 +252,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const closeAdmin = useCallback(() => {
     setIsAdminOpen(false);
     if (window.location.hash === "#admin") {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
     }
   }, []);
 
@@ -296,7 +303,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>
+    <PortfolioContext.Provider value={value}>
+      {children}
+    </PortfolioContext.Provider>
   );
 }
 

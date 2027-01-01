@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #070708;
-  --bg-surface: #111114;
-  --bg-elevated: #18181c;
-  --text-primary: #f1f1f3;
-  --text-secondary: #9ca3af;
-  --accent: #10b981;
-  --accent-rgb: 16, 185, 129;
-  --accent-secondary: #22d3ee;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --card-radius: 20px;
-  --glass-blur: 20px;
-  --font-display: "Geist", system-ui, -apple-system, sans-serif;
-  --font-body: "Geist", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --bg-page: #0a0a0a;
+  --bg-surface: #111112;
+  --bg-elevated: #171719;
+  --text-primary: #fafafa;
+  --text-secondary: #8e8e93;
+  --accent: #ff4f00;
+  --accent-rgb: 255, 79, 0;
+  --accent-secondary: #ff7a3d;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --card-radius: 16px;
+  --glass-blur: 16px;
+  --font-display: "Inter", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
@@ -38,12 +38,12 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   overflow-x: hidden;
-  transition: background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
-  background: rgba(var(--accent-rgb), 0.28);
+  background: rgba(var(--accent-rgb), 0.25);
   color: var(--text-primary);
 }
 
@@ -52,79 +52,45 @@ body {
   outline-offset: 2px;
 }
 
-/* Graphite hairline surface inspired by uberdesigner budget-mixer */
-.graphite-panel {
+/* Precision hairline surface */
+.precision-card {
   position: relative;
-  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+  background-color: var(--bg-surface);
   border-radius: var(--card-radius);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-html[data-theme-mode="light"] .graphite-panel {
-  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04),
-    0 22px 44px -26px rgba(24, 24, 27, 0.14);
+html[data-theme-mode="light"] .precision-card {
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04),
+    0 14px 34px -22px rgba(9, 9, 11, 0.14);
 }
 
-/* 1px top-lit gradient border ring */
-.graphite-liner {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.2),
-    rgba(255, 255, 255, 0.04) 45%,
-    rgba(255, 255, 255, 0.02) 75%,
-    rgba(255, 255, 255, 0.08)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-html[data-theme-mode="light"] .graphite-liner {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(24, 24, 27, 0.08)
-  );
-}
-
-/* Apple translucent material chrome */
-.apple-glass-bar {
-  background: color-mix(in srgb, var(--bg-surface) 74%, transparent);
-  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+/* Apple translucent chrome */
+.apple-glass {
+  background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   border: 1px solid var(--border-subtle);
 }
 
-.mono-label {
+.mono-tag {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 
-.display-heading {
+.display-title {
   font-family: var(--font-display);
-  letter-spacing: -0.028em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
   font-optical-sizing: auto;
 }
 
-/* Tactile press feedback (apple-design: respond on pointer-down) */
 .tactile-btn {
-  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms ease,
     border-color 180ms ease,
     opacity 180ms ease;
@@ -134,16 +100,16 @@ html[data-theme-mode="light"] .graphite-liner {
   transform: scale(0.97);
 }
 
-/* Custom sleek scrollbar */
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
+  background: color-mix(in srgb, var(--text-secondary) 24%, transparent);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -160,7 +126,7 @@ html[data-theme-mode="light"] .graphite-liner {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .apple-glass-bar {
+  .apple-glass {
     background: var(--bg-surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
