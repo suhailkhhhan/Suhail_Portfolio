@@ -1,15 +1,12 @@
 export type BackgroundMode =
+  | "beams"
   | "hairline-grid"
   | "radial-horizon"
   | "gradient"
   | "image"
   | "solid";
 
-export type SectionKey =
-  | "experience"
-  | "projects"
-  | "skills"
-  | "contact";
+export type SectionKey = "experience" | "projects" | "skills" | "contact";
 
 export interface ThemeSettings {
   presetName: string;
@@ -36,12 +33,15 @@ export interface ThemeSettings {
   grainEnabled: boolean;
   gridCellSize: number;
   animations: {
+    heroBeams: boolean;
+    laserFlow: boolean;
+    scrollVelocity: boolean;
+    tiltedCards: boolean;
     blurText: boolean;
     decryptedText: boolean;
     shinyText: boolean;
     spotlightCards: boolean;
     magnetButtons: boolean;
-    macDock: boolean;
     springSpeed: "snappy" | "balanced" | "calm";
   };
 }

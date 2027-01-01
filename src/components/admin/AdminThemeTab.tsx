@@ -76,10 +76,9 @@ export function AdminThemeTab() {
 
   return (
     <div className="space-y-6">
-      {/* Presets */}
       <SectionGroup
-        title="Theme Presets"
-        description="Switch base polarity, hairline contrast, and surgical accent."
+        title="Cinema Theme Presets"
+        description="Switch studio polarity, shader contrast, and surgical accent."
       >
         <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2">
           {THEME_PRESETS.map((preset) => {
@@ -121,9 +120,8 @@ export function AdminThemeTab() {
         </div>
       </SectionGroup>
 
-      {/* Surface & Surgical Accent */}
       <SectionGroup title="Palette & Surgical Accent">
-        <SettingRow label="Surface Polarity" hint="Switch between Obsidian Dark and Paper Light">
+        <SettingRow label="Surface Polarity">
           <SegmentedControl
             layoutKey="theme-mode"
             value={theme.mode}
@@ -135,11 +133,8 @@ export function AdminThemeTab() {
           />
         </SettingRow>
 
-        <SettingRow
-          label="Surgical Accent"
-          hint="Single high-contrast engineering accent across the interface"
-        >
-          <div className="flex items-center gap-2">
+        <SettingRow label="Surgical Accent" hint="Drives Beams, LaserFlow, CTAs, and active indicators">
+          <div className="flex flex-wrap items-center gap-2">
             {SURGICAL_ACCENTS.map((sw) => {
               const selected =
                 theme.accent.toLowerCase() === sw.value.toLowerCase();
@@ -179,7 +174,7 @@ export function AdminThemeTab() {
           </div>
         </SettingRow>
 
-        <SettingRow label="Canvas & Card Colors" hint="Fine-tune page, card, and primary text hex values">
+        <SettingRow label="Surface Hex Colors">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -210,13 +205,13 @@ export function AdminThemeTab() {
         </SettingRow>
       </SectionGroup>
 
-      {/* Background Engine */}
-      <SectionGroup title="Background & Surface Texture">
-        <SettingRow label="Background Layer">
+      <SectionGroup title="Background & Shaders">
+        <SettingRow label="Background Engine">
           <SegmentedControl<BackgroundMode>
             layoutKey="bg-mode"
             value={theme.backgroundMode}
             options={[
+              { value: "beams", label: "Beams" },
               { value: "hairline-grid", label: "Grid" },
               { value: "radial-horizon", label: "Horizon" },
               { value: "gradient", label: "Gradient" },
@@ -307,16 +302,15 @@ export function AdminThemeTab() {
           </div>
         )}
 
-        <SettingRow label="Subtle Film Grain" hint="35mm monochrome texture overlay">
+        <SettingRow label="Cinema Film Grain">
           <ToggleSwitch
-            label="Subtle Film Grain"
+            label="Cinema Film Grain"
             checked={theme.grainEnabled}
             onChange={(v) => setTheme("grainEnabled", v)}
           />
         </SettingRow>
       </SectionGroup>
 
-      {/* Typography & Radius */}
       <SectionGroup title="Typography & Geometry">
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
           {(
@@ -364,7 +358,7 @@ export function AdminThemeTab() {
         />
 
         <SliderRow
-          label="Glass Blur Radius"
+          label="Glass Blur Intensity"
           value={theme.glassBlur}
           min={0}
           max={28}
@@ -374,48 +368,61 @@ export function AdminThemeTab() {
         />
       </SectionGroup>
 
-      {/* Motion & React Bits */}
-      <SectionGroup title="Motion & React Bits">
-        <SettingRow label="Hero BlurText Reveal" hint="Soft-focus staggered word entrance">
+      <SectionGroup title="Higgsfield Motion & React Bits">
+        <SettingRow label="WebGL Beams Shader" hint="Interactive rippling light ribbons in backdrop">
+          <ToggleSwitch
+            label="WebGL Beams"
+            checked={theme.animations.heroBeams}
+            onChange={(v) => setAnim("heroBeams", v)}
+          />
+        </SettingRow>
+        <SettingRow label="LaserFlow Stage Pour" hint="Laser shader pouring onto Hero 3D stage">
+          <ToggleSwitch
+            label="LaserFlow"
+            checked={theme.animations.laserFlow}
+            onChange={(v) => setAnim("laserFlow", v)}
+          />
+        </SettingRow>
+        <SettingRow label="ScrollVelocity Kinetic Bands" hint="Velocity-reactive marquee bands">
+          <ToggleSwitch
+            label="ScrollVelocity"
+            checked={theme.animations.scrollVelocity}
+            onChange={(v) => setAnim("scrollVelocity", v)}
+          />
+        </SettingRow>
+        <SettingRow label="3D TiltedCards" hint="Interactive 3D tilt + glare on cards">
+          <ToggleSwitch
+            label="3D TiltedCards"
+            checked={theme.animations.tiltedCards}
+            onChange={(v) => setAnim("tiltedCards", v)}
+          />
+        </SettingRow>
+        <SettingRow label="BlurText + ShinyText Hero" hint="Kinetic display typography">
           <ToggleSwitch
             label="BlurText"
             checked={theme.animations.blurText}
             onChange={(v) => setAnim("blurText", v)}
           />
         </SettingRow>
-        <SettingRow label="DecryptedText Identifier" hint="Monospace system-tag scramble reveal">
+        <SettingRow label="DecryptedText Eyebrow" hint="Monospace scramble reveal">
           <ToggleSwitch
             label="DecryptedText"
             checked={theme.animations.decryptedText}
             onChange={(v) => setAnim("decryptedText", v)}
           />
         </SettingRow>
-        <SettingRow label="ShinyText Focal Sweep" hint="Subtle light sweep across hero accent">
-          <ToggleSwitch
-            label="ShinyText"
-            checked={theme.animations.shinyText}
-            onChange={(v) => setAnim("shinyText", v)}
-          />
-        </SettingRow>
-        <SettingRow label="SpotlightCard Rim Glow" hint="Pointer-tracking card edge highlight">
+        <SettingRow label="SpotlightCard Rim Glow" hint="Pointer-tracking glow on capability cards">
           <ToggleSwitch
             label="SpotlightCard"
             checked={theme.animations.spotlightCards}
             onChange={(v) => setAnim("spotlightCards", v)}
           />
         </SettingRow>
-        <SettingRow label="Magnetic Primary CTA" hint="Spring pull on primary action button">
+        <SettingRow label="Magnetic Primary CTA" hint="Spring pull on primary button">
           <ToggleSwitch
             label="Magnet"
             checked={theme.animations.magnetButtons}
             onChange={(v) => setAnim("magnetButtons", v)}
-          />
-        </SettingRow>
-        <SettingRow label="macOS Floating Dock" hint="Bottom quick-jump dock on desktop">
-          <ToggleSwitch
-            label="macOS Dock"
-            checked={theme.animations.macDock}
-            onChange={(v) => setAnim("macDock", v)}
           />
         </SettingRow>
       </SectionGroup>

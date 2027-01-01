@@ -237,8 +237,11 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-white"
-                style={{ backgroundColor: "var(--accent)" }}
+                className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                style={{
+                  backgroundColor: "var(--accent)",
+                  color: "var(--accent-ink)",
+                }}
               >
                 <Send className="h-4 w-4" />
                 <span>{contact.submitButtonLabel}</span>

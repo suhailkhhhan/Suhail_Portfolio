@@ -110,8 +110,11 @@ export function AdminProjectsTab() {
             <button
               type="button"
               onClick={() => addProject("ai-systems")}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-white"
-              style={{ backgroundColor: "var(--accent)" }}
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+              style={{
+                backgroundColor: "var(--accent)",
+                color: "var(--accent-ink)",
+              }}
             >
               <Plus className="h-3 w-3" /> AI / System
             </button>

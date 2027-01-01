@@ -153,8 +153,11 @@ export function AdminStudio() {
         <button
           type="button"
           onClick={() => setPeeking(false)}
-          className="tactile-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-white"
-          style={{ backgroundColor: "var(--accent)" }}
+          className="tactile-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold"
+          style={{
+            backgroundColor: "var(--accent)",
+            color: "var(--accent-ink)",
+          }}
         >
           <SlidersHorizontal className="h-3 w-3" />
           <span>Resume Studio</span>
@@ -342,8 +345,11 @@ export function AdminStudio() {
                   <button
                     type="submit"
                     disabled={verifying}
-                    className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold text-white"
-                    style={{ backgroundColor: "var(--accent)" }}
+                    className="tactile-btn inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+                    style={{
+                      backgroundColor: "var(--accent)",
+                      color: "var(--accent-ink)",
+                    }}
                   >
                     {verifying && (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -483,8 +489,11 @@ export function AdminStudio() {
                         type="button"
                         disabled={publishing}
                         onClick={handlePublishLive}
-                        className="tactile-btn inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
-                        style={{ backgroundColor: "var(--accent)" }}
+                        className="tactile-btn inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
+                        style={{
+                          backgroundColor: "var(--accent)",
+                          color: "var(--accent-ink)",
+                        }}
                       >
                         {publishing ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -1,3 +1,4 @@
+import Beams from "@/components/react-bits/Beams";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export function DynamicBackground() {
@@ -6,8 +7,8 @@ export function DynamicBackground() {
   const cell = theme.gridCellSize || 48;
   const lineColor =
     theme.mode === "light"
-      ? "rgba(9, 9, 11, 0.045)"
-      : "rgba(255, 255, 255, 0.038)";
+      ? "rgba(9, 9, 11, 0.05)"
+      : "rgba(255, 255, 255, 0.04)";
 
   return (
     <div
@@ -19,8 +20,36 @@ export function DynamicBackground() {
         style={{ backgroundColor: theme.bgPage }}
       />
 
-      {/* Precision CSS Architectural Hairline Grid (0ms GPU overhead) */}
-      {theme.backgroundMode === "hairline-grid" && (
+      {/* Higgsfield Cinema WebGL2 Beams Backdrop */}
+      {theme.backgroundMode === "beams" && theme.animations.heroBeams && (
+        <div className="absolute inset-0 opacity-85">
+          <Beams
+            color={theme.accent}
+            beamWidth={62}
+            rotation={-24}
+            speed={1.1}
+            waveLength={220}
+            depth={1.2}
+            glow={0.85}
+            brightness={theme.mode === "light" ? 0.5 : 1.05}
+            mouseInteraction
+            mouseStrength={1}
+            fade={0.28}
+            opacity={theme.mode === "light" ? 0.3 : 0.78}
+            lightMode={theme.mode === "light"}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${theme.bgPage} 45%, transparent) 55%, ${theme.bgPage} 100%)`,
+            }}
+          />
+        </div>
+      )}
+
+      {/* Fallback or explicit CSS Architectural Hairline Grid */}
+      {(theme.backgroundMode === "hairline-grid" ||
+        (theme.backgroundMode === "beams" && !theme.animations.heroBeams)) && (
         <div
           className="absolute inset-0"
           style={{
@@ -34,17 +63,15 @@ export function DynamicBackground() {
         />
       )}
 
-      {/* Radial Horizon */}
       {theme.backgroundMode === "radial-horizon" && (
         <div
           className="absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse 72% 46% at 50% 0%, color-mix(in srgb, ${theme.accent} 10%, transparent) 0%, transparent 72%)`,
+            background: `radial-gradient(ellipse 75% 50% at 50% 0%, color-mix(in srgb, ${theme.accent} 16%, transparent) 0%, transparent 72%)`,
           }}
         />
       )}
 
-      {/* Custom Gradient */}
       {theme.backgroundMode === "gradient" && (
         <div
           className="absolute inset-0"
@@ -52,7 +79,6 @@ export function DynamicBackground() {
         />
       )}
 
-      {/* Custom Image */}
       {theme.backgroundMode === "image" && theme.backgroundImageUrl && (
         <>
           <img
@@ -68,19 +94,18 @@ export function DynamicBackground() {
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(180deg, color-mix(in srgb, ${theme.bgPage} 50%, transparent) 0%, ${theme.bgPage} 100%)`,
+              background: `linear-gradient(180deg, color-mix(in srgb, ${theme.bgPage} 45%, transparent) 0%, ${theme.bgPage} 100%)`,
             }}
           />
         </>
       )}
 
-      {/* Film grain overlay when enabled */}
       {theme.grainEnabled && (
         <svg
           className="absolute inset-0 h-full w-full mix-blend-overlay"
-          style={{ opacity: theme.mode === "light" ? 0.025 : 0.045 }}
+          style={{ opacity: theme.mode === "light" ? 0.025 : 0.04 }}
         >
-          <filter id="precision-grain">
+          <filter id="cinema-grain">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.82"
@@ -89,7 +114,7 @@ export function DynamicBackground() {
             />
             <feColorMatrix type="saturate" values="0" />
           </filter>
-          <rect width="100%" height="100%" filter="url(#precision-grain)" />
+          <rect width="100%" height="100%" filter="url(#cinema-grain)" />
         </svg>
       )}
     </div>

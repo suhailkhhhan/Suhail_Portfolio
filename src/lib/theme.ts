@@ -8,106 +8,106 @@ export interface ThemePreset {
 }
 
 export const SURGICAL_ACCENTS = [
+  { name: "Higgsfield Volt", value: "#D2FF28" },
   { name: "International Orange", value: "#FF4F00" },
-  { name: "Electric Cobalt", value: "#2563EB" },
-  { name: "Signal Emerald", value: "#10B981" },
-  { name: "Crimson Red", value: "#E11D48" },
-  { name: "Amber Gold", value: "#F59E0B" },
+  { name: "Electric Violet", value: "#8B5CF6" },
+  { name: "Electric Cobalt", value: "#3B82F6" },
+  { name: "Signal Cyan", value: "#06B6D4" },
 ];
 
 export const THEME_PRESETS: ThemePreset[] = [
   {
-    id: "obsidian-orange",
-    name: "Obsidian Precision",
-    description: "Linear #0A0A0A monochrome with International Orange accent",
+    id: "higgsfield-cinema",
+    name: "Higgsfield Cinema",
+    description: "Deep #050506 cinema black with Acid Volt #D2FF28 shader beams",
     values: {
-      presetName: "Obsidian Precision",
+      presetName: "Higgsfield Cinema",
       mode: "dark",
-      bgPage: "#0A0A0A",
-      bgSurface: "#111112",
-      bgElevated: "#171719",
+      bgPage: "#050506",
+      bgSurface: "#0B0B0E",
+      bgElevated: "#121217",
+      textPrimary: "#F7F7F8",
+      textSecondary: "#90909A",
+      accent: "#D2FF28",
+      accentSecondary: "#6EE7B7",
+      borderOpacity: 0.1,
+      cardRadius: 16,
+      glassBlur: 18,
+      backgroundMode: "beams",
+      grainEnabled: true,
+    },
+  },
+  {
+    id: "cinema-violet",
+    name: "Cinema Violet",
+    description: "Obsidian AI studio with electric violet shader beams",
+    values: {
+      presetName: "Cinema Violet",
+      mode: "dark",
+      bgPage: "#050509",
+      bgSurface: "#0B0B12",
+      bgElevated: "#13131E",
+      textPrimary: "#F8F8FA",
+      textSecondary: "#9494A6",
+      accent: "#8B5CF6",
+      accentSecondary: "#38BDF8",
+      borderOpacity: 0.1,
+      cardRadius: 16,
+      glassBlur: 18,
+      backgroundMode: "beams",
+      grainEnabled: true,
+    },
+  },
+  {
+    id: "solar-orange",
+    name: "Solar Obsidian",
+    description: "High-contrast #070708 dark canvas with International Orange #FF4F00",
+    values: {
+      presetName: "Solar Obsidian",
+      mode: "dark",
+      bgPage: "#070708",
+      bgSurface: "#0E0E11",
+      bgElevated: "#16161B",
       textPrimary: "#FAFAFA",
-      textSecondary: "#8E8E93",
+      textSecondary: "#94949E",
       accent: "#FF4F00",
-      accentSecondary: "#FF7A3D",
-      borderOpacity: 0.09,
+      accentSecondary: "#FB923C",
+      borderOpacity: 0.1,
       cardRadius: 16,
       glassBlur: 16,
-      backgroundMode: "hairline-grid",
+      backgroundMode: "beams",
       grainEnabled: false,
     },
   },
   {
-    id: "obsidian-cobalt",
-    name: "Obsidian Cobalt",
-    description: "Monochrome dark engineering canvas with Electric Cobalt accent",
+    id: "studio-light",
+    name: "Studio Daylight",
+    description: "Clean #FAFAFA studio light with crisp hairlines",
     values: {
-      presetName: "Obsidian Cobalt",
-      mode: "dark",
-      bgPage: "#0A0A0A",
-      bgSurface: "#101114",
-      bgElevated: "#16181D",
-      textPrimary: "#F8FAFC",
-      textSecondary: "#94A3B8",
-      accent: "#2563EB",
-      accentSecondary: "#60A5FA",
-      borderOpacity: 0.09,
-      cardRadius: 16,
-      glassBlur: 16,
-      backgroundMode: "hairline-grid",
-      grainEnabled: false,
-    },
-  },
-  {
-    id: "apple-paper",
-    name: "Apple Paper",
-    description: "High-contrast #FAFAFA daylight canvas with crisp hairlines",
-    values: {
-      presetName: "Apple Paper",
+      presetName: "Studio Daylight",
       mode: "light",
       bgPage: "#FAFAFA",
       bgSurface: "#FFFFFF",
-      bgElevated: "#F4F4F5",
+      bgElevated: "#F2F2F5",
       textPrimary: "#09090B",
       textSecondary: "#52525B",
-      accent: "#FF4F00",
-      accentSecondary: "#2563EB",
+      accent: "#2563EB",
+      accentSecondary: "#FF4F00",
       borderOpacity: 0.09,
       cardRadius: 16,
-      glassBlur: 18,
+      glassBlur: 16,
       backgroundMode: "hairline-grid",
       grainEnabled: false,
-    },
-  },
-  {
-    id: "graphite-emerald",
-    name: "Graphite Emerald",
-    description: "Matte charcoal studio surfaces with emerald telemetry accent",
-    values: {
-      presetName: "Graphite Emerald",
-      mode: "dark",
-      bgPage: "#070708",
-      bgSurface: "#111113",
-      bgElevated: "#18181B",
-      textPrimary: "#F4F4F5",
-      textSecondary: "#A1A1AA",
-      accent: "#10B981",
-      accentSecondary: "#34D399",
-      borderOpacity: 0.09,
-      cardRadius: 16,
-      glassBlur: 18,
-      backgroundMode: "radial-horizon",
-      grainEnabled: true,
     },
   },
 ];
 
 export const FONT_OPTIONS = [
+  { label: "Space Grotesk", value: "Space Grotesk" },
   { label: "Inter", value: "Inter" },
   { label: "Geist", value: "Geist" },
   { label: "Plus Jakarta Sans", value: "Plus Jakarta Sans" },
-  { label: "Space Grotesk", value: "Space Grotesk" },
-  { label: "Instrument Serif", value: "Instrument Serif" },
+  { label: "Syne", value: "Syne" },
 ];
 
 export const MONO_FONT_OPTIONS = [
@@ -116,7 +116,11 @@ export const MONO_FONT_OPTIONS = [
   { label: "IBM Plex Mono", value: "IBM Plex Mono" },
 ];
 
-const loadedFonts = new Set<string>(["Inter", "Geist", "JetBrains Mono"]);
+const loadedFonts = new Set<string>([
+  "Space Grotesk",
+  "Inter",
+  "JetBrains Mono",
+]);
 
 export function ensureGoogleFont(family: string) {
   if (!family || loadedFonts.has(family) || typeof document === "undefined") return;
@@ -138,8 +142,16 @@ export function hexToRgbString(hex: string): string {
           .join("")
       : clean;
   const num = parseInt(full.slice(0, 6), 16);
-  if (Number.isNaN(num)) return "255, 79, 0";
+  if (Number.isNaN(num)) return "210, 255, 40";
   return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+}
+
+export function getContrastInk(hex: string): string {
+  const [r, g, b] = hexToRgbString(hex)
+    .split(",")
+    .map((n) => Number(n.trim()) / 255);
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.56 ? "#050506" : "#FFFFFF";
 }
 
 export function applyThemeToDocument(theme: ThemeSettings) {
@@ -157,6 +169,7 @@ export function applyThemeToDocument(theme: ThemeSettings) {
   root.style.setProperty("--text-primary", theme.textPrimary);
   root.style.setProperty("--text-secondary", theme.textSecondary);
   root.style.setProperty("--accent", theme.accent);
+  root.style.setProperty("--accent-ink", getContrastInk(theme.accent));
   root.style.setProperty("--accent-rgb", hexToRgbString(theme.accent));
   root.style.setProperty("--accent-secondary", theme.accentSecondary);
   root.style.setProperty(
@@ -175,11 +188,11 @@ export function applyThemeToDocument(theme: ThemeSettings) {
   root.style.setProperty("--glass-blur", `${theme.glassBlur}px`);
   root.style.setProperty(
     "--font-display",
-    `"${theme.fontDisplay}", "Inter", "Geist", -apple-system, BlinkMacSystemFont, sans-serif`
+    `"${theme.fontDisplay}", "Space Grotesk", "Inter", sans-serif`
   );
   root.style.setProperty(
     "--font-body",
-    `"${theme.fontBody}", "Inter", "Geist", -apple-system, BlinkMacSystemFont, sans-serif`
+    `"${theme.fontBody}", "Inter", -apple-system, BlinkMacSystemFont, sans-serif`
   );
   root.style.setProperty(
     "--font-mono",

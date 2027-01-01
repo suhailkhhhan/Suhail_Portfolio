@@ -3,9 +3,9 @@ import { MotionConfig } from "motion/react";
 import { ContactSection } from "@/components/ContactSection";
 import { DynamicBackground } from "@/components/DynamicBackground";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { FloatingDock } from "@/components/FloatingDock";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { KineticMarquee } from "@/components/KineticMarquee";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
@@ -26,7 +26,17 @@ function PortfolioShell() {
       case "experience":
         return <ExperienceSection key="experience" />;
       case "projects":
-        return <ProjectsSection key="projects" />;
+        return (
+          <div key="projects-group">
+            <KineticMarquee
+              texts={[
+                "AUTONOMOUS SCRAPERS · YOLOV3 VISION · CLAUDE AUTOMATION",
+                "MOBILE REMOTE TRIGGERS · SPRING BOOT · POWER BI",
+              ]}
+            />
+            <ProjectsSection />
+          </div>
+        );
       case "skills":
         return <SkillsSection key="skills" />;
       case "contact":
@@ -45,7 +55,6 @@ function PortfolioShell() {
         {config.site.sectionOrder.map(renderSection)}
       </main>
       <Footer />
-      <FloatingDock />
       {isAdminOpen && (
         <Suspense fallback={null}>
           <AdminStudio />

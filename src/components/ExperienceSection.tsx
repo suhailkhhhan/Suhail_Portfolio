@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowRight,
   Award,
@@ -10,27 +10,29 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
-import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import TiltedCard from "@/components/react-bits/TiltedCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 const PILLAR_ICONS = [Globe, Smartphone, Bot, LineChart];
-
-const APPLE_SPRING = {
-  type: "spring" as const,
-  stiffness: 380,
-  damping: 32,
-  mass: 0.8,
-};
+const KINETIC_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ExperienceSection() {
   const { config } = usePortfolio();
   const meta = config.sections.experience;
   const { experience, theme } = config;
+  const stageRef = useRef<HTMLDivElement>(null);
   const [certPreview, setCertPreview] = useState<{
     src: string;
     title: string;
   } | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "center center"],
+  });
+  const stageScale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.5], [0.65, 1]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -46,8 +48,8 @@ export function ExperienceSection() {
   const supporting = experience.filter((e) => e.id !== featured?.id);
 
   return (
-    <section id="experience" className="px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <section id="experience" className="px-4 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow={meta.eyebrow}
           heading={meta.heading}
@@ -55,21 +57,25 @@ export function ExperienceSection() {
           subtitle={meta.subtitle}
         />
 
-        {/* Featured Getroombookings Interactive Bento Showcase */}
+        {/* Featured Getroombookings Scroll-Scrubbed Autonomous Stage */}
         {featured && (
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={APPLE_SPRING}
-            className="precision-card mb-8 p-6 sm:p-8"
+            ref={stageRef}
+            style={{ scale: stageScale, opacity: stageOpacity }}
+            className="cinema-surface mb-8 p-6 sm:p-8"
           >
-            <div className="flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-start" style={{ borderColor: "var(--border-subtle)" }}>
+            <div
+              className="flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-start"
+              style={{ borderColor: "var(--border-subtle)" }}
+            >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
-                    className="rounded-md px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white"
-                    style={{ backgroundColor: "var(--accent)" }}
+                    className="rounded px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                    style={{
+                      backgroundColor: "var(--accent)",
+                      color: "var(--accent-ink)",
+                    }}
                   >
                     {featured.badge}
                   </span>
@@ -78,7 +84,7 @@ export function ExperienceSection() {
                   </span>
                 </div>
                 <h3
-                  className="display-title text-2xl font-semibold sm:text-3xl"
+                  className="display-title text-2xl font-bold sm:text-3xl"
                   style={{ color: "var(--text-primary)" }}
                 >
                   {featured.organization}{" "}
@@ -98,117 +104,125 @@ export function ExperienceSection() {
               </div>
             </div>
 
-            {/* Interactive Scraper -> Phone Control -> Dashboard Pipeline Strip */}
+            {/* Animated Live Data-Packet Flow Strip */}
             {featured.architectureFlow.length > 0 && (
               <div
-                className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border p-3.5"
+                className="relative mt-6 overflow-hidden rounded-xl border p-4"
                 style={{
                   borderColor: "var(--border-subtle)",
                   backgroundColor: "var(--bg-page)",
                 }}
               >
-                <span
-                  className="mr-2 font-mono text-[10px] uppercase tracking-wider"
-                  style={{ color: "var(--accent)" }}
-                >
-                  Pipeline Flow:
-                </span>
-                {featured.architectureFlow.map((node, i) => (
-                  <div key={node} className="flex items-center gap-2">
-                    <span
-                      className="rounded-lg border px-2.5 py-1 font-mono text-[11px]"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        backgroundColor: "var(--bg-elevated)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {node}
-                    </span>
-                    {i < featured.architectureFlow.length - 1 && (
-                      <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0"
-                        style={{ color: "var(--accent)" }}
-                      />
-                    )}
-                  </div>
-                ))}
+                <motion.div
+                  animate={{ x: ["-25%", "125%"] }}
+                  transition={{
+                    duration: 3.2,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-40 opacity-20 blur-xl"
+                  style={{ backgroundColor: "var(--accent)" }}
+                />
+
+                <div className="relative flex flex-wrap items-center gap-2.5">
+                  <span
+                    className="mr-2 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    LIVE STREAM //
+                  </span>
+                  {featured.architectureFlow.map((node, i) => (
+                    <div key={node} className="flex items-center gap-2.5">
+                      <span
+                        className="rounded-lg border px-3 py-1.5 font-mono text-[11px]"
+                        style={{
+                          borderColor: "var(--border-subtle)",
+                          backgroundColor: "var(--bg-elevated)",
+                          color: "var(--text-primary)",
+                        }}
+                      >
+                        {node}
+                      </span>
+                      {i < featured.architectureFlow.length - 1 && (
+                        <ArrowRight
+                          className="h-3.5 w-3.5 shrink-0"
+                          style={{ color: "var(--accent)" }}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
 
-            {/* 4 Pillars Bento Grid */}
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {/* 4 Interactive 3D TiltedCard Bento Pillars */}
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
               {featured.pillars.map((pillar, idx) => {
                 const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-                const body = (
-                  <div className="flex h-full flex-col justify-between gap-4">
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div
-                          className="flex h-9 w-9 items-center justify-center rounded-xl border"
-                          style={{
-                            borderColor: "var(--border-subtle)",
-                            backgroundColor: "var(--bg-page)",
-                            color: "var(--accent)",
-                          }}
-                        >
-                          <Icon className="h-4 w-4" />
+                return (
+                  <TiltedCard
+                    key={pillar.id}
+                    containerHeight="auto"
+                    containerWidth="100%"
+                    imageHeight="auto"
+                    imageWidth="100%"
+                    rotateAmplitude={theme.animations.tiltedCards ? 8 : 0}
+                    scaleOnHover={theme.animations.tiltedCards ? 1.02 : 1}
+                    glare={0.25}
+                    glareColor={theme.accent}
+                    showTooltip={false}
+                    radius={Math.max(10, theme.cardRadius - 2)}
+                  >
+                    <div
+                      className="flex h-full flex-col justify-between rounded-[inherit] border p-5"
+                      style={{
+                        borderColor: "var(--border-subtle)",
+                        backgroundColor: "var(--bg-elevated)",
+                      }}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <div
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border"
+                            style={{
+                              borderColor: "var(--border-subtle)",
+                              backgroundColor: "var(--bg-page)",
+                              color: "var(--accent)",
+                            }}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <span
+                            className="rounded border px-2 py-0.5 font-mono text-[10px]"
+                            style={{
+                              borderColor: "var(--border-subtle)",
+                              color: "var(--accent)",
+                            }}
+                          >
+                            {pillar.metricBadge}
+                          </span>
                         </div>
-                        <span
-                          className="rounded-md border px-2 py-0.5 font-mono text-[10px]"
-                          style={{
-                            borderColor: "var(--border-subtle)",
-                            color: "var(--text-secondary)",
-                          }}
+                        <p
+                          className="mono-tag mt-4 text-[10px]"
+                          style={{ color: "var(--accent)" }}
                         >
-                          {pillar.metricBadge}
-                        </span>
+                          {pillar.tag}
+                        </p>
+                        <h4
+                          className="mt-1 text-base font-semibold"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          {pillar.title}
+                        </h4>
+                        <p
+                          className="mt-2 text-xs leading-relaxed sm:text-sm"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          {pillar.description}
+                        </p>
                       </div>
-                      <p
-                        className="mono-tag mt-4 text-[10px]"
-                        style={{ color: "var(--accent)" }}
-                      >
-                        {pillar.tag}
-                      </p>
-                      <h4
-                        className="mt-1 text-base font-semibold"
-                        style={{ color: "var(--text-primary)" }}
-                      >
-                        {pillar.title}
-                      </h4>
-                      <p
-                        className="mt-2 text-xs leading-relaxed sm:text-sm"
-                        style={{ color: "var(--text-secondary)" }}
-                      >
-                        {pillar.description}
-                      </p>
                     </div>
-                  </div>
-                );
-
-                return theme.animations.spotlightCards ? (
-                  <SpotlightCard
-                    key={pillar.id}
-                    theme={theme.mode}
-                    spotlightColor={theme.accent}
-                    intensity={0.12}
-                    borderGlow={0.45}
-                    className="precision-card p-5"
-                    style={{
-                      borderRadius: "calc(var(--card-radius) - 2px)",
-                      backgroundColor: "var(--bg-elevated)",
-                    }}
-                  >
-                    {body}
-                  </SpotlightCard>
-                ) : (
-                  <div
-                    key={pillar.id}
-                    className="precision-card p-5"
-                    style={{ backgroundColor: "var(--bg-elevated)" }}
-                  >
-                    {body}
-                  </div>
+                  </TiltedCard>
                 );
               })}
             </div>
@@ -217,21 +231,25 @@ export function ExperienceSection() {
 
         {/* Supporting Internships & Certifications */}
         {supporting.length > 0 && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {supporting.map((item) => (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {supporting.map((item, idx) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={APPLE_SPRING}
-                className="precision-card flex flex-col justify-between p-6"
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.08,
+                  ease: KINETIC_EASE,
+                }}
+                className="cinema-surface flex flex-col justify-between p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <div
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
                         style={{
                           borderColor: "var(--border-subtle)",
                           backgroundColor: "var(--bg-page)",
@@ -262,8 +280,8 @@ export function ExperienceSection() {
                     className="mt-4 space-y-2 text-xs leading-relaxed sm:text-sm"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {item.highlights.map((bullet, idx) => (
-                      <li key={idx} className="flex gap-2">
+                    {item.highlights.map((bullet, idxBullet) => (
+                      <li key={idxBullet} className="flex gap-2">
                         <span
                           className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
                           style={{ backgroundColor: "var(--accent)" }}
@@ -285,7 +303,7 @@ export function ExperienceSection() {
                           `${item.organization} Certificate`,
                       })
                     }
-                    className="tactile-btn mt-5 inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-medium"
+                    className="tactile-btn mt-5 inline-flex items-center gap-2 self-start rounded-lg border px-3.5 py-2 text-xs font-medium"
                     style={{
                       borderColor: "var(--border-strong)",
                       backgroundColor: "var(--bg-page)",
@@ -319,12 +337,12 @@ export function ExperienceSection() {
               role="dialog"
               aria-modal="true"
               aria-label={certPreview.title}
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={APPLE_SPRING}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.25, ease: KINETIC_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="precision-card w-full max-w-3xl p-4 sm:p-6"
+              className="cinema-surface w-full max-w-3xl p-4 sm:p-6"
             >
               <div className="mb-4 flex items-center justify-between gap-4">
                 <h4
