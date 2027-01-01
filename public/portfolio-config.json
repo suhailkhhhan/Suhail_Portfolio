@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2027-01-01T09:41:09.389Z",
+  "updatedAt": "2027-01-01T09:43:24.164Z",
   "site": {
     "pageTitle": "Suhail Khan — AI Engineer & Systems Builder",
     "brandName": "SUHAIL.AI",
@@ -504,7 +504,7 @@
     "animations": {
       "heroBeams": false,
       "laserFlow": false,
-      "scrollVelocity": true,
+      "scrollVelocity": false,
       "tiltedCards": true,
       "blurText": true,
       "decryptedText": true,
