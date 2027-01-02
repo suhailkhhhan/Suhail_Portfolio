@@ -12,26 +12,30 @@ export function Footer() {
         backgroundColor: "var(--bg-page)",
       }}
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
           © {config.site.copyrightYear} {config.site.footerText}
         </p>
 
         <div className="flex items-center gap-4">
-          <span className="mono-tag hidden text-[10px] sm:inline">
-            Ctrl+Shift+A · Admin Studio
+          <span
+            className="hidden font-mono text-xs sm:inline"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            Ctrl+Shift+A · Studio
           </span>
           <button
             type="button"
             onClick={() => openAdmin()}
             aria-label="Open Admin Studio"
-            className="tactile-btn inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] opacity-70 transition-opacity hover:opacity-100"
+            className="tactile-btn inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors hover:border-[var(--accent)]"
             style={{
               borderColor: "var(--border-subtle)",
+              backgroundColor: "var(--bg-surface)",
               color: "var(--text-secondary)",
             }}
           >
-            <Lock className="h-3 w-3" />
+            <Lock className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Admin</span>
           </button>
         </div>

@@ -1,11 +1,9 @@
 import { Suspense, lazy } from "react";
-import { MotionConfig } from "motion/react";
 import { ContactSection } from "@/components/ContactSection";
 import { DynamicBackground } from "@/components/DynamicBackground";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
-import { KineticMarquee } from "@/components/KineticMarquee";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
@@ -26,17 +24,7 @@ function PortfolioShell() {
       case "experience":
         return <ExperienceSection key="experience" />;
       case "projects":
-        return (
-          <div key="projects-group">
-            <KineticMarquee
-              texts={[
-                "AUTONOMOUS SCRAPERS · YOLOV3 VISION · CLAUDE AUTOMATION",
-                "MOBILE REMOTE TRIGGERS · SPRING BOOT · POWER BI",
-              ]}
-            />
-            <ProjectsSection />
-          </div>
-        );
+        return <ProjectsSection key="projects" />;
       case "skills":
         return <SkillsSection key="skills" />;
       case "contact":
@@ -66,11 +54,9 @@ function PortfolioShell() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <PortfolioProvider>
-        <PortfolioShell />
-      </PortfolioProvider>
-    </MotionConfig>
+    <PortfolioProvider>
+      <PortfolioShell />
+    </PortfolioProvider>
   );
 }
 

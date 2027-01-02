@@ -6,8 +6,8 @@ export function DynamicBackground() {
   const cell = theme.gridCellSize || 48;
   const lineColor =
     theme.mode === "light"
-      ? "rgba(9, 9, 11, 0.05)"
-      : "rgba(255, 255, 255, 0.038)";
+      ? "rgba(15, 23, 42, 0.04)"
+      : "rgba(255, 255, 255, 0.035)";
 
   return (
     <div
@@ -15,13 +15,11 @@ export function DynamicBackground() {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-0 transition-colors duration-200"
+        className="absolute inset-0"
         style={{ backgroundColor: theme.bgPage }}
       />
 
-      {/* 60fps Pure GPU-Composited Kinetic Beams + Architectural Grid */}
-      {(theme.backgroundMode === "kinetic-beams" ||
-        theme.backgroundMode === "hairline-grid") && (
+      {theme.backgroundMode === "hairline-grid" && (
         <div
           className="absolute inset-0"
           style={{
@@ -35,29 +33,11 @@ export function DynamicBackground() {
         />
       )}
 
-      {theme.backgroundMode === "kinetic-beams" &&
-        theme.animations.kineticBeams && (
-          <>
-            <div
-              className="kinetic-beam-a absolute -top-40 left-1/4 h-[520px] w-[72vw] rounded-full opacity-25"
-              style={{
-                background: `radial-gradient(ellipse at center, color-mix(in srgb, ${theme.accent} 42%, transparent) 0%, transparent 68%)`,
-              }}
-            />
-            <div
-              className="kinetic-beam-b absolute -top-24 right-[-10%] h-[440px] w-[55vw] rounded-full opacity-20"
-              style={{
-                background: `radial-gradient(ellipse at center, color-mix(in srgb, ${theme.accentSecondary} 36%, transparent) 0%, transparent 70%)`,
-              }}
-            />
-          </>
-        )}
-
       {theme.backgroundMode === "radial-horizon" && (
         <div
           className="absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse 75% 48% at 50% 0%, color-mix(in srgb, ${theme.accent} 18%, transparent) 0%, transparent 72%)`,
+            background: `radial-gradient(ellipse 75% 48% at 50% 0%, color-mix(in srgb, ${theme.accent} 10%, transparent) 0%, transparent 72%)`,
           }}
         />
       )}

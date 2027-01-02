@@ -1,5 +1,4 @@
 export type BackgroundMode =
-  | "kinetic-beams"
   | "hairline-grid"
   | "radial-horizon"
   | "gradient"
@@ -31,14 +30,7 @@ export interface ThemeSettings {
   backgroundImageBlur: number;
   gridCellSize: number;
   animations: {
-    kineticBeams: boolean;
-    scrollVelocity: boolean;
-    glareCards: boolean;
     scrollReveals: boolean;
-    blurText: boolean;
-    decryptedText: boolean;
-    shinyText: boolean;
-    magnetButtons: boolean;
   };
 }
 
@@ -96,6 +88,22 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  score: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  imageUrl?: string;
+}
+
 export interface NavItem {
   id: string;
   label: string;
@@ -142,11 +150,14 @@ export interface PortfolioConfig {
   experience: ExperienceItem[];
   projects: CaseStudyProject[];
   skillGroups: SkillGroup[];
+  education?: EducationItem[];
+  certifications?: CertificationItem[];
   contact: {
     heading: string;
     subtitle: string;
     formEndpoint: string;
     email: string;
+    phone?: string;
     location: string;
     availabilityNote: string;
     githubUrl: string;

@@ -219,12 +219,11 @@ export function AdminThemeTab() {
         />
       </SectionGroup>
 
-      <SectionGroup title="Background Engine (GPU-Composited)">
+      <SectionGroup title="Background Engine">
         <SettingRow label="Background Mode">
           <SegmentedControl<BackgroundMode>
             value={theme.backgroundMode}
             options={[
-              { value: "kinetic-beams", label: "Kinetic" },
               { value: "hairline-grid", label: "Grid" },
               { value: "radial-horizon", label: "Horizon" },
               { value: "gradient", label: "Gradient" },
@@ -235,8 +234,7 @@ export function AdminThemeTab() {
           />
         </SettingRow>
 
-        {(theme.backgroundMode === "kinetic-beams" ||
-          theme.backgroundMode === "hairline-grid") && (
+        {theme.backgroundMode === "hairline-grid" && (
           <SliderRow
             label="Architectural Grid Size"
             value={theme.gridCellSize}
@@ -336,7 +334,7 @@ export function AdminThemeTab() {
               <select
                 value={theme[key]}
                 onChange={(e) => setTheme(key, e.target.value)}
-                className="w-full rounded-lg border px-2.5 py-2 text-xs focus:border-[var(--accent)] focus:outline-none"
+                className="w-full rounded-lg border px-2.5 py-2 text-xs focus:border-[var(--accent)]"
                 style={{
                   borderColor: "var(--border-subtle)",
                   backgroundColor: "var(--bg-surface)",
@@ -375,87 +373,17 @@ export function AdminThemeTab() {
       </SectionGroup>
 
       <SectionGroup
-        title="React Bits Motion Controls (60fps GPU)"
-        description="Toggle individual React Bits & GSAP effects globally."
+        title="Motion & Accessibility"
+        description="Lightweight CSS-first transitions; automatically disabled when prefers-reduced-motion is active."
       >
         <SettingRow
-          label="Kinetic Light Beams"
-          hint="GPU-composited ambient diagonal stage beams"
+          label="Section Scroll Reveals"
+          hint="Single-pass IntersectionObserver fade-up on section entry"
         >
           <ToggleSwitch
-            label="Kinetic Light Beams"
-            checked={theme.animations.kineticBeams}
-            onChange={(v) => setAnim("kineticBeams", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="GlareHover Cards"
-          hint="Lightweight diagonal specular sweep on card hover"
-        >
-          <ToggleSwitch
-            label="GlareHover Cards"
-            checked={theme.animations.glareCards}
-            onChange={(v) => setAnim("glareCards", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="GSAP Scroll Reveals"
-          hint="AnimatedContent viewport choreography across sections"
-        >
-          <ToggleSwitch
-            label="GSAP Scroll Reveals"
+            label="Section Scroll Reveals"
             checked={theme.animations.scrollReveals}
             onChange={(v) => setAnim("scrollReveals", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="ScrollVelocity Kinetic Bands"
-          hint="Scroll-speed reactive ticker banner"
-        >
-          <ToggleSwitch
-            label="ScrollVelocity Kinetic Bands"
-            checked={theme.animations.scrollVelocity}
-            onChange={(v) => setAnim("scrollVelocity", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="BlurText + ShinyText Hero"
-          hint="Kinetic display headline reveal & metallic glint"
-        >
-          <ToggleSwitch
-            label="BlurText + ShinyText Hero"
-            checked={theme.animations.blurText}
-            onChange={(v) => setAnim("blurText", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="ShinyText Surface Glint"
-          hint="High-contrast specular highlight on Hero accent phrase"
-        >
-          <ToggleSwitch
-            label="ShinyText Surface Glint"
-            checked={theme.animations.shinyText}
-            onChange={(v) => setAnim("shinyText", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="DecryptedText Eyebrow"
-          hint="Monospace character scramble on section/hero command line"
-        >
-          <ToggleSwitch
-            label="DecryptedText Eyebrow"
-            checked={theme.animations.decryptedText}
-            onChange={(v) => setAnim("decryptedText", v)}
-          />
-        </SettingRow>
-        <SettingRow
-          label="Magnet Primary CTA"
-          hint="Tactile magnetic pull on primary hero action button"
-        >
-          <ToggleSwitch
-            label="Magnet Primary CTA"
-            checked={theme.animations.magnetButtons}
-            onChange={(v) => setAnim("magnetButtons", v)}
           />
         </SettingRow>
       </SectionGroup>

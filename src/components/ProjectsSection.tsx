@@ -1,124 +1,68 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight,
   ArrowUpRight,
-  Cpu,
+  ChevronDown,
+  ChevronUp,
   Expand,
   Github,
+  Layers,
   X,
 } from "lucide-react";
-import AnimatedContent from "@/components/react-bits/AnimatedContent";
-import GlareHover from "@/components/react-bits/GlareHover";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { usePortfolio } from "@/context/PortfolioContext";
 import type { CaseStudyProject } from "@/types/portfolio";
 
-const KINETIC_EASE = [0.22, 1, 0.36, 1] as const;
-
-function SystemPreview({ project }: { project: CaseStudyProject }) {
+function DashboardVisual({ project }: { project: CaseStudyProject }) {
   if (project.imageUrl) {
     return (
       <div
-        className="relative mt-5 h-48 overflow-hidden rounded-lg border"
-        style={{
-          borderColor: "var(--border-subtle)",
-          backgroundColor: "var(--bg-page)",
-        }}
+        className="paper-well relative aspect-[16/10] w-full overflow-hidden"
+        style={{ backgroundColor: "var(--bg-elevated)" }}
       >
         <img
           src={project.imageUrl}
-          alt={`${project.title} preview`}
+          alt={`${project.title} dashboard preview`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-contain p-2"
         />
       </div>
     );
   }
 
-  if (project.id === "sys-traffic-cv") {
-    return (
-      <div
-        className="relative mt-5 flex h-48 flex-col justify-between overflow-hidden rounded-lg border p-4"
-        style={{
-          borderColor: "var(--border-subtle)",
-          backgroundColor: "var(--bg-page)",
-        }}
-      >
-        <div className="flex items-center justify-between font-mono text-[10px]">
-          <span style={{ color: "var(--accent)" }}>RTSP_STREAM // CAM_04</span>
-          <span style={{ color: "var(--text-secondary)" }}>30 FPS · YOLOv3</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2.5">
-          <div
-            className="rounded-md border p-2.5 font-mono text-[10px]"
-            style={{ borderColor: "var(--accent)" }}
-          >
-            <div style={{ color: "var(--accent)" }}>BOX_01 [0.94]</div>
-            <div className="mt-0.5" style={{ color: "var(--text-primary)" }}>
-              NO_HELMET
-            </div>
-          </div>
-          <div
-            className="rounded-md border p-2.5 font-mono text-[10px]"
-            style={{ borderColor: "var(--border-strong)" }}
-          >
-            <div style={{ color: "var(--accent-secondary)" }}>
-              BOX_02 [0.89]
-            </div>
-            <div className="mt-0.5" style={{ color: "var(--text-primary)" }}>
-              TRIPLE_RIDE
-            </div>
-          </div>
-        </div>
-
-        <div
-          className="font-mono text-[10px]"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          POST /api/violations → MySQL Committed
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div
-      className="relative mt-5 flex h-48 flex-col justify-between overflow-hidden rounded-lg border p-4"
-      style={{
-        borderColor: "var(--border-subtle)",
-        backgroundColor: "var(--bg-page)",
-      }}
-    >
-      <div className="flex items-center justify-between font-mono text-[10px]">
-        <span style={{ color: "var(--accent)" }}>PIPELINE ARCHITECTURE</span>
-        <span style={{ color: "var(--text-secondary)" }}>READY</span>
+    <div className="paper-well flex aspect-[16/10] w-full flex-col justify-between p-4 sm:p-5">
+      <div className="flex items-center justify-between font-mono text-xs">
+        <span style={{ color: "var(--accent)" }}>Architecture</span>
+        <span style={{ color: "var(--text-secondary)" }}>
+          {project.architectureFlow.length} stages
+        </span>
       </div>
-      <div className="space-y-2">
-        {project.architectureFlow.slice(0, 3).map((step) => (
+
+      <div className="my-auto space-y-2 py-2">
+        {project.architectureFlow.slice(0, 4).map((step, idx) => (
           <div
             key={step}
-            className="flex items-center justify-between rounded-md border px-3 py-1.5 font-mono text-[11px]"
+            className="flex items-center justify-between rounded-lg px-3 py-1.5 font-mono text-xs"
             style={{
-              borderColor: "var(--border-subtle)",
               backgroundColor: "var(--bg-surface)",
+              color: "var(--text-primary)",
             }}
           >
-            <span style={{ color: "var(--text-primary)" }}>{step}</span>
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: "var(--accent)" }}
-            />
+            <span className="truncate">
+              {idx + 1}. {step}
+            </span>
+            <span className="paper-dot" aria-hidden="true" />
           </div>
         ))}
       </div>
-      <div
-        className="font-mono text-[10px]"
+
+      <p
+        className="truncate font-mono text-xs"
         style={{ color: "var(--text-secondary)" }}
       >
-        Click Architecture to inspect full flow
-      </div>
+        {project.impactOutcome}
+      </p>
     </div>
   );
 }
@@ -128,27 +72,39 @@ export function ProjectsSection() {
   const meta = config.sections.projects;
   const { projects, theme } = config;
 
-  const [filter, setFilter] = useState<"all" | "ai-systems" | "data-bi">("all");
+  const [filter, setFilter] = useState<"all" | "data-bi" | "ai-systems">("all");
+  const [expandedRowId, setExpandedRowId] = useState<string | null>(
+    projects[0]?.id ?? null
+  );
   const [activeCase, setActiveCase] = useState<CaseStudyProject | null>(null);
 
   useEffect(() => {
+    if (!activeCase) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveCase(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [activeCase]);
 
   if (!meta.visible) return null;
+
+  const biCount = projects.filter((p) => p.category === "data-bi").length;
+  const aiCount = projects.filter((p) => p.category === "ai-systems").length;
 
   const filtered =
     filter === "all"
       ? projects
       : projects.filter((p) => p.category === filter);
 
+  const visualProjects =
+    filter === "all"
+      ? filtered.filter((p) => p.featured || Boolean(p.imageUrl)).slice(0, 4)
+      : filtered;
+
   return (
-    <section id="projects" className="px-4 py-24 sm:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="projects" className="px-4 py-20 sm:px-8">
+      <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow={meta.eyebrow}
@@ -158,32 +114,45 @@ export function ProjectsSection() {
             editTab="projects"
           />
 
+          {/* Live Filter Chips (adapted from uberdesigner/live-filter-shipments-table) */}
           <div
-            className="mb-12 inline-flex shrink-0 self-start rounded-lg border p-1"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-surface)",
-            }}
+            role="tablist"
+            aria-label="Filter projects by discipline"
+            className="mb-10 inline-flex flex-wrap gap-2 self-start"
           >
             {(
               [
-                { id: "all", label: "All Systems" },
-                { id: "ai-systems", label: "AI & Backend" },
-                { id: "data-bi", label: "Data & BI" },
+                { id: "all", label: `All work (${projects.length})` },
+                { id: "data-bi", label: `Data & BI (${biCount})` },
+                { id: "ai-systems", label: `Software & AI (${aiCount})` },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;
               return (
                 <button
                   key={tab.id}
+                  role="tab"
                   type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className="relative whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors"
+                  aria-selected={active}
+                  onClick={() => {
+                    setFilter(tab.id);
+                    const nextFirst =
+                      tab.id === "all"
+                        ? projects[0]?.id
+                        : projects.find((p) => p.category === tab.id)?.id;
+                    setExpandedRowId(nextFirst ?? null);
+                  }}
+                  className="tactile-btn rounded-xl px-4 py-2 text-xs font-medium"
                   style={{
+                    backgroundColor: active
+                      ? "var(--text-primary)"
+                      : "var(--bg-surface)",
                     color: active
-                      ? "var(--accent-ink)"
-                      : "var(--text-secondary)",
-                    backgroundColor: active ? "var(--accent)" : "transparent",
+                      ? "var(--bg-surface)"
+                      : "var(--text-primary)",
+                    boxShadow: active
+                      ? "none"
+                      : "0 0 0 1px rgba(20, 20, 22, 0.06)",
                   }}
                 >
                   {tab.label}
@@ -193,326 +162,369 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        <AnimatedContent
-          key={filter}
-          distance={22}
-          duration={0.48}
-          stagger={0.05}
-          once
+        {/* Visual Showcase Cards */}
+        <Reveal
           disabled={!theme.animations.scrollReveals}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="grid grid-cols-1 gap-5 md:grid-cols-2"
         >
-          {filtered.map((project) => (
-            <div key={project.id} className="group h-full">
-              <GlareHover
-                width="100%"
-                height="100%"
-                borderRadius={`${theme.cardRadius}px`}
-                glareColor={theme.accent}
-                glareOpacity={theme.animations.glareCards ? 0.24 : 0}
-                mode="hover"
-              >
-                <div className="cinema-surface flex h-full w-full flex-col justify-between gap-5 p-6">
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <span
-                        className="mono-tag inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[10px]"
-                        style={{
-                          borderColor: "var(--border-subtle)",
-                          backgroundColor: "var(--bg-page)",
-                          color: "var(--accent)",
-                        }}
-                      >
-                        <Cpu className="h-3 w-3" />
-                        {project.badge}
-                      </span>
-
-                      <div className="flex items-center gap-1.5">
-                        {project.codeUrl && (
-                          <a
-                            href={project.codeUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`${project.title} source code`}
-                            className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-lg border"
-                            style={{
-                              borderColor: "var(--border-subtle)",
-                              backgroundColor: "var(--bg-page)",
-                              color: "var(--text-secondary)",
-                            }}
-                          >
-                            <Github className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`${project.title} live link`}
-                            className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-lg border"
-                            style={{
-                              borderColor: "var(--border-subtle)",
-                              backgroundColor: "var(--bg-page)",
-                              color: "var(--text-secondary)",
-                            }}
-                          >
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    <h3
-                      className="display-title mt-4 text-xl font-bold sm:text-2xl"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      {project.title}
-                    </h3>
-
-                    <p
-                      className="mt-2.5 text-sm leading-relaxed"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      {project.summary}
-                    </p>
-
-                    <SystemPreview project={project} />
-                  </div>
-
-                  <div
-                    className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
-                    style={{ borderColor: "var(--border-subtle)" }}
-                  >
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded border px-2 py-0.5 font-mono text-[10px]"
-                          style={{
-                            borderColor: "var(--border-subtle)",
-                            color: "var(--text-secondary)",
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveCase(project)}
-                      className="tactile-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold"
-                      style={{
-                        backgroundColor:
-                          "color-mix(in srgb, var(--accent) 14%, transparent)",
-                        color: "var(--accent)",
-                      }}
-                    >
-                      <Expand className="h-3.5 w-3.5" />
-                      <span>Architecture</span>
-                    </button>
-                  </div>
-                </div>
-              </GlareHover>
-            </div>
-          ))}
-        </AnimatedContent>
-      </div>
-
-      {/* Expandable Case Study Architecture Modal */}
-      <AnimatePresence>
-        {activeCase && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveCase(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={activeCase.title}
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: KINETIC_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="cinema-surface max-h-[88vh] w-full max-w-3xl overflow-y-auto p-6 sm:p-8"
+          {visualProjects.map((project) => (
+            <article
+              key={project.id}
+              className="paper-tile flex h-full flex-col justify-between p-6"
             >
-              <div
-                className="flex items-start justify-between gap-4 border-b pb-5"
-                style={{ borderColor: "var(--border-subtle)" }}
-              >
-                <div>
-                  <span
-                    className="mono-tag text-[11px]"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    {activeCase.badge}
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="paper-label">
+                    <i className="paper-dot" aria-hidden="true" />
+                    {project.category === "data-bi"
+                      ? "Data & BI"
+                      : "Software & AI"}
                   </span>
-                  <h3
-                    className="display-title mt-1.5 text-2xl font-bold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {activeCase.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveCase(null)}
-                  aria-label="Close system details"
-                  className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-lg border"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="mt-6 space-y-6">
-                {activeCase.architectureFlow.length > 0 && (
-                  <div
-                    className="flex flex-wrap items-center gap-2 rounded-lg border p-4"
-                    style={{
-                      borderColor: "var(--border-subtle)",
-                      backgroundColor: "var(--bg-page)",
-                    }}
-                  >
-                    {activeCase.architectureFlow.map((node, i) => (
-                      <div key={node} className="flex items-center gap-2">
-                        <span
-                          className="rounded border px-2.5 py-1 font-mono text-xs"
-                          style={{
-                            borderColor: "var(--border-subtle)",
-                            backgroundColor: "var(--bg-elevated)",
-                            color: "var(--text-primary)",
-                          }}
-                        >
-                          {node}
-                        </span>
-                        {i < activeCase.architectureFlow.length - 1 && (
-                          <ArrowRight
-                            className="h-3.5 w-3.5"
-                            style={{ color: "var(--accent)" }}
-                          />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div>
-                  <h4
-                    className="mono-tag mb-2 text-[11px]"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    Problem & System Scope
-                  </h4>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {activeCase.problemStatement}
-                  </p>
-                </div>
-
-                <div>
-                  <h4
-                    className="mono-tag mb-2.5 text-[11px]"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    Engineering Architecture
-                  </h4>
-                  <ul
-                    className="space-y-2.5 text-sm leading-relaxed"
+                  <span
+                    className="font-mono text-xs tabular-nums"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {activeCase.architectureNotes.map((note, idx) => (
-                      <li key={idx} className="flex gap-2.5">
-                        <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: "var(--accent)" }}
-                        />
-                        <span>{note}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    {project.badge}
+                  </span>
                 </div>
 
-                <div
-                  className="rounded-lg border p-4"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-page)",
-                  }}
+                <h3
+                  className="display-title mt-3 text-xl font-medium"
+                  style={{ color: "var(--text-primary)" }}
                 >
-                  <h4
-                    className="mono-tag mb-1.5 text-[11px]"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    Production Impact
-                  </h4>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {activeCase.impactOutcome}
-                  </p>
-                </div>
+                  {project.title}
+                </h3>
 
-                {activeCase.imageUrl && (
-                  <img
-                    src={activeCase.imageUrl}
-                    alt={`${activeCase.title} screenshot`}
-                    className="max-h-[420px] w-full rounded-lg border object-contain"
-                    style={{ borderColor: "var(--border-subtle)" }}
-                  />
-                )}
-
-                <div
-                  className="flex flex-wrap items-center justify-between gap-4 border-t pt-4"
-                  style={{ borderColor: "var(--border-subtle)" }}
+                <p
+                  className="mt-2 text-sm leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
                 >
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeCase.techStack.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded border px-2.5 py-1 font-mono text-[11px]"
-                        style={{
-                          borderColor: "var(--border-subtle)",
-                          color: "var(--text-secondary)",
-                        }}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  {activeCase.codeUrl && (
-                    <a
-                      href={activeCase.codeUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="tactile-btn inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
-                      style={{
-                        backgroundColor: "var(--accent)",
-                        color: "var(--accent-ink)",
-                      }}
-                    >
-                      <Github className="h-3.5 w-3.5" />
-                      <span>View Repository</span>
-                    </a>
-                  )}
+                  {project.summary}
+                </p>
+
+                <div className="mt-5">
+                  <DashboardVisual project={project} />
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md px-2.5 py-1 font-mono text-xs"
+                      style={{
+                        backgroundColor: "var(--bg-elevated)",
+                        color: "var(--text-primary)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {project.codeUrl && (
+                    <a
+                      href={project.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} source on GitHub`}
+                      className="tactile-btn paper-well inline-flex h-8 w-8 items-center justify-center rounded-lg hover:opacity-80"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      <Github className="h-4 w-4" strokeWidth={1.5} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveCase(project)}
+                    className="tactile-btn paper-well inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium hover:opacity-85"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Details</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </Reveal>
+
+        {/* Interactive Live Filter Ledger (inspired by live-filter-shipments-table) */}
+        <div className="paper-tile mt-6 p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Layers
+                className="h-4 w-4"
+                strokeWidth={1.5}
+                style={{ color: "var(--text-secondary)" }}
+              />
+              <h3
+                className="text-base font-medium"
+                style={{ color: "var(--text-primary)" }}
+              >
+                Complete project index
+              </h3>
+            </div>
+            <span
+              className="font-mono text-xs tabular-nums"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {filtered.length} of {projects.length} shown · click a row to
+              inspect
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {filtered.map((project) => {
+              const isOpen = expandedRowId === project.id;
+              return (
+                <div
+                  key={project.id}
+                  className="overflow-hidden rounded-xl transition-colors"
+                  style={{
+                    backgroundColor: isOpen
+                      ? "var(--bg-elevated)"
+                      : "transparent",
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setExpandedRowId(isOpen ? null : project.id)
+                    }
+                    className="flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-black/[0.03]"
+                  >
+                    <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-2 sm:grid-cols-12 sm:gap-4">
+                      <span
+                        className="truncate text-sm font-medium sm:col-span-5"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {project.title}
+                      </span>
+                      <span
+                        className="font-mono text-xs sm:col-span-3"
+                        style={{ color: "var(--accent)" }}
+                      >
+                        {project.category === "data-bi"
+                          ? "Data & BI"
+                          : "Software & AI"}
+                      </span>
+                      <span
+                        className="truncate font-mono text-xs sm:col-span-4"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {project.techStack.slice(0, 3).join(" · ")}
+                      </span>
+                    </div>
+
+                    <span
+                      className="shrink-0"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4" strokeWidth={1.5} />
+                      ) : (
+                        <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
+                      )}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-4 pb-4 pt-1">
+                      <div
+                        className="rounded-xl p-4"
+                        style={{ backgroundColor: "var(--bg-surface)" }}
+                      >
+                        <p
+                          className="text-sm leading-relaxed"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          {project.impactOutcome}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.techStack.map((t) => (
+                              <span
+                                key={t}
+                                className="rounded-md px-2 py-0.5 font-mono text-xs"
+                                style={{
+                                  backgroundColor: "var(--bg-elevated)",
+                                  color: "var(--text-secondary)",
+                                }}
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => setActiveCase(project)}
+                              className="text-xs font-medium hover:underline"
+                              style={{ color: "var(--accent)" }}
+                            >
+                              Open case study
+                            </button>
+                            {project.codeUrl && (
+                              <a
+                                href={project.codeUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-medium hover:underline"
+                                style={{ color: "var(--text-primary)" }}
+                              >
+                                <span>GitHub</span>
+                                <ArrowUpRight
+                                  className="h-3.5 w-3.5"
+                                  strokeWidth={1.5}
+                                />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Case Study Modal */}
+      {activeCase && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setActiveCase(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCase.title}
+            className="paper-tile max-h-[88vh] w-full max-w-3xl overflow-y-auto p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="paper-label">
+                  <i className="paper-dot" aria-hidden="true" />
+                  {activeCase.badge}
+                </span>
+                <h3
+                  className="display-title mt-2 text-2xl font-medium"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {activeCase.title}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveCase(null)}
+                aria-label="Close project details"
+                className="tactile-btn paper-well inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                style={{ color: "var(--text-primary)" }}
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <div className="mt-5">
+              <DashboardVisual project={activeCase} />
+            </div>
+
+            <div className="mt-6 space-y-5">
+              <div>
+                <p
+                  className="font-mono text-xs font-medium"
+                  style={{ color: "var(--accent)" }}
+                >
+                  Problem statement
+                </p>
+                <p
+                  className="mt-1.5 text-sm leading-relaxed"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {activeCase.problemStatement}
+                </p>
+              </div>
+
+              <div>
+                <p
+                  className="font-mono text-xs font-medium"
+                  style={{ color: "var(--accent)" }}
+                >
+                  Architecture &amp; execution
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {activeCase.architectureNotes.map((note) => (
+                    <li
+                      key={note}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--accent)" }}
+                      />
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="paper-well p-4">
+                <p
+                  className="font-mono text-xs font-medium"
+                  style={{ color: "var(--accent)" }}
+                >
+                  Verified outcome
+                </p>
+                <p
+                  className="mt-1 text-sm leading-relaxed"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {activeCase.impactOutcome}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {activeCase.techStack.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md px-2.5 py-1 font-mono text-xs"
+                      style={{
+                        backgroundColor: "var(--bg-elevated)",
+                        color: "var(--text-primary)",
+                      }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {activeCase.codeUrl && (
+                  <a
+                    href={activeCase.codeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="tactile-btn accent-cta inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium"
+                  >
+                    <Github className="h-4 w-4" strokeWidth={1.5} />
+                    <span>View repository</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

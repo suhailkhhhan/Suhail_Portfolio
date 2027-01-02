@@ -228,7 +228,7 @@ export function StudioInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border px-3 py-2 text-xs transition-colors focus:border-[var(--accent)] focus:outline-none"
+        className="w-full rounded-lg border px-3 py-2 text-xs transition-colors focus:border-[var(--accent)]"
         style={{
           borderColor: "var(--border-subtle)",
           backgroundColor: "var(--bg-surface)",
@@ -265,7 +265,7 @@ export function StudioTextarea({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border px-3 py-2 text-xs leading-relaxed transition-colors focus:border-[var(--accent)] focus:outline-none"
+        className="w-full rounded-lg border px-3 py-2 text-xs leading-relaxed transition-colors focus:border-[var(--accent)]"
         style={{
           borderColor: "var(--border-subtle)",
           backgroundColor: "var(--bg-surface)",

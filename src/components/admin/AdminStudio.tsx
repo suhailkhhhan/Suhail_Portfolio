@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   Briefcase,
   CheckCircle2,
@@ -47,8 +46,6 @@ const NAV_ITEMS: { id: StudioTabId; label: string; icon: typeof Palette }[] = [
   { id: "contact", label: "Contact & JSON", icon: Mail },
 ];
 
-const KINETIC_EASE = [0.22, 1, 0.36, 1] as const;
-
 export function AdminStudio() {
   const {
     config,
@@ -71,7 +68,7 @@ export function AdminStudio() {
   } = usePortfolio();
 
   const [tokenInput, setTokenInput] = useState(githubToken);
-  const [rememberToken, setRememberToken] = useState(true);
+  const [rememberToken, setRememberToken] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [publishing, setPublishing] = useState(false);
@@ -165,30 +162,21 @@ export function AdminStudio() {
   }
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.16, ease: KINETIC_EASE }}
-        onClick={closeAdmin}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
+    <div
+      onClick={closeAdmin}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Portfolio Admin Studio"
+        onClick={(e) => e.stopPropagation()}
+        className="cinema-surface flex h-[min(88vh,780px)] w-full max-w-5xl flex-col overflow-hidden"
+        style={{
+          borderColor: "var(--border-strong)",
+          backgroundColor: "var(--bg-surface)",
+        }}
       >
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Portfolio Admin Studio"
-          initial={{ opacity: 0, scale: 0.98, y: 8 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.98, y: 6 }}
-          transition={{ duration: 0.2, ease: KINETIC_EASE }}
-          onClick={(e) => e.stopPropagation()}
-          className="cinema-surface flex h-[min(88vh,780px)] w-full max-w-5xl flex-col overflow-hidden"
-          style={{
-            borderColor: "var(--border-strong)",
-            backgroundColor: "var(--bg-surface)",
-          }}
-        >
           {/* Precision Studio Header */}
           <div
             className="flex items-center justify-between border-b px-5 py-3.5"
@@ -305,7 +293,7 @@ export function AdminStudio() {
                         onChange={(e) => setTokenInput(e.target.value)}
                         placeholder="github_pat_... or ghp_..."
                         required
-                        className="w-full rounded-lg border py-2 pl-9 pr-3 text-xs focus:border-[var(--accent)] focus:outline-none"
+                        className="w-full rounded-lg border py-2 pl-9 pr-3 text-xs focus:border-[var(--accent)]"
                         style={{
                           borderColor: "var(--border-subtle)",
                           backgroundColor: "var(--bg-page)",
@@ -516,8 +504,7 @@ export function AdminStudio() {
               </div>
             </div>
           )}
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

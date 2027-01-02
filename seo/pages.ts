@@ -56,21 +56,21 @@ export const pages: SeoPage[] = [
     path: "/",
     title: cfg.site.pageTitle,
     description:
-      "Suhail Khan is an AI Engineer & Systems Builder building autonomous Google Maps and Agoda OTA scrapers, phone-controlled remote automation, Claude workflows, YOLOv3 computer vision, and full-stack software.",
-    updated: "2027-01-01",
+      "Suhail Khan is a Data Analyst & Software Engineer building Python + Playwright OTA scraping pipelines, SQL & Power BI analytics dashboards, and Java / Spring Boot systems.",
+    updated: "2027-01-02",
     html: `
-      <h1>Suhail Khan — AI Engineer &amp; Systems Builder</h1>
+      <h1>Suhail Khan — Data Analyst &amp; Software Engineer</h1>
       <p>${esc(cfg.hero.summary)}</p>
       <section>
-        <h2>Experience: Getroombookings &amp; Engineering Internships</h2>
+        <h2>Experience</h2>
         ${experienceHtml}
       </section>
       <section>
-        <h2>Core Engineering &amp; AI Systems</h2>
+        <h2>Projects</h2>
         ${projectsHtml}
       </section>
       <section>
-        <h2>Capabilities Matrix</h2>
+        <h2>Technical Skills</h2>
         ${skillsHtml}
       </section>
       <section>
@@ -84,22 +84,23 @@ export const pages: SeoPage[] = [
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Suhail Khan",
-      jobTitle: "AI Engineer & Systems Builder",
+      jobTitle: "Data Analyst & Software Engineer",
       url: `${site}/`,
       email: `mailto:${cfg.contact.email}`,
       image: `${site}/${cfg.hero.portraitUrl}`,
       sameAs: [cfg.contact.linkedinUrl, cfg.contact.githubUrl],
       knowsAbout: [
-        "AI Automation",
+        "Data Analysis",
         "Python",
-        "OpenCV",
-        "YOLOv3",
-        "Web Scraping",
-        "Power BI",
         "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "Power BI",
+        "DAX",
+        "Playwright",
+        "Web Scraping",
         "Java",
         "Spring Boot",
-        "React",
       ],
     },
   },

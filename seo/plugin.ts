@@ -12,7 +12,7 @@ const esc = (s: string) =>
 
 const css =
   "@media (scripting:enabled){.page-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}" +
-  "@media (scripting:none){body{overflow:auto!important;background:#050506;color:#f7f7f8}.page-text{max-width:72ch;margin:0 auto;padding:24px;font-family:sans-serif}.page-text>*{margin:0 0 .85em}.page-text a{color:#d2ff28}}";
+  "@media (scripting:none){body{overflow:auto!important;background:#e7e5e0;color:#141416}.page-text{max-width:72ch;margin:0 auto;padding:24px;font-family:sans-serif}.page-text>*{margin:0 0 .85em}.page-text a{color:#2b36ff}}";
 
 export function seo(): Plugin {
   let out = "dist";

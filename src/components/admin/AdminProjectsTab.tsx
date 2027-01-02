@@ -44,7 +44,7 @@ export function AdminProjectsTab() {
       ],
       impactOutcome: "Measurable engineering or business outcome.",
       imageUrl: "",
-      codeUrl: "https://github.com/suhailkhhhan/",
+      codeUrl: "",
       liveUrl: "",
       featured: true,
     };

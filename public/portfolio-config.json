@@ -1,24 +1,24 @@
 {
-  "version": 5,
-  "updatedAt": "2027-01-01T09:46:56.117Z",
+  "version": 7,
+  "updatedAt": "2027-01-02T11:00:00.000Z",
   "site": {
-    "pageTitle": "Suhail Khan — AI Engineer & Systems Builder",
-    "brandName": "SUHAIL.AI",
-    "brandTag": "AI ENGINEER · SYSTEMS",
+    "pageTitle": "Suhail Khan — Data Analyst & Software Engineer",
+    "brandName": "Suhail Khan",
+    "brandTag": "Data & Systems",
     "navItems": [
       {
         "id": "nav-exp",
-        "label": "Getroombookings",
+        "label": "Experience",
         "href": "#experience"
       },
       {
-        "id": "nav-systems",
-        "label": "Systems",
+        "id": "nav-proj",
+        "label": "Projects",
         "href": "#projects"
       },
       {
         "id": "nav-skills",
-        "label": "Capabilities",
+        "label": "Skills & Credentials",
         "href": "#skills"
       },
       {
@@ -33,249 +33,246 @@
       "skills",
       "contact"
     ],
-    "footerText": "Suhail Khan · AI Engineer & Systems Builder",
+    "footerText": "Suhail Khan · Ghaziabad, India",
     "copyrightYear": "2027"
   },
   "hero": {
-    "availabilityText": "Available for AI Engineer & Systems Roles",
-    "eyebrowCommand": "suhail.systems // autonomous · vision · full-stack",
-    "headlinePrefix": "Engineering",
-    "headlineAccent": "Autonomous Systems,",
-    "headlineSuffix": "AI Pipelines & Modern Software",
-    "roleLine": "AI Engineer & Systems Builder",
-    "summary": "I architect end-to-end intelligent systems—bridging autonomous web scrapers, phone-controlled remote triggers, Claude operational pipelines, real-time YOLOv3 computer vision, Power BI warehouses, and Spring Boot architectures.",
+    "availabilityText": "Open to Data Analyst & Software Engineering roles",
+    "eyebrowCommand": "Ghaziabad, India · Remote & On-site",
+    "headlinePrefix": "Turning raw data and",
+    "headlineAccent": "automated pipelines",
+    "headlineSuffix": "into reliable systems",
+    "roleLine": "Data Analyst Intern at GetRoomBookings · B.Tech CSE (8.0 CGPA)",
+    "summary": "Data Analyst and Computer Science graduate combining Python, SQL, Power BI, and Playwright scraping with Java and Spring Boot engineering. Currently automating OTA discovery and competitor pricing at GetRoomBookings.",
     "portraitUrl": "assets/Image/Personal_Photo.jpg",
     "showPortrait": true,
     "resumeUrl": "Suhail_Khan_Data_Analyst_Resume.pdf",
-    "resumeLabel": "Resume",
-    "primaryCtaLabel": "Explore Systems",
+    "resumeLabel": "Resume PDF",
+    "primaryCtaLabel": "Explore work",
     "primaryCtaHref": "#projects",
     "stats": [
       {
-        "id": "stat-ota",
-        "value": "24/7",
-        "label": "OTA Scrapers",
-        "detail": "Google Maps & Agoda"
+        "id": "stat-noida",
+        "value": "~1,000",
+        "label": "Hotels mapped",
+        "detail": "Noida discovery -> 50 sales leads"
       },
       {
-        "id": "stat-remote",
-        "value": "Mobile",
-        "label": "Remote Automation",
-        "detail": "Phone-controlled jobs"
+        "id": "stat-hr",
+        "value": "4,410",
+        "label": "HR records analyzed",
+        "detail": "16.12% overall attrition rate"
       },
       {
-        "id": "stat-cv",
-        "value": "YOLOv3",
-        "label": "Live Vision Engine",
-        "detail": "OpenCV + Spring Boot"
+        "id": "stat-cust",
+        "value": "3,900+",
+        "label": "Customer transactions",
+        "detail": "PostgreSQL & Power BI cohorts"
       },
       {
-        "id": "stat-bi",
-        "value": "5-Page",
-        "label": "Banking BI Suite",
-        "detail": "MySQL + Power BI"
+        "id": "stat-cgpa",
+        "value": "8.0 / 10",
+        "label": "B.Tech CSE CGPA",
+        "detail": "RKGIT Ghaziabad · 2022–2026"
       }
     ]
   },
   "sections": {
     "experience": {
       "visible": true,
-      "eyebrow": "01 // PRODUCTION EXPERIENCE",
-      "heading": "Getroombookings &",
-      "highlight": "Autonomous Ops",
-      "subtitle": "Built live OTA extraction pipelines, mobile remote-control execution, Claude LinkedIn automation, and competitive pricing intelligence inside a startup."
+      "eyebrow": "Experience",
+      "heading": "Production analytics and",
+      "highlight": "engineering internships",
+      "subtitle": "Hotel OTA discovery, compset automation, and data cleansing at GetRoomBookings alongside Java and Cloud foundations."
     },
     "projects": {
       "visible": true,
-      "eyebrow": "02 // INTERACTIVE SYSTEMS",
-      "heading": "Core Engineering &",
-      "highlight": "AI Architecture",
-      "subtitle": "Production-grade computer vision, full-stack transactional backends, and relational BI warehouses engineered end-to-end."
+      "eyebrow": "Selected work",
+      "heading": "BI dashboards and",
+      "highlight": "backend systems",
+      "subtitle": "Four end-to-end SQL, Python, and Power BI analytics projects paired with four Java, Spring Boot, and Gemini AI systems."
     },
     "skills": {
       "visible": true,
-      "eyebrow": "03 // CAPABILITIES MATRIX",
-      "heading": "Engineering",
-      "highlight": "Stack",
-      "subtitle": "Categorized across AI automation, extraction & data modeling, Java/Spring systems, and high-frame-rate React motion."
+      "eyebrow": "Capabilities & credentials",
+      "heading": "Technical stack,",
+      "highlight": "education & certificates",
+      "subtitle": "Core analytical and engineering tooling verified across internships, academic coursework, and industry certifications."
     },
     "contact": {
       "visible": true,
-      "eyebrow": "04 // INITIATE",
-      "heading": "Build Something",
-      "highlight": "Extraordinary",
-      "subtitle": "Available for AI Engineer, Automation Architect, Data Systems, and Full-Stack roles."
+      "eyebrow": "Contact",
+      "heading": "Start a",
+      "highlight": "conversation",
+      "subtitle": "Available for entry-level Data Analyst, Business Intelligence, Automation, and Software Engineer roles."
     }
   },
   "experience": [
     {
       "id": "exp-getroombookings",
-      "role": "Data Analyst & Automation Intern",
-      "organization": "Getroombookings",
-      "badge": "Startup · Live Production",
-      "period": "2026 — Present",
+      "role": "Data Analyst Intern",
+      "organization": "GetRoomBookings",
+      "badge": "Current · Aug 2026 – Present",
+      "period": "Aug 2026 – Present",
       "location": "Remote / India",
-      "summary": "Engineered autonomous hotel OTA intelligence pipelines, phone-controlled remote scraper execution, and Claude-powered LinkedIn growth automation.",
+      "summary": "Handling hotel pricing intelligence, Google Maps & OTA discovery scraping, Pandas data standardization, and scheduled competitor-set (compset) price extraction.",
       "architectureFlow": [
-        "Google Maps & Agoda Scrapers",
-        "Phone Remote Trigger",
-        "OTA Intelligence Store",
-        "Claude Ops & Dashboards"
+        "~1,000 Noida hotels scraped",
+        "~80% matched on MakeMyTrip",
+        "~200 unlisted cleaned in Pandas",
+        "50 verified sales leads"
       ],
       "pillars": [
         {
-          "id": "grb-scrapers",
-          "title": "Google Maps & Agoda Price Scrapers",
-          "tag": "Autonomous Extraction",
-          "description": "Engineered automated extraction pipelines for real-time hotel pricing and listing intelligence across major Hotel OTAs (Online Travel Agencies).",
-          "metricBadge": "OTA Parity"
+          "id": "grb-discovery",
+          "title": "Google Maps & OTA Discovery",
+          "tag": "Python · Playwright",
+          "description": "Built a discovery pipeline extracting Noida hotel names and Google Maps URLs and verifying listing coverage across MakeMyTrip, Agoda, and Expedia (~80% MMT coverage).",
+          "metricBadge": "~1,000 hotels"
         },
         {
-          "id": "grb-phone",
-          "title": "Phone-Controlled Remote Automation",
-          "tag": "Remote Orchestration",
-          "description": "Built a remote-trigger architecture allowing scraper execution, monitoring, and job control directly from a mobile device.",
-          "metricBadge": "Mobile Control"
+          "id": "grb-leads",
+          "title": "Pandas Cleansing & Lead Delivery",
+          "tag": "Data Quality",
+          "description": "Deduplicated records and standardized missing values, inconsistent hotel names, and price formats, narrowing ~200 unlisted properties to 50 verified leads for sales outreach.",
+          "metricBadge": "50 leads"
         },
         {
-          "id": "grb-claude",
-          "title": "Claude-Powered Automation",
-          "tag": "AI Operations",
-          "description": "Designed an AI-driven workflow using Claude automation for OTAs.",
-          "metricBadge": "Claude Agent"
+          "id": "grb-compset",
+          "title": "Compset Price Extraction",
+          "tag": "Scheduled Automation",
+          "description": "Rebuilt competitor-set hotel price extraction—previously done in Power Automate—as a scheduled Python + Playwright script with automated Excel report generation.",
+          "metricBadge": "Auto Excel"
         },
         {
-          "id": "grb-dashboards",
-          "title": "Interactive OTA Pricing Dashboards",
-          "tag": "Decision Intelligence",
-          "description": "Built live pricing comparison and operational dashboards to track OTA competitiveness and surface market pricing gaps.",
-          "metricBadge": "Live BI"
+          "id": "grb-ai",
+          "title": "AI-Assisted Normalization",
+          "tag": "Claude · ChatGPT",
+          "description": "Combined Pandas rules with Claude, ChatGPT, and Google Sheets AI workflows to normalize messy hospitality entity names and speed up verification.",
+          "metricBadge": "Clean schemas"
         }
       ],
       "highlights": [
-        "Automated multi-OTA hotel rate extraction across Google Maps and Agoda listings.",
-        "Enabled mobile-first remote execution & monitoring without desktop intervention.",
-        "Unified Claude AI outreach operations with competitive OTA pricing dashboards."
+        "Found ~1,000 hotels across Noida via Google Maps + Playwright (~80% already listed on MakeMyTrip).",
+        "Narrowed ~200 unlisted properties down to 50 verified hotels delivered to the sales team.",
+        "Replaced manual Power Automate runs with scheduled Python + Playwright Excel compset reporting."
       ]
     },
     {
       "id": "exp-oasis",
-      "role": "Java Developer Intern",
+      "role": "Java Development Intern",
       "organization": "Oasis Infobyte",
-      "badge": "Engineering Internship",
-      "period": "2025",
+      "badge": "Internship",
+      "period": "Completed",
       "location": "Remote",
-      "summary": "Built modular core Java systems applying object-oriented architecture, state management, and structured debugging.",
+      "summary": "Built interactive Java applications including an ATM banking interface and console game modules with clean object-oriented design.",
       "architectureFlow": [
-        "Java Core",
-        "OOP State Machines",
-        "Modular Services"
+        "OOP Design",
+        "Exception Handling",
+        "Java Console UI"
       ],
       "pillars": [],
       "highlights": [
-        "Engineered ATM interface simulation and interactive console systems in core Java.",
-        "Applied clean OOP abstractions, exception handling, and modular control flow."
+        "Engineered ATM interface simulation and interactive console workflows in core Java.",
+        "Applied modular control flow, input validation, and structured error handling."
       ],
-      "certificateImageUrl": "assets/Image/infoByte_Certification.jpeg",
+      "certificateImageUrl": "assets/Image/oasis-infobyte-certificate.jpeg",
       "certificateTitle": "Oasis Infobyte Internship Certificate"
     },
     {
       "id": "exp-smartinternz",
-      "role": "Cloud & AI Labs Trainee",
+      "role": "Google Cloud & Generative AI Trainee",
       "organization": "SmartInternz",
-      "badge": "Google Cloud · AI",
-      "period": "2024",
+      "badge": "Training",
+      "period": "Completed",
       "location": "Remote",
-      "summary": "Completed applied Google Cloud infrastructure labs and generative AI prototyping with Gemini and Vertex AI.",
+      "summary": "Completed Google Cloud deployment labs and prototyped applied generative AI workflows using Gemini and Vertex AI.",
       "architectureFlow": [
         "Google Cloud",
         "Vertex AI",
-        "Gemini API"
+        "Gemini Workflows"
       ],
       "pillars": [],
       "highlights": [
-        "Completed Google Cloud deployment labs and foundation service architecture.",
-        "Prototyped AI workflows using Gemini and Vertex AI."
+        "Completed cloud foundation labs and service deployment exercises.",
+        "Prototyped prompt-driven AI workflows with Gemini and Vertex AI."
       ],
-      "certificateImageUrl": "assets/Image/smartinternz_Certification2.jpeg",
+      "certificateImageUrl": "assets/Image/smartinternz-certificate.jpeg",
       "certificateTitle": "SmartInternz Cloud & AI Certificate"
     }
   ],
   "projects": [
     {
-      "id": "sys-traffic-cv",
-      "title": "AI-Powered Traffic Violation Detection System",
-      "category": "ai-systems",
-      "badge": "Computer Vision · Real-Time AI",
+      "id": "sys-hr-attrition",
+      "title": "Employee Attrition & HR Analytics Dashboard",
+      "category": "data-bi",
+      "badge": "Aug – Sep 2026 · 4,410 records",
       "architectureFlow": [
-        "CCTV / Video Stream",
-        "OpenCV Frame Pipeline",
-        "YOLOv3 Inference",
-        "Spring Boot API",
-        "MySQL Log"
+        "4,410 HR Records",
+        "Pandas + Seaborn EDA",
+        "MySQL Queries",
+        "Power BI DAX View"
       ],
       "techStack": [
         "Python",
-        "OpenCV",
-        "YOLOv3",
-        "Spring Boot",
-        "MySQL"
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "MySQL",
+        "Power BI",
+        "DAX"
       ],
-      "summary": "Real-time detection of helmetless riding, triple riding, and speeding across live CCTV feeds and video streams.",
-      "problemStatement": "Manual traffic CCTV monitoring misses concurrent rider violations and lacks structured incident logging for enforcement teams.",
+      "summary": "Diagnosed employee churn across 4,410 records using Python, MySQL, and Power BI DAX KPIs to surface department and age-band attrition drivers.",
+      "problemStatement": "HR teams need clear quantitative visibility into which age bands, departments, and roles drive unexpected turnover.",
       "architectureNotes": [
-        "Ingests live CCTV/video frames via OpenCV with calibrated detection zones.",
-        "Runs YOLOv3 inference to classify riders, helmet compliance, triple riding, and overspeeding.",
-        "Persists timestamped violation events and evidence frames through a Spring Boot REST backend into MySQL."
+        "Cleaned and explored 4,410 employee records in Python (Pandas, Matplotlib, Seaborn) and segmented cohorts in MySQL.",
+        "Built an interactive Power BI dashboard with DAX KPI cards and multi-dimensional attrition trend views."
       ],
-      "impactOutcome": "Connects real-time Python CV inference straight to a transactional Java + MySQL enforcement store.",
-      "imageUrl": "",
-      "codeUrl": "https://github.com/suhailkhhhan/",
+      "impactOutcome": "Isolated 16.12% overall attrition peaking at 35.7% among ages 18–25 and 30.16% in Human Resources.",
+      "imageUrl": "assets/Image/hr-attrition-dashboard.jpg",
+      "codeUrl": "https://github.com/suhailkhhhan/employee-attrition-hr-analytics",
       "featured": true
     },
     {
-      "id": "sys-medical-center",
-      "title": "Medical Center Management System",
-      "category": "ai-systems",
-      "badge": "Full-Stack Healthcare · Payments",
+      "id": "sys-customer-behavior",
+      "title": "Customer Shopping Behavior Analysis",
+      "category": "data-bi",
+      "badge": "Jun – Jul 2026 · 3,900+ records",
       "architectureFlow": [
-        "Clinical Portal",
-        "Java 17 · Spring Boot",
-        "Hibernate · MySQL",
-        "Central & Sub-Store",
-        "Razorpay API"
+        "3,900+ Transactions",
+        "Pandas Cleaning",
+        "MySQL / PostgreSQL",
+        "Power BI Drill-Through"
       ],
       "techStack": [
-        "Java 17",
-        "Spring Boot",
-        "Hibernate",
+        "Python",
+        "Pandas",
         "MySQL",
-        "Razorpay",
-        "JWT"
+        "PostgreSQL",
+        "Excel",
+        "Power BI"
       ],
-      "summary": "Full-stack prescription, central/sub-store inventory tracking, billing reports, and Razorpay online payment integration.",
-      "problemStatement": "Multi-unit clinics face disconnected prescription queues, sub-store stockouts, and manual billing reconciliation.",
+      "summary": "Analyzed 3,900+ customer purchase transactions in Python, SQL, and Excel, turning raw logs into a self-service Power BI reporting tool.",
+      "problemStatement": "Merchandising teams lacked clarity on how shipping tiers, discounts, and subscription status affect revenue and repeat orders.",
       "architectureNotes": [
-        "Built a layered Java 17 + Spring Boot architecture (Controller → Service → Repository) over Hibernate and MySQL.",
-        "Tracked central-to-sub-store pharmacy stock movements, prescriptions, and automated billing reports.",
-        "Integrated Razorpay online payments with role-based JWT authorization."
+        "Standardized 3,900+ transaction records with Pandas, SQL queries, and Excel validation.",
+        "Created an interactive Power BI dashboard featuring KPI cards, slicers, and drill-through filters."
       ],
-      "impactOutcome": "Unifies prescription orchestration, multi-tier pharmacy stock control, and verified online billing.",
-      "imageUrl": "",
-      "codeUrl": "https://github.com/suhailkhhhan/Medi-Flow",
+      "impactOutcome": "Revealed key revenue sources across age groups, categories, and subscription segments.",
+      "imageUrl": "assets/Image/customer-behavior-dashboard.png",
+      "codeUrl": "https://github.com/suhailkhhhan/customer_behavior_analysis",
       "featured": true
     },
     {
       "id": "sys-banking-bi",
       "title": "Banking & Financial Analytics Dashboard",
       "category": "data-bi",
-      "badge": "Enterprise BI · 5-Page Report",
+      "badge": "5-Page Suite · 6 CSV Sources",
       "architectureFlow": [
-        "6 Raw CSV Sources",
-        "Python ETL",
-        "MySQL Views",
-        "Power BI Star Schema",
-        "5-Page Executive Suite"
+        "6 Banking CSVs",
+        "Python Validation",
+        "MySQL SQL Views",
+        "5-Page Power BI"
       ],
       "techStack": [
         "Power BI",
@@ -284,112 +281,25 @@
         "SQL Views",
         "Python"
       ],
-      "summary": "5-page executive dashboard covering Customer Insights, Branch Performance, Loans & Credit Risk, and Transaction Channels.",
-      "problemStatement": "Fragmented customer, loan, card, and branch datasets hide portfolio credit risk and channel liquidity.",
+      "summary": "5-page Power BI executive suite spanning Customer Insights, Branch Performance, Loans & Credit Risk, and Transaction Channels.",
+      "problemStatement": "Disconnected customer, loan, card, and branch tables obscured credit risk exposure and branch deposit performance.",
       "architectureNotes": [
-        "Validated primary/foreign keys across 6 banking datasets in Python (Pandas) prior to MySQL warehouse loading.",
-        "Built SQL reporting views using window functions, JOINs, and CASE aggregations.",
-        "Designed a 5-page Power BI DAX report spanning Executive, Customers, Branches, Loans/Risk, and Channels."
+        "Validated primary/foreign keys across 6 banking datasets in Python prior to MySQL loading.",
+        "Engineered SQL reporting views using window functions, JOINs, and CASE aggregations feeding DAX models."
       ],
-      "impactOutcome": "Delivers unified executive drill-down into branch deposit rankings, loan risk, and channel performance.",
+      "impactOutcome": "Unified branch deposit rankings, loan risk segmentation, and channel transaction KPIs into one report.",
       "imageUrl": "assets/Image/banking-bi-dashboard.png",
       "codeUrl": "https://github.com/suhailkhhhan/banking-bi-dashboard",
-      "featured": true
-    },
-    {
-      "id": "sys-supply-chain",
-      "title": "Order & Supply Chain Management System",
-      "category": "ai-systems",
-      "badge": "Operations · Orchestration",
-      "architectureFlow": [
-        "Supplier Catalog",
-        "Order State Engine",
-        "Inventory Ledger",
-        "Fulfillment Tracking"
-      ],
-      "techStack": [
-        "Java",
-        "Spring Boot",
-        "MySQL",
-        "REST API",
-        "SQL"
-      ],
-      "summary": "End-to-end inventory, supplier, and order orchestration built on strict relational integrity.",
-      "problemStatement": "Concurrent order intake and multi-supplier restocking fail without atomic stock reservations and state transitions.",
-      "architectureNotes": [
-        "Modeled suppliers, purchase orders, stock ledgers, and fulfillment state transitions in relational SQL.",
-        "Exposed REST endpoints for order orchestration, reorder alerts, and supplier tracking."
-      ],
-      "impactOutcome": "Synchronizes supplier restocking, inventory ledgers, and order fulfillment in one transactional system.",
-      "imageUrl": "",
-      "codeUrl": "https://github.com/suhailkhhhan/",
-      "featured": false
-    },
-    {
-      "id": "sys-hr-attrition",
-      "title": "Employee Attrition & HR Risk Modeling",
-      "category": "data-bi",
-      "badge": "HR Analytics · scikit-learn",
-      "architectureFlow": [
-        "4,410 HR Records",
-        "Pandas + MySQL",
-        "Logistic Regression",
-        "Power BI Report"
-      ],
-      "techStack": [
-        "Python",
-        "scikit-learn",
-        "MySQL",
-        "Power BI",
-        "DAX"
-      ],
-      "summary": "Attrition diagnostic & logistic regression risk scoring across 4,410 employee records isolating churn drivers.",
-      "problemStatement": "HR teams need early indicators identifying high-turnover cohorts, departments, and travel burnout.",
-      "architectureNotes": [
-        "Cleaned 4,410 IBM HR records in Python and analyzed segments via MySQL queries.",
-        "Trained a scikit-learn logistic regression risk model paired with a Power BI executive view."
-      ],
-      "impactOutcome": "Identified 16.12% attrition peaking at 35.77% (ages 18–25), 31.38% (poor work-life balance), and 24.91% (frequent travel).",
-      "imageUrl": "assets/Image/hr-attrition-dashboard.jpg",
-      "codeUrl": "https://github.com/suhailkhhhan/employee-attrition-hr-analytics",
-      "featured": false
-    },
-    {
-      "id": "sys-customer-behavior",
-      "title": "Customer Shopping Behavior Pipeline",
-      "category": "data-bi",
-      "badge": "Retail · PostgreSQL Cohort BI",
-      "architectureFlow": [
-        "3,900+ Purchases",
-        "Feature Engineering",
-        "PostgreSQL",
-        "Power BI Dashboard"
-      ],
-      "techStack": [
-        "Python",
-        "PostgreSQL",
-        "SQL",
-        "Power BI",
-        "Excel"
-      ],
-      "summary": "Cohort, shipping-tier, and subscription revenue breakdown across 3,900+ customer purchase records.",
-      "problemStatement": "Retail merchandising teams need clear attribution of shipping choices, discounts, and subscriptions on AOV.",
-      "architectureNotes": [
-        "Deduplicated 3,900+ purchase logs in Pandas and modeled cohort tables in PostgreSQL.",
-        "Delivered interactive Power BI drill-downs for New, Returning, and Loyal buyers."
-      ],
-      "impactOutcome": "Uncovered 12% higher spend per order from Express Shipping buyers and stronger retention among subscribers.",
-      "imageUrl": "assets/Image/dashboard-placeholder.png",
-      "codeUrl": "https://github.com/suhailkhhhan/customer_behavior_analysis",
       "featured": false
     },
     {
       "id": "sys-ola-rides",
       "title": "OLA Ride Operations Dashboard",
       "category": "data-bi",
-      "badge": "Mobility · Cancellation BI",
+      "badge": "71.2K Bookings · 24M Value",
       "architectureFlow": [
-        "Booking Logs",
+        "71.2K Ride Logs",
+        "Python & Excel",
         "MySQL Aggregations",
         "Power BI Multi-View"
       ],
@@ -400,114 +310,256 @@
         "Power BI",
         "Excel"
       ],
-      "summary": "Mobility operations suite tracking ride demand, driver vs. customer cancellation drivers, payment mix, and ratings.",
-      "problemStatement": "Peak-hour ride cancellations reduce fleet utilization without clear root-cause segmentation.",
+      "summary": "Mobility analytics suite tracking 71.2K bookings across Overview, Vehicle Type, Revenue, Cancellation, and Ratings views.",
+      "problemStatement": "High cancellation rates reduced fleet utilization without clear separation between driver-side and customer-side root causes.",
       "architectureNotes": [
-        "Cleaned booking records in Python & Excel and built MySQL aggregation queries.",
-        "Delivered Overview, Revenue, Cancellation, and Ratings report views in Power BI."
+        "Processed ride logs in Python and Excel and authored MySQL aggregation queries.",
+        "Built 4 interactive Power BI report pages comparing payment mix, vehicle revenue, and cancellation shares."
       ],
-      "impactOutcome": "Separated driver-side vs. customer-side cancellation bottlenecks and payment channel revenue shares.",
-      "imageUrl": "assets/Image/dashboard-placeholder2.png",
+      "impactOutcome": "Quantified 62.18% completion vs. 17.88% driver-canceled and 10.13% customer-canceled breakdown across 24M booking value.",
+      "imageUrl": "assets/Image/ola-ride-dashboard.png",
       "codeUrl": "https://github.com/suhailkhhhan/ola-ride-analytics-dashboard",
+      "featured": false
+    },
+    {
+      "id": "sys-mediflow",
+      "title": "Medi-Flow — Clinic & Pharmacy System",
+      "category": "ai-systems",
+      "badge": "Full-Stack · Java & Spring Boot",
+      "architectureFlow": [
+        "Prescription Queue",
+        "Spring Boot API",
+        "Store Inventory",
+        "Razorpay Billing"
+      ],
+      "techStack": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST API",
+        "Razorpay",
+        "HTML/CSS"
+      ],
+      "summary": "Full-stack clinic prescription, central/sub-store pharmacy stock tracking, automated billing reports, and Razorpay checkout.",
+      "problemStatement": "Multi-unit clinics face disconnected prescription queues, sub-store stockouts, and manual billing reconciliation.",
+      "architectureNotes": [
+        "Implemented layered Controller, Service, and Repository architecture over MySQL.",
+        "Tracked central-to-sub-store pharmacy inventory movements alongside Razorpay online payment integration."
+      ],
+      "impactOutcome": "Unified clinical prescriptions, pharmacy inventory ledgers, and digital billing in one system.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/Medi-Flow",
+      "featured": true
+    },
+    {
+      "id": "sys-url-shortener",
+      "title": "URL Shortener Backend Service",
+      "category": "ai-systems",
+      "badge": "Backend · Spring Boot",
+      "architectureFlow": [
+        "Long URL Input",
+        "Short Code Mapping",
+        "REST Endpoints",
+        "SQL Persistence"
+      ],
+      "techStack": [
+        "Java",
+        "Spring Boot",
+        "REST API",
+        "SQL"
+      ],
+      "summary": "Spring Boot microservice generating deterministic short links and handling fast HTTP redirects with relational persistence.",
+      "problemStatement": "Teams need lightweight, self-hosted link shortening with clean REST endpoints and persistent click/slug storage.",
+      "architectureNotes": [
+        "Built REST controllers and service-layer slug encoding in Java + Spring Boot.",
+        "Backed link mappings and redirect lookups with relational storage."
+      ],
+      "impactOutcome": "Clean REST API architecture for link creation, validation, and redirect resolution.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/url-shortener-springboot",
+      "featured": false
+    },
+    {
+      "id": "sys-resume-analyzer",
+      "title": "ATS-Optimized Resume Analyzer",
+      "category": "ai-systems",
+      "badge": "Applied AI · Gemini API",
+      "architectureFlow": [
+        "Resume Upload",
+        "Text Extraction",
+        "Gemini Analysis",
+        "ATS Gap Score"
+      ],
+      "techStack": [
+        "Python",
+        "Gemini API",
+        "NLP",
+        "Prompt Engineering"
+      ],
+      "summary": "Python tool leveraging Google Gemini to evaluate resumes against job descriptions and highlight missing ATS keywords.",
+      "problemStatement": "Job applicants struggle to see which domain skills and role keywords are missing before automated ATS screening.",
+      "architectureNotes": [
+        "Parsed resume text in Python and structured role-alignment prompts for Gemini.",
+        "Generated actionable keyword gaps, section feedback, and match summaries."
+      ],
+      "impactOutcome": "Automated structured ATS readiness evaluation and targeted skill-gap recommendations.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/Resume-Analyzer-",
+      "featured": false
+    },
+    {
+      "id": "sys-hotel-reservation",
+      "title": "Hotel Reservation & User Notes APIs",
+      "category": "ai-systems",
+      "badge": "Java JDBC · Python API",
+      "architectureFlow": [
+        "Java JDBC CRUD",
+        "MySQL Reservations",
+        "Python REST Notes",
+        "Input Validation"
+      ],
+      "techStack": [
+        "Java",
+        "JDBC",
+        "MySQL",
+        "Python",
+        "REST API"
+      ],
+      "summary": "Relational Java + JDBC hotel room booking application paired with a Python REST API service for structured user notes.",
+      "problemStatement": "Demonstrates foundational transactional SQL state management in Java JDBC and lightweight Python API design.",
+      "architectureNotes": [
+        "Implemented room booking, check-in lookup, and reservation updates via Java JDBC and MySQL.",
+        "Built companion Python REST CRUD endpoints in User-Notes-API."
+      ],
+      "impactOutcome": "Clean relational CRUD operations across both JVM and Python backend stacks.",
+      "imageUrl": "",
+      "codeUrl": "https://github.com/suhailkhhhan/Hotel-Reservation",
       "featured": false
     }
   ],
   "skillGroups": [
     {
-      "id": "sg-ai",
-      "title": "AI & Automation",
-      "caption": "Agents · Computer Vision",
+      "id": "sg-analysis",
+      "title": "Data Analysis & Python",
+      "caption": "Cleaning · EDA · Visualization",
       "items": [
-        "Claude Automation",
-        "YOLOv3",
-        "OpenCV",
-        "Gemini / Vertex AI",
-        "scikit-learn",
-        "Autonomous Pipelines"
+        "Python (Pandas, NumPy)",
+        "Matplotlib & Seaborn",
+        "Exploratory Data Analysis",
+        "Data Cleaning & Deduplication",
+        "Jupyter Notebook"
       ]
     },
     {
-      "id": "sg-data",
-      "title": "Data & Scraping",
-      "caption": "Extraction · Warehouses · BI",
+      "id": "sg-sql",
+      "title": "SQL & Relational Databases",
+      "caption": "MySQL · PostgreSQL",
       "items": [
-        "Python (Pandas / NumPy)",
-        "Google Maps & Agoda Scrapers",
-        "OTA Pricing Intelligence",
-        "SQL / Window Functions",
         "MySQL & PostgreSQL",
-        "Power BI & DAX"
+        "Joins & Subqueries",
+        "CTEs (Common Table Expressions)",
+        "Window Functions",
+        "Aggregate Views & MySQL Workbench"
       ]
     },
     {
-      "id": "sg-backend",
-      "title": "Backend & Systems",
-      "caption": "APIs · Remote Orchestration",
+      "id": "sg-bi-excel",
+      "title": "BI & Microsoft Excel",
+      "caption": "Power BI · DAX · Reporting",
       "items": [
-        "Java 17",
-        "Spring Boot",
-        "Hibernate / JPA",
-        "REST APIs & JWT",
-        "Razorpay Integration",
-        "Phone Remote Triggers"
+        "Power BI & DAX",
+        "KPI Reporting & Drill-Through",
+        "PivotTables & Power Query",
+        "XLOOKUP / VLOOKUP",
+        "INDEX-MATCH"
       ]
     },
     {
-      "id": "sg-frontend",
-      "title": "Frontend & Motion",
-      "caption": "GSAP · Framer Motion",
+      "id": "sg-auto-dev",
+      "title": "Automation, AI & Backend",
+      "caption": "Playwright · Java · Spring Boot",
       "items": [
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS",
-        "GSAP ScrollTrigger",
-        "Framer Motion",
-        "React Bits"
+        "Playwright Web Scraping",
+        "Python Automation & Scheduling",
+        "Power Automate & n8n (basic)",
+        "Claude, ChatGPT & Gemini AI",
+        "Java, Spring Boot & JDBC",
+        "Git & GitHub"
       ]
     }
   ],
+  "education": [
+    {
+      "id": "edu-btech",
+      "degree": "B.Tech in Computer Science and Engineering",
+      "institution": "Raj Kumar Goel Institute of Technology and Management, Ghaziabad",
+      "period": "2022 – 2026",
+      "score": "CGPA: 8.0 / 10"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-forage",
+      "title": "Data Analytics Job Simulation",
+      "issuer": "Forage",
+      "year": "2026"
+    },
+    {
+      "id": "cert-simplilearn",
+      "title": "SQL for Data Analysis",
+      "issuer": "Simplilearn",
+      "year": "2026"
+    },
+    {
+      "id": "cert-linkedin",
+      "title": "Python Data Analysis",
+      "issuer": "LinkedIn Learning",
+      "year": "2026"
+    },
+    {
+      "id": "cert-webdesign",
+      "title": "Web Design Certification",
+      "issuer": "Certification",
+      "year": "2025",
+      "imageUrl": "assets/Image/Web_design_Certification.jpeg"
+    }
+  ],
   "contact": {
-    "heading": "Deploy your next system with me",
-    "subtitle": "Open to AI Engineer, Automation Architect, Data Systems, and Full-Stack opportunities.",
+    "heading": "Let's work together",
+    "subtitle": "Open to entry-level Data Analyst, Business Intelligence, Automation, and Software Engineer roles.",
     "formEndpoint": "https://formsubmit.co/suhailkhan6669@gmail.com",
     "email": "suhailkhan6669@gmail.com",
-    "location": "Ghaziabad, India · Remote Worldwide",
-    "availabilityNote": "AI Engineer & Systems Builder",
+    "phone": "+91 88829 95170",
+    "location": "Ghaziabad, Uttar Pradesh · Remote",
+    "availabilityNote": "Data Analyst & Software Engineer",
     "githubUrl": "https://github.com/suhailkhhhan",
-    "linkedinUrl": "https://www.linkedin.com/in/suhailkhan-india/",
-    "submitButtonLabel": "Send Message"
+    "linkedinUrl": "https://www.linkedin.com/in/suhailkhan-india",
+    "submitButtonLabel": "Send message"
   },
   "theme": {
-    "presetName": "Editorial Daylight",
+    "presetName": "Quiet Paper",
     "mode": "light",
-    "bgPage": "#FAFAFA",
-    "bgSurface": "#FFFFFF",
-    "bgElevated": "#F2F2F5",
-    "textPrimary": "#09090B",
-    "textSecondary": "#52525B",
-    "accent": "#2563EB",
-    "accentSecondary": "#FF4F00",
-    "borderOpacity": 0.1,
-    "cardRadius": 12,
-    "fontDisplay": "Space Grotesk",
-    "fontBody": "Inter",
-    "fontMono": "JetBrains Mono",
+    "bgPage": "#E7E5E0",
+    "bgSurface": "#F8F7F4",
+    "bgElevated": "#EFECE6",
+    "textPrimary": "#141416",
+    "textSecondary": "#6E6B63",
+    "accent": "#2B36FF",
+    "accentSecondary": "#1E28D6",
+    "borderOpacity": 0.08,
+    "cardRadius": 20,
+    "fontDisplay": "Geist",
+    "fontBody": "Geist",
+    "fontMono": "Geist Mono",
     "fontScale": 1,
-    "backgroundMode": "hairline-grid",
-    "backgroundGradient": "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(210, 255, 40, 0.12), transparent 70%), linear-gradient(180deg, #050506 0%, #0C0C0F 100%)",
+    "backgroundMode": "solid",
+    "backgroundGradient": "linear-gradient(180deg, #E7E5E0 0%, #DFDCD5 100%)",
     "backgroundImageUrl": "",
     "backgroundImageOpacity": 0.25,
     "backgroundImageBlur": 4,
     "gridCellSize": 48,
     "animations": {
-      "kineticBeams": false,
-      "scrollVelocity": true,
-      "glareCards": false,
-      "scrollReveals": false,
-      "blurText": true,
-      "decryptedText": true,
-      "shinyText": true,
-      "magnetButtons": true
+      "scrollReveals": true
     }
   }
 }

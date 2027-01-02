@@ -123,7 +123,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [activeStudioTab, setActiveStudioTab] = useState<StudioTabId>("theme");
   const [githubToken, setGithubToken] = useState<string>(() => {
     try {
-      return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+      return (
+        sessionStorage.getItem(TOKEN_STORAGE_KEY) ||
+        localStorage.getItem(TOKEN_STORAGE_KEY) ||
+        ""
+      );
     } catch {
       return "";
     }
@@ -246,8 +250,13 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setAuthMode("github");
       try {
         localStorage.removeItem(LOCAL_ADMIN_KEY);
-        if (remember) localStorage.setItem(TOKEN_STORAGE_KEY, token);
-        else localStorage.removeItem(TOKEN_STORAGE_KEY);
+        if (remember) {
+          localStorage.setItem(TOKEN_STORAGE_KEY, token);
+          sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+        } else {
+          sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+          localStorage.removeItem(TOKEN_STORAGE_KEY);
+        }
       } catch {
         // ignore
       }
@@ -267,6 +276,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const lockAdmin = useCallback(() => {
     try {
       localStorage.removeItem(LOCAL_ADMIN_KEY);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      const savedLocal = localStorage.getItem(TOKEN_STORAGE_KEY);
+      if (!savedLocal) {
+        setGithubToken("");
+      }
     } catch {
       // ignore
     }
